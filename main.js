@@ -57,8 +57,8 @@ const group = (act, items, i, descr) =>
 const header = (k, t, side = "") =>
   `<div class="titleRow"><div><div class="kicker">${k}</div><h1>${t}</h1></div>${side ? `<div class="aside">${side}</div>` : ""}</div>`;
 const cash = (x) => "$" + Math.abs(x).toLocaleString("en-US");
-const views = ["Journey", "Messages", "Review", "Sales", "Brief", "Present"];
-const film = ["1:24", "1:34", "2:41", "3:57", "3:44", "3:16"];
+const views = ["Journey", "Messages", "Review", "Sales", "Brief", "Present", ...Scenes.names];
+const film = ["1:24", "1:34", "2:41", "3:57", "3:44", "3:16", ...Scenes.times];
 const originals = [
   "Flight information",
   "Reply in place",
@@ -66,12 +66,15 @@ const originals = [
   "Explore the chart",
   "Write with context",
   "Shared workspace",
+  ...Scenes.moments,
 ];
 const anchor = "https://www.youtube.com/watch?v=HbvyjMhFpQM";
 const defaultNote =
   "Lead with the installation schedule. Ask about the two delayed launches before sharing a new date.";
 function initial() {
   return {
+    scenes: Scenes.initial(),
+    lastPage: [0, 6],
     route: 0,
     steps: false,
     thread: 0,
@@ -112,11 +115,20 @@ window.addEventListener("hashchange", () => moveTo(pageFromURL(), "", false));
 function screen(n = page) {
   const [min, sec] = film[n].split(":").map(Number);
   if (n === 5 && st.meetingView) return '<main class="shell audienceOnly">' + present() + "</main>";
+  const second = n >= 6;
+  const offset = second ? 6 : 0;
+  const changeSet = button(
+    "otherSet",
+    second ? ic("prev") + "Back" : "More<span> examples</span>" + ic("next"),
+    "otherSet",
+    'aria-label="' + (second ? "Back to original examples" : "More examples") + '"',
+  );
   const switcher = views
-    .map((x, i) => button("view:" + i, x, "", n === i ? 'aria-current="page"' : ""))
+    .slice(offset, second ? views.length : 6)
+    .map((x, i) => button("view:" + (offset + i), x, "", n === offset + i ? 'aria-current="page"' : ""))
     .join("");
-  return `<header class="top"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset" aria-label="UI examples">${switcher}</nav><div class="barTools"><a href="./docs/" target="_blank" rel="noopener">Docs</a><a href="./ui-kit/" target="_blank" rel="noopener">UI kit</a>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
- <main class="shell"><div class="pageView">${[journey, messages, review, sales, brief, present][n]()}</div>
+  return `<header class="top"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset ${second ? "moreTabs" : ""}" aria-label="UI examples">${switcher}</nav><div class="barTools">${changeSet}<a href="./docs/" target="_blank" rel="noopener">Docs</a><a href="./ui-kit/" target="_blank" rel="noopener">UI kit</a>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
+ <main class="shell"><div class="pageView">${[journey, messages, review, sales, brief, present, ...Scenes.views][n]()}</div>
  <footer class="appFoot"><div class="hintcap"><span class="dot">●</span><span>Local demo &nbsp; / &nbsp; Sample data</span></div><nav class="appLinks" aria-label="Resources"><a href="./docs/Relay-UX.pdf" target="_blank" rel="noopener">UX guide (PDF)</a><a href="https://github.com/shadman-a/relay-ux" target="_blank" rel="noopener">GitHub</a></nav><a href="${anchor}&amp;t=${min * 60 + sec}s" target="_blank" rel="noopener" title="Microsoft Productivity Future Vision (2011) · ${originals[n]}">${originals[n]} &nbsp; · &nbsp; ${film[n]} ${ic("external")}</a></footer></main>`;
 }
 function mapSvg() {
@@ -611,6 +623,7 @@ function present() {
 }
 function render(focus = "", msg = "") {
   app.innerHTML = screen();
+  if (page === 6) Atlas.mount();
   const tab = app.querySelector("[aria-current=page]");
   document.title = "Relay · " + views[page];
   if (tab) {
@@ -638,6 +651,7 @@ function moveTo(n, f = "", push = true) {
     st.meetingView = false;
   }
   if (push) setRoute(n);
+  st.lastPage[Number(page >= 6)] = page;
   page = n;
   render(f || "view:" + n, views[n]);
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -650,6 +664,9 @@ function onAction(k) {
     target = "";
   const t = st.thread;
   switch (a) {
+    case "otherSet":
+      moveTo(st.lastPage[Number(page < 6)]);
+      return;
     case "view":
       if (page === 2 && i === 1) {
         st.thread = 0;
@@ -869,6 +886,7 @@ function onAction(k) {
       target = ".bigDisplay";
       break;
     default:
+      if (page >= 6) Scenes.act(a, i, k);
       return;
   }
   render(focus, info);
@@ -888,6 +906,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("input", (e) => {
   const { id, value } = e.target;
+  if (page >= 6) Scenes.input(id, value);
   if (id === "private") st.privateNote = value;
   if (id === "draftText") {
     st.edit = value;

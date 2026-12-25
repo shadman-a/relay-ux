@@ -45,3 +45,19 @@ Use a visible label with each state. Pair an icon-only action with an accessible
 - `icons/` contains 40 individual SVGs. Inline an SVG to inherit the parent text color. Use `aria-hidden="true"` for a decorative icon.
 - `fonts/` contains Open Sans Light, Regular and Semibold in WOFF2. Keep `fonts/LICENSE.txt` with the fonts.
 - `reference.css` and `reference.js` are for the catalog. The starter only needs `relay.css`, its imports, the fonts and `starter.js`.
+
+## Globe and map
+
+Open `index.html#globe` for a working example and a copyable snippet. Load `globe.css` and then the scripts `world.js` and `globe.js`. The offline map includes Natural Earth land via world-atlas and the projection functions from D3 Geo. Retain the license notices in `world.js`.
+
+Give `<relay-globe>` a height. Call `configure({points, selected, center, flat})` on the element. Each point has a unique `id`, a `name`, `coords` in [longitude, latitude] order, a positive `value` and an optional boolean `planned` flag. The demo uses estimates between 90 and 940. Scale your input to this range for comparable marker sizes.
+
+- Set `selected` to a point ID and `center` to a coordinate pair. Set `flat` to true for a world map.
+- Listen for `site-select`. Its `detail` contains the point ID. Update selection in your host app, then call `configure` again.
+- Listen for `globe-turn` to retain the center after dragging. Provide a labeled site selector for keyboard access. Arrow keys rotate a focused globe.
+
+## Time filter
+
+Load `time-budget.js`, then use `new RelayBudget(tasks, minutes)`. Each task needs a unique `id` and a positive whole number of `minutes`. Use `available` for a filtered list and `remaining` to show the current budget.
+
+`complete(id)` returns false when the task was already completed or no longer fits. `undo()` restores the last completion and `reset(minutes)` starts a fresh queue. No timers or remote calls are involved. See `patterns.js` for both catalog examples.

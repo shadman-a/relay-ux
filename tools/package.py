@@ -44,13 +44,17 @@ def bundle_demo():
     )
     for font in (KIT / "fonts").glob("*.woff2"):
         styles = styles.replace("./fonts/" + font.name, inline(font, "font/woff2"))
-    styles += "\n" + read(ROOT / "layout.css") + "\n" + read(ROOT / "style.css")
+    for path in ("layout.css", "style.css", "ui-kit/globe.css", "scenes.css"):
+        styles += "\n" + read(ROOT / path)
     styles = "/*\n" + read(KIT / "fonts/LICENSE.txt") + "\n*/\n" + styles
-    page = re.sub(r'<link rel="stylesheet"[^>]+>', "", page)
+    page = re.sub(r'    <link rel="stylesheet"[^>]+>\n', "", page)
     page = page.replace("</head>", "<style>" + styles + "</style>\n</head>")
-    script = read(ROOT / "main.js").replace('href="./docs/', f'href="{SITE}docs/')
+    sources = re.findall(r'<script src="\./([^"?]+)(?:\?[^"]+)?"></script>', page)
+    script = "\n".join(read(ROOT / name) for name in sources)
+    script = script.replace('href="./docs/', f'href="{SITE}docs/')
     script = script.replace('href="./ui-kit/', f'href="{SITE}ui-kit/')
-    page = page.replace('<script src="./main.js"></script>', "<script>" + script + "</script>")
+    page = re.sub(r'    <script src="[^"]+"></script>\n', "", page)
+    page = page.replace("</body>", "<script>" + script + "</script>\n</body>")
     assert "./fonts/" not in page and "@import url(" not in page and "<script src=" not in page
     standalone = OUT / "Relay-UX.html"
     standalone.write_bytes(page.encode("utf-8"))

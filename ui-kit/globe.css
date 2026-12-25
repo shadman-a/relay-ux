@@ -1,0 +1,91 @@
+relay-globe {
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 49% 45%, #fafdfc, #dbebf0 82%);
+}
+relay-globe:active {
+  cursor: grabbing;
+}
+relay-globe[tabindex="-1"] {
+  cursor: default;
+  touch-action: pan-y;
+  background: linear-gradient(136deg, #d9e6ea, #c8dce0 65%, #e4eeed);
+}
+relay-globe:focus-visible {
+  outline: 3px solid #cf8614;
+  outline-offset: -3px;
+}
+relay-globe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+relay-globe .ocean {
+  fill: #c5dfe5;
+  stroke: #a8cdd7;
+  stroke-width: 1.2px;
+}
+relay-globe .land {
+  fill: #fdfefe;
+  stroke: #b5cdd3;
+  stroke-width: 0.55px;
+}
+relay-globe .gridLines {
+  stroke: #8db5c0;
+  stroke-width: 0.6px;
+  opacity: 0.51;
+  fill: none;
+}
+relay-globe .marker {
+  fill: #00a6c5;
+  stroke: white;
+  stroke-width: 1.4;
+  fill-opacity: 0.92;
+}
+relay-globe .planned .marker {
+  fill: #65838c;
+}
+relay-globe .siteDot {
+  cursor: pointer;
+}
+relay-globe .siteDot:hover .marker {
+  fill: #07587a;
+  stroke-width: 2;
+}
+relay-globe .chosen .marker {
+  fill: #00759a;
+  fill-opacity: 1;
+}
+relay-globe .halo {
+  fill: none;
+  stroke: #156480;
+  stroke-width: 1.7;
+}
+relay-globe .haloOuter {
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+}
+relay-globe .placeName {
+  font: 600 18px var(--ui-font, sans-serif);
+  stroke: white;
+  stroke-width: 5px;
+  fill: #09465a;
+  paint-order: stroke;
+  text-anchor: middle;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  relay-globe[tabindex="-1"] .placeName {
+    font-size: 25px;
+  }
+}
+
+relay-globe .planned.chosen .marker {
+  fill: #496575;
+}
