@@ -15,12 +15,10 @@ Relay explores how a decision can travel between screens without losing its cont
 
 All records are fictional. The demo runs entirely in the browser. It simulates replies, CRM updates and presentations. Reloading clears your edits. Screen links include only the name of the view.
 
-Relay opens in light mode by default. Choose the moon in the header for dark mode or the sun to switch back. Your edits stay in place, and the demo, docs and UI kit remember the same theme when browser storage is available.
-
 ## Downloads
 
 - [UI kit ZIP](https://shadman-a.github.io/relay-ux/downloads/relay-ui-kit.zip) includes a working approval component, CSS and JSON tokens, local fonts, 40 SVG icons, and a reference page.
-- [Ten-page UX guide](https://shadman-a.github.io/relay-ux/docs/Relay-UX.pdf) shows desktop and phone layouts, with two night views for comparison.
+- [Eight-page UX guide](https://shadman-a.github.io/relay-ux/docs/Relay-UX.pdf) shows the desktop and phone layouts.
 - [Offline demo ZIP](https://shadman-a.github.io/relay-ux/downloads/relay-offline.zip) puts all six interactive examples and their fonts into [one HTML file](https://shadman-a.github.io/relay-ux/downloads/Relay-UX.html). Unzip it and open `Relay-UX.html` in a browser.
 
 ## Run locally
@@ -34,8 +32,6 @@ python3 -m http.server 8000
 Open [localhost:8000](http://localhost:8000/). The browser loads static HTML, CSS and JavaScript directly.
 
 ## Use the kit
-
-Try the [glass preview](https://shadman-a.github.io/relay-ux/ui-kit/#glass) to adjust the tint, opacity and blur over the airport map. Copy the generated markup into your project. The kit includes solid fallbacks for increased contrast and reduced transparency.
 
 Copy [ui-kit](ui-kit/) next to your HTML page. Load the stylesheet and add the `relay` class to the containing element.
 

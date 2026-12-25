@@ -39,24 +39,18 @@ def bundle_demo():
     page = page.replace("./ui-kit/relay.svg", inline(KIT / "relay.svg", "image/svg+xml"))
     page = page.replace('href="./docs/"', f'href="{SITE}docs/"')
     page = page.replace('href="./ui-kit/"', f'href="{SITE}ui-kit/"')
-    styles = re.sub(
-        r'@import url\("\./tokens\.css(?:\?[^"]*)?"\);',
-        lambda _: read(KIT / "tokens.css"),
-        read(KIT / "relay.css"),
+    styles = read(KIT / "relay.css").replace(
+        '@import url("./tokens.css");', read(KIT / "tokens.css")
     )
     for font in (KIT / "fonts").glob("*.woff2"):
         styles = styles.replace("./fonts/" + font.name, inline(font, "font/woff2"))
     styles += "\n" + read(ROOT / "layout.css") + "\n" + read(ROOT / "style.css")
     styles = "/*\n" + read(KIT / "fonts/LICENSE.txt") + "\n*/\n" + styles
-    page = re.sub(r'(?m)^[ \t]*<link rel="stylesheet"[^>]+>\n?', "", page)
+    page = re.sub(r'<link rel="stylesheet"[^>]+>', "", page)
     page = page.replace("</head>", "<style>" + styles + "</style>\n</head>")
     script = read(ROOT / "main.js").replace('href="./docs/', f'href="{SITE}docs/')
     script = script.replace('href="./ui-kit/', f'href="{SITE}ui-kit/')
-    page = re.sub(r'<script src="[^"]*theme\.js[^"]*"></script>',
-                  lambda _: "<script>" + read(KIT / "theme.js") + "</script>", page)
-    page = re.sub(r'(?m)^[ \t]*<script src="[^"]+"></script>\n?', "", page)
-    script = read(KIT / "concourse.js") + "\n" + script
-    page = page.replace("</body>", "<script>" + script + "</script>\n</body>")
+    page = page.replace('<script src="./main.js"></script>', "<script>" + script + "</script>")
     assert "./fonts/" not in page and "@import url(" not in page and "<script src=" not in page
     standalone = OUT / "Relay-UX.html"
     standalone.write_bytes(page.encode("utf-8"))

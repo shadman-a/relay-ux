@@ -16,9 +16,7 @@
 .travel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(322px, 29.5%);
-  position: relative;
-  isolation: isolate;
-  background: linear-gradient(125deg, #d8e7ec 0%, #e5eff3 45%, #c7dce4 100%);
+  background: var(--hint);
   overflow: hidden;
 }
 .transit {
@@ -27,12 +25,14 @@
   min-width: 0;
 }
 .mapPane {
+  background: linear-gradient(125deg, #d8e7ec 0%, #e5eff3 45%, #c7dce4 100%);
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 423px;
   flex: 1;
+  overflow: hidden;
 }
 .mapHead {
   display: flex;
@@ -46,8 +46,6 @@
 }
 .mapTitle {
   display: flex;
-  min-height: 44px;
-  padding-inline: 15px;
   align-items: center;
   gap: 9px;
   font-size: 15px;
@@ -55,10 +53,10 @@
   font-weight: 600;
 }
 .mapHead .switch {
-  --glass-opacity: 0.56;
+  background: #f5fbfda6;
 }
 .mapHead .switch button[aria-pressed="true"] {
-  background: #006685e8;
+  background: #11637c;
   color: #fff;
 }
 .mapImage {
@@ -72,8 +70,6 @@
 }
 .mapImage > svg {
   display: block;
-  overflow: visible;
-  pointer-events: none;
   width: 100%;
   height: auto;
   max-height: clamp(390px, 30vw, 506px);
@@ -97,9 +93,7 @@
   }
 }
 .transitFoot {
-  position: relative;
-  --glass-opacity: 0.78;
-  --glass-blur: 9px;
+  background: var(--hint);
   padding: 23px 28px;
   display: flex;
   justify-content: space-between;
@@ -121,7 +115,7 @@
   margin-top: 6px;
 }
 .pass {
-  z-index: 2;
+  background: linear-gradient(150deg, #13576b, #063949 64%, #072f41);
   color: white;
   display: flex;
   flex-direction: column;
@@ -140,7 +134,7 @@
 .pass .sm,
 .pass p,
 .pass .micro {
-  color: #e0f6ff;
+  color: #c1dfe7;
 }
 .pass .passTop {
   font-size: 14px;
@@ -153,7 +147,7 @@
   transform: rotate(45deg);
 }
 .pass .news {
-  color: #d5f99e;
+  color: #bae087;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.036em;
@@ -165,7 +159,7 @@
   line-height: 1.02;
 }
 .oldGate {
-  color: #d6edf6;
+  color: #c8dce3;
   font-size: 25px;
   display: flex;
   gap: 9px;
@@ -199,8 +193,7 @@
   font-size: 11px;
 }
 .boardingInfo {
-  border-top: 1px solid #c3f0ff70;
-  background: #002d3d26;
+  border-top: 1px dashed #7aa0ac;
   padding: 20px clamp(24px, 2.4vw, 46px);
   display: flex;
   align-items: center;
@@ -382,7 +375,7 @@
 .reviewGrid {
   display: grid;
   grid-template-columns: 54% 46%;
-  background: var(--glass-scene);
+  background: linear-gradient(128deg, #dfebf0, #eff5f5);
 }
 .pageStack {
   padding: 26px 48px 32px;
@@ -465,7 +458,8 @@
   color: var(--dim);
 }
 .inspect {
-  padding: 25px var(--g) 23px;
+  background: white;
+  padding: 25px 0 23px var(--g);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -740,10 +734,11 @@
 .authoring {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
-  background: var(--glass-scene);
+  background: var(--fog);
 }
 .docWrap {
   padding: 28px 7%;
+  background: #eaf2f5;
   display: flex;
   align-items: stretch;
 }
@@ -821,7 +816,8 @@
   padding: 7px 14px;
 }
 .asideSources {
-  padding: 29px var(--g) 23px;
+  background: white;
+  padding: 29px 0 23px var(--g);
   display: flex;
   flex-direction: column;
   gap: 17px;
@@ -936,7 +932,7 @@ dl.extra {
   justify-content: space-between;
   min-height: 350px;
   padding: 4.3% 5.2%;
-  --glass-opacity: 0.88;
+  background: linear-gradient(121deg, #062b38, #10536a);
   color: #f6fbff;
   overflow: hidden;
   isolation: isolate;
@@ -1087,7 +1083,7 @@ dl.extra {
   border: 0;
   border-bottom: 1px solid #86adbc;
   padding: 7px 0;
-  background: rgb(255 255 255 / 36%);
+  background: #fff;
   font-size: 19px;
 }
 .presentSide .primary {
@@ -1369,7 +1365,7 @@ button:focus-visible {
     padding: 20px 18px;
   }
   .inspect {
-    padding: 15px 18px 19px;
+    padding: 15px 0 19px 18px;
     gap: 12px;
   }
   .inspect h2 {
@@ -1541,6 +1537,7 @@ button:focus-visible {
   .travel {
     display: flex;
     flex-direction: column;
+    background: #fff;
     margin: 0 calc(-1 * var(--edge));
   }
   .transit {
@@ -1631,8 +1628,6 @@ button:focus-visible {
   .mapTitle {
     font-size: 13px;
     gap: 5px;
-    min-height: 42px;
-    padding-inline: 9px;
   }
   .mapTitle .ic {
     width: 20px;
@@ -1742,7 +1737,7 @@ button:focus-visible {
     border: 0;
   }
   .inspect {
-    padding: 20px 13px;
+    padding: 20px 0;
   }
   .pageStack {
     padding: 14px 16px 16px;
@@ -1846,6 +1841,7 @@ button:focus-visible {
   }
   .authoring {
     display: block;
+    background: #fff;
   }
   .docWrap {
     margin-inline: calc(-1 * var(--edge));
@@ -1860,7 +1856,7 @@ button:focus-visible {
     line-height: 1.55;
   }
   .asideSources {
-    padding: 23px 15px;
+    padding: 23px 0;
     gap: 14px;
   }
   .sourceFig .miniChart {
@@ -2246,171 +2242,4 @@ button:focus-visible {
       transform: none;
     }
   }
-}
-
-.travel .mapHead .glass {
-  box-shadow:
-    inset 0 0 0 1px #fff9,
-    0 3px 14px #154d6612;
-}
-.travel .boardingInfo {
-  min-height: 114px;
-}
-.travel .pass {
-  box-shadow:
-    inset 1px 0 #e1fcff8f,
-    -2px 0 9px #00415612;
-}
-.travel .transitFoot {
-  border: 0;
-  color: var(--ink);
-}
-.travel .mapTitle {
-  --glass-opacity: 0.56;
-}
-.people.glass {
-  --glass-opacity: 0.94;
-}
-.detailPanel.glass,
-.private.glass {
-  --pane-fill: 238 249 251;
-  --glass-opacity: 0.56;
-}
-.inspect.glass,
-.asideSources.glass {
-  --glass-opacity: 0.87;
-}
-.bigDisplay.glass {
-  --pane-fill: 0 45 65;
-}
-
-@media (max-width: 940px) {
-  .travel .boardingInfo {
-    min-height: 96px;
-  }
-}
-@media (max-width: 740px) {
-  .travel .boardingInfo {
-    min-height: 0;
-  }
-  .travel .pass {
-    box-shadow:
-      inset 0 -1px #ffffff8f,
-      0 6px 18px #00415615;
-  }
-  .travel .mapHead {
-    left: 12px;
-    right: 12px;
-  }
-  .travel .mapTitle {
-    padding-inline: 8px;
-  }
-}
-@media screen and (min-width: 941px) and (max-height: 800px) {
-  .travel .boardingInfo {
-    min-height: 94px;
-  }
-}
-
-/* Night: the route, selected bar and slide stay prominent. */
-[data-theme="dark"] .travel {
-  background: linear-gradient(125deg, #2a5064, #386278 45%, #204358);
-}
-[data-theme="dark"] .travel .mapHead .glass {
-  --glass-opacity: 0.78;
-  box-shadow:
-    inset 0 0 0 1px #ceffff45,
-    0 3px 16px #00132038;
-}
-[data-theme="dark"] .travel .mapHead .switch button[aria-pressed="true"] {
-  background: #82e8ff;
-  color: #022c3b;
-}
-[data-theme="dark"] .travel .pass {
-  box-shadow:
-    inset 0 0 0 1px #adeeff42,
-    -7px 0 38px #00192245;
-  --glass-opacity: 0.7;
-}
-[data-theme="dark"] .travel .transitFoot {
-  --glass-opacity: 0.83;
-}
-[data-theme="dark"] .pass .news {
-  color: #c1ff97;
-}
-[data-theme="dark"] .relay .passSteps .textbtn:hover {
-  background: none;
-}
-[data-theme="dark"] .person.active {
-  background: #42728b91;
-}
-[data-theme="dark"] .av0 {
-  background: #154d62;
-  color: #b3efff;
-}
-[data-theme="dark"] .av1 {
-  background: #314c3c;
-  color: #d8f391;
-}
-[data-theme="dark"] .av2 {
-  background: #59382f;
-  color: #ffc7a2;
-}
-[data-theme="dark"] .seatCheck {
-  color: var(--blue);
-}
-[data-theme="dark"] :is(.doc, .sheet) {
-  background: var(--paper);
-  box-shadow: var(--glass-shadow);
-}
-[data-theme="dark"] .mesa {
-  color: var(--ink);
-}
-[data-theme="dark"] .sheet .sourceLine {
-  border-color: var(--line);
-}
-[data-theme="dark"] .sheet .sourceLine.active,
-[data-theme="dark"] .matchline.active {
-  background: #31596a;
-}
-[data-theme="dark"] .axis:after {
-  background: #466479;
-}
-[data-theme="dark"] .axis.mid:after {
-  background: #78a1b1;
-}
-[data-theme="dark"] .col.active {
-  background: #88dbff14;
-}
-[data-theme="dark"] .relay .col:hover:not(:disabled) {
-  background: #a9e8fa20;
-}
-[data-theme="dark"] .col .val:not(.neg) {
-  background: linear-gradient(to top, #008cb3, #36cce2);
-}
-[data-theme="dark"] .col.active .val {
-  background: #faba44;
-}
-[data-theme="dark"] :is(.pull, .sourceFig, .inlineCite) {
-  background: #2b4e60;
-}
-[data-theme="dark"] .presentSide select {
-  background: #1b3548;
-}
-[data-theme="dark"] .presentSide .private textarea {
-  background: transparent;
-}
-[data-theme="dark"] .step:before {
-  background: #547488;
-}
-[data-theme="dark"] .step[aria-pressed="true"]:before {
-  background: var(--blue);
-}
-[data-theme="dark"] .relay .primary.stop {
-  background: #b24b29;
-  color: white;
-}
-[data-theme="dark"] .relay .primary.stop:hover {
-  background: #8a311c;
-  color: white;
 }

@@ -53,7 +53,7 @@ const pair = (a, b, ex = "") =>
   `<div class="pair ${ex}"><span class="meta">${a}</span><strong>${b}</strong></div>`;
 const tag = (t, c = "") => `<span class="tag ${c}">${t}</span>`;
 const group = (act, items, i, descr) =>
-  `<div class="switch glass" role="group" aria-label="${descr}">${items.map((t, j) => button(act + ":" + j, t, "", `aria-pressed="${j === i}"`)).join("")}</div>`;
+  `<div class="switch" role="group" aria-label="${descr}">${items.map((t, j) => button(act + ":" + j, t, "", `aria-pressed="${j === i}"`)).join("")}</div>`;
 const header = (k, t, side = "") =>
   `<div class="titleRow"><div><div class="kicker">${k}</div><h1>${t}</h1></div>${side ? `<div class="aside">${side}</div>` : ""}</div>`;
 const cash = (x) => "$" + Math.abs(x).toLocaleString("en-US");
@@ -115,9 +115,100 @@ function screen(n = page) {
   const switcher = views
     .map((x, i) => button("view:" + i, x, "", n === i ? 'aria-current="page"' : ""))
     .join("");
-  return `<header class="top glass glass-nav"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset" aria-label="UI examples">${switcher}</nav><div class="barTools"><a href="./docs/" target="_blank" rel="noopener">Docs</a><a href="./ui-kit/" target="_blank" rel="noopener">UI kit</a><relay-theme-toggle></relay-theme-toggle>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
+  return `<header class="top"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset" aria-label="UI examples">${switcher}</nav><div class="barTools"><a href="./docs/" target="_blank" rel="noopener">Docs</a><a href="./ui-kit/" target="_blank" rel="noopener">UI kit</a>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
  <main class="shell"><div class="pageView">${[journey, messages, review, sales, brief, present][n]()}</div>
  <footer class="appFoot"><div class="hintcap"><span class="dot">●</span><span>Local demo &nbsp; / &nbsp; Sample data</span></div><nav class="appLinks" aria-label="Resources"><a href="./docs/Relay-UX.pdf" target="_blank" rel="noopener">UX guide (PDF)</a><a href="https://github.com/shadman-a/relay-ux" target="_blank" rel="noopener">GitHub</a></nav><a href="${anchor}&amp;t=${min * 60 + sec}s" target="_blank" rel="noopener" title="Microsoft Productivity Future Vision (2011) · ${originals[n]}">${originals[n]} &nbsp; · &nbsp; ${film[n]} ${ic("external")}</a></footer></main>`;
+}
+function mapSvg() {
+  const project = (x, y) => [60 + x + 0.77 * y, 333 - 0.31 * x + 0.59 * y];
+  function block(x, y, w, h, d, roof = "#f6fbfd", face = "#aec6ce", side = "#91b1bc") {
+    const corners = [
+      [x, y],
+      [x + w, y],
+      [x + w, y + h],
+      [x, y + h],
+    ].map((v) => project(...v));
+    const pts = (indices) =>
+      indices.map(([i, dh]) => `${corners[i][0]},${corners[i][1] - dh}`).join(" ");
+    return `<polygon points="${pts([
+      [3, d],
+      [2, d],
+      [2, 0],
+      [3, 0],
+    ])}" fill="${face}"/><polygon points="${pts([
+      [2, d],
+      [1, d],
+      [1, 0],
+      [2, 0],
+    ])}" fill="${side}"/><polygon points="${pts([
+      [0, d],
+      [1, d],
+      [2, d],
+      [3, d],
+    ])}" fill="${roof}" stroke="#fff" stroke-width="1.35"/>`;
+  }
+  const planes = [
+    [142, 104, -54],
+    [356, 49, -54],
+    [693, 301, 126],
+    [817, 235, 126],
+    [32, 188, -54],
+  ];
+  const path = st.route ? "M22 54V0H343V78H362V0H568V-62" : "M22 54V0H568V-62";
+  let models = "",
+    seats = "",
+    way = "";
+  const codes = ["B06", "B08", "B10", "B12", "B14", "B16", "B18"];
+  for (let k = 0; k < 7; k++) {
+    let x = 48 + 104 * k;
+    models += block(x - 25, -116, 14, 39, 5, "#e5f0f3") + block(x - 37, -124, 27, 14, 4, "#eef7fb");
+    models += block(x - 36, -82, 49, 29, 12, "#f6fbfc");
+    models += block(x - 30, -76, 35, 12, 14, "#d3e6ec", "#bcd0d8");
+    if (k != 5) {
+      const [a, b] = project(x, -29);
+      way += `<text x="${a}" y="${b}" transform="rotate(-17 ${a} ${b})" fill="#4a7383" font-size="14" font-weight="600" text-anchor="middle">${codes[k]}</text>`;
+    }
+    if (k !== 3 && k !== 0) {
+      models += block(x - 12, 44, 48, 35, 11, "#e8f4f8");
+      models += block(x - 9, 55, 38, 11, 14, "#fff");
+    }
+    if (k < 6)
+      for (let i = 0; i < 5; i++) seats += block(x + 27 + 8 * i, -52, 6, 19, 4, "#c1dce5", "#9abdc8");
+  }
+  for (let x of [115, 221, 438, 545, 650]) {
+    models += block(x, 17, 35, 17, 8, "#fff") + block(x + 7, 17, 15, 17, 9, "#d4e7ec");
+  }
+  const cafe = st.route ? ["#126481", "#fff"] : ["#f9fdff", "#326878"];
+  return `<svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concourse B. Start at security. Pass B08, then ${st.route ? "stop at Juniper Coffee and return to the main hall" : "follow the main hall"} to B16.">
+ <defs>
+ <pattern id="floor" width="80" height="64" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.31 .77 .59 60 333)"><path d="M0 64V0H80" fill="none" stroke="#fff" stroke-width="1.3" opacity=".6"/></pattern>
+ <g id="jet"><path d="M0 -45Q-4 -43 -4 -34L-5 -10 -40 11 -40 16 -5 7 -3 31 -15 39 -15 42 0 40 15 42 15 39 3 31 5 7 40 16 40 11 5 -10 4 -34Q4 -43 0 -45Z"/><path d="M-16 1v-10h-4V3ZM16 1v-10h4V3Z"/></g>
+ <linearGradient id="walkway" x1=".1" y1="0" x2=".8" y2=".6"><stop stop-color="#cde2e9"/><stop offset="1" stop-color="#fbfeff"/></linearGradient>
+ </defs>
+ <rect width="860" height="420" fill="url(#floor)"/>
+ <g transform="matrix(1 -.31 .77 .59 60 333)" stroke="#f8fcff" fill="none">
+ <path d="M-180 -150H960M-180 -152H960M-180 157H960M-180 161H960" stroke-width="2"/>
+ <path d="M-180 -184H960M-180 184H960" stroke-width="2.3" stroke-dasharray="19 12"/>
+ <path d="M-60 -115H780M-60 110H780" stroke="#8bb2c1" stroke-dasharray="14 9" opacity=".45"/>
+ </g>
+ ${planes.map(([x, y, rot]) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(1.16 .92)"><use href="#jet" x="6" y="6" fill="#81a6b5" opacity=".28"/><use href="#jet" fill="#f7fbfd"/><path d="M0 -39V38" stroke="#c4dae4" stroke-width="2"/></g>`).join("")}
+ <g transform="matrix(1 -.31 .77 .59 60 340)"><rect x="-71" y="-82" width="810" height="166" fill="#7397a5" opacity=".34"/></g>
+ ${block(-70, -82, 804, 166, 6, "url(#walkway)", "#afcad5")}
+ ${block(298, 52, 95, 62, 8, "#e5f6f4", "#8ababb")}
+ ${block(287, 78, 46, 31, 16, "#fff") + block(372, 76, 42, 36, 12, "#d7e7ca")}
+ ${models}${seats}${way}
+ <g transform="matrix(1 -.31 .77 .59 60 333) translate(4 -6)">
+ <path class="mappath" d="${path}" stroke="white" stroke-width="14"/>
+ <path class="mappath routeTrace" d="${path}" pathLength="1" stroke="#009dc9" stroke-width="7"/>
+ </g>
+ <g transform="translate(123 352)"><circle r="25" fill="#09a7d1" opacity=".16"/><circle r="11" fill="#0077a5" stroke="#fff" stroke-width="4"/>
+ <rect x="20" y="-13" width="78" height="29" fill="#fff"/><text x="59" y="7" fill="#075b79" font-size="15" font-weight="600" text-anchor="middle">You</text></g>
+ <g transform="translate(581 114)"><circle r="14" fill="#007fa6" stroke="#fff" stroke-width="4"/><path d="M0 -6v-27" stroke="#0d5368" stroke-width="2"/>
+ <path d="M-47 -67H47V-20H6L0 -13 -6 -20H-47Z" fill="#0b465a"/><text fill="white" font-weight="600" text-anchor="middle" y="-34" font-size="26">B16</text></g>
+ <g transform="translate(473 265)"><circle r="9" fill="#fff" stroke="${st.route ? "#007ca2" : "#78a79f"}" stroke-width="4"/>
+ <rect x="-5" y="14" width="112" height="34" fill="${cafe[0]}" rx="1"/>
+ <g transform="translate(6 18)" fill="none" stroke="${cafe[1]}" stroke-width="1.65"><path d="M1 7h15v7q0 6-7 6t-8-6zM16 9q9 0 0 7M6 1v3m4-3v3"/></g>
+ <text x="37" y="37" fill="${cafe[1]}" font-size="16" font-weight="600">Coffee</text></g></svg>`;
 }
 function journey() {
   const routes = [
@@ -145,10 +236,10 @@ function journey() {
       '<div class="localClock"><div class="clockDigit num">8:42</div><div class="meta">AM<span class="place"><br>New York</span></div></div>',
     ) +
     `<div class="travel"><div class="transit">
- <div class="mapPane"><div class="mapHead"><div class="mapTitle glass">${ic("terminal")} Concourse B</div>${group("route", ["Direct", "Via coffee"], st.route, "Walking route")}</div>
- <div class="mapImage">${relayConcourse(st.route)}</div></div>
- <div class="transitFoot glass"><div><div class="walkTime">${mins} min ${st.route ? "via coffee" : "walk"}</div><p class="walkSub">Security to B16 &nbsp; · &nbsp; Arrive at ${next} AM</p></div>${button("steps", (st.steps ? "Flight details" : "Directions") + ic(st.steps ? "back" : "next"), "primary", 'aria-expanded="' + st.steps + '"')}</div>
- </div><aside class="pass glass glass--ink">${st.steps ? steps : pass}</aside></div>`
+ <div class="mapPane"><div class="mapHead"><div class="mapTitle">${ic("terminal")} Concourse B</div>${group("route", ["Direct", "Via coffee"], st.route, "Walking route")}</div>
+ <div class="mapImage">${mapSvg()}</div></div>
+ <div class="transitFoot"><div><div class="walkTime">${mins} min ${st.route ? "via coffee" : "walk"}</div><p class="walkSub">Security to B16 &nbsp; · &nbsp; Arrive at ${next} AM</p></div>${button("steps", (st.steps ? "Flight details" : "Directions") + ic(st.steps ? "back" : "next"), "primary", 'aria-expanded="' + st.steps + '"')}</div>
+ </div><aside class="pass">${st.steps ? steps : pass}</aside></div>`
   );
 }
 
@@ -202,7 +293,7 @@ function approvalControl(i) {
     a = `<div><div class="meta">Room request</div><h3>Quarterly review</h3></div><div class="choice" role="group" aria-label="Layout">${setups.map((d, k) => button("layout:" + k, d, "", `aria-pressed="${j === k}"`)).join("")}</div>`;
     b = `<div class="kicker">Capacity</div><div class="price">${[12, 40, 20][j]} seats</div><p class="sm">${["One table and a display", "Rows facing the stage", "Four tables and a whiteboard"][j]}</p>`;
   }
-  return `<div class="req"><div class="reqL">${a}</div><div class="reqR glass">${b}</div></div>`;
+  return `<div class="req"><div class="reqL">${a}</div><div class="reqR">${b}</div></div>`;
 }
 function messages() {
   const i = st.thread,
@@ -231,7 +322,7 @@ function messages() {
       "Messages",
       `<div class="infoBadge"><b>${open}</b> awaiting ${open === 1 ? "a reply" : "replies"}</div>`,
     ) +
-    `<div class="messageGrid stageBody"><nav class="people glass" aria-label="Threads">${inbox}</nav><div class="messageView"><div class="split"><div><b>${name}</b> &nbsp; <span class="dim">${company}</span></div><time class="sm">${time}</time></div><p class="msg">${msg}</p>
+    `<div class="messageGrid stageBody"><nav class="people" aria-label="Threads">${inbox}</nav><div class="messageView"><div class="split"><div><b>${name}</b> &nbsp; <span class="dim">${company}</span></div><time class="sm">${time}</time></div><p class="msg">${msg}</p>
  ${!decision && !st.revision ? approvalControl(i) : ""}
  ${answer}
  ${decision ? `<p class="sm">Saved in this demo thread. No message was sent.</p>` : ""}
@@ -292,7 +383,7 @@ function review() {
       ),
     ) +
     `<div class="reviewGrid stageBody">${sheet}
- <div class="inspect glass"><div><h2>${summary}</h2><p class="sm">Select a field to locate it in the order.</p></div>
+ <div class="inspect"><div><h2>${summary}</h2><p class="sm">Select a field to locate it in the order.</p></div>
  <div class="details"><div class="matchline rhead"><span>Field</span><span>Order</span><span>CRM</span><span></span></div>${list}</div>
  <div class="inspectDetails"><div><h3>${label}</h3><p>${delta}${st.defer && j === 0 && !st.applied ? " Review paused. The discrepancy remains open." : ""}</p></div><div class="actions">${cta}</div></div>
  </div></div>`
@@ -380,7 +471,7 @@ function sales() {
     header("Quarter 2 &nbsp; / &nbsp; Sales team", "Booked revenue", groupCTA) +
     `<div class="analytics stageBody"><div class="vizArea">
  <div class="headMetrics">${pair("Quarter total", quantity(gross)) + pair("Goal", "$650,000") + pair("Difference", "+" + quantity(total), "positive")}</div>
- ${plot()}</div><aside class="detailPanel glass">
+ ${plot()}</div><aside class="detailPanel">
  <div><div class="kicker">Selected ${st.period ? "period" : "week"}</div><h2>${d.label}</h2></div>
  <div>${amountRow("Booked", quantity(d.actual)) + amountRow("Plan", quantity(d.target))}<div style="margin-top:11px" class="${d.dv > 0 ? "gto" : "ato"}">${change(d.dv)}</div></div>
  <p>${d.desc}</p><div class="actions">${button("toBrief", ic("note") + "Draft from selection")}${st.period ? button("drill", "See weeks " + ic("next"), "textbtn") : ""}</div>
@@ -436,7 +527,7 @@ function brief() {
  <h2>Sales review</h2>${draft}
  ${!added && st.prior ? '<p class="hint">Current finding · ' + sourceCopy(periodData(st.prior.period)[st.prior.point]) + "</p>" : ""}${suggestion}
  </article></div>
- <aside class="asideSources glass"><div class="kicker">Source 01</div><h2>${d.label} sales</h2>
+ <aside class="asideSources"><div class="kicker">Source 01</div><h2>${d.label} sales</h2>
  <div class="sourceFig"><strong>${change(d.dv)}</strong>${littleGraph(st.source)}<div class="sm">Q2 &nbsp; · &nbsp; ${st.source.period ? "Fiscal periods" : "Weekly sales"} vs. plan</div></div>
  <div>${amountRow("Booked", quantity(d.actual)) + amountRow("Plan", quantity(d.target))}</div>
  <div class="sm">${d.desc}</div>
@@ -479,7 +570,7 @@ function showScreen() {
   st.slide = Math.min(st.slide, items.length - 1);
   const s = items[st.slide],
     phase = st.slide + 1;
-  return `<div class="bigDisplay glass glass--ink" aria-label="Shared slide">
+  return `<div class="bigDisplay" aria-label="Shared slide">
  ${split(`<div class="sumName">${symbol}${s.cat}</div>`, `<span class="sm">${phase} &nbsp; / &nbsp; ${items.length}</span>`)}
  <div class="audWords">${s.amount ? `<div class="audNumber">${s.amount}</div><div class="audLabel">${s.line}</div>` : `<p class="audNote ${s.text.length > 145 ? "long" : ""}">${esc(s.text)}</p>`}</div>
  ${s.amount ? `<div class="audChart">${littleGraph(st.slide ? savedSource() : { period: 0, point: -1 }, true)}</div>` : ""}
@@ -513,7 +604,7 @@ function present() {
  <div><label for="dest" class="kicker">Show on</label><select id="dest" ${active ? "disabled" : ""}><option value="0" ${st.dest === 0 ? "selected" : ""}>Studio display</option><option value="1" ${st.dest === 1 ? "selected" : ""}>Meeting window</option></select></div>
  <p class="sm">${slides().length} slides from the quarterly brief. ${active ? "This is a local simulation." : "Only the slides will appear in the audience view."}</p>
  ${act}
- <div class="private glass"><label for="private" class="meta">${ic("lock")}Private notes</label><textarea id="private" rows="5" spellcheck="false" maxlength="640">${esc(st.privateNote)}</textarea></div>
+ <div class="private"><label for="private" class="meta">${ic("lock")}Private notes</label><textarea id="private" rows="5" spellcheck="false" maxlength="640">${esc(st.privateNote)}</textarea></div>
  ${!active ? button("view:4", ic("prev") + "Edit the brief", "textbtn") : ""}
  </aside></div>`
   );
