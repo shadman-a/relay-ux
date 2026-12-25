@@ -52,7 +52,12 @@ def bundle_demo():
     script = script.replace('href="./ui-kit/', f'href="{SITE}ui-kit/')
     page = page.replace('<script src="./main.js"></script>', "<script>" + script + "</script>")
     assert "./fonts/" not in page and "@import url(" not in page and "<script src=" not in page
-    (OUT / "Relay-UX.html").write_text(page, encoding="utf-8")
+    standalone = OUT / "Relay-UX.html"
+    standalone.write_bytes(page.encode("utf-8"))
+    with ZipFile(OUT / "relay-offline.zip", "w") as archive:
+        item = ZipInfo(standalone.name, (2026, 1, 1, 0, 0, 0))
+        item.external_attr = 0o100644 << 16
+        archive.writestr(item, standalone.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
 if __name__ == "__main__":

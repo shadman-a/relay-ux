@@ -19,7 +19,7 @@ All records are fictional. The demo runs entirely in the browser. It simulates r
 
 - [UI kit ZIP](https://shadman-a.github.io/relay-ux/downloads/relay-ui-kit.zip) includes a working approval component, CSS and JSON tokens, local fonts, 40 SVG icons, and a reference page.
 - [Eight-page UX guide](https://shadman-a.github.io/relay-ux/docs/Relay-UX.pdf) shows the desktop and phone layouts.
-- [Offline demo](https://shadman-a.github.io/relay-ux/downloads/Relay-UX.html) puts all six interactive examples and their fonts into one HTML file. Save the linked file to use it offline.
+- [Offline demo ZIP](https://shadman-a.github.io/relay-ux/downloads/relay-offline.zip) puts all six interactive examples and their fonts into [one HTML file](https://shadman-a.github.io/relay-ux/downloads/Relay-UX.html). Unzip it and open `Relay-UX.html` in a browser.
 
 ## Run locally
 
