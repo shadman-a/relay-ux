@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="./theme.js?v=2"></script>
     <title>Relay · Approval example</title>
-    <link rel="stylesheet" href="./relay.css" />
+    <link rel="stylesheet" href="./relay.css?v=2" />
     <link rel="icon" href="./relay.svg" />
     <style>
       body {
@@ -12,14 +13,17 @@
         max-width: 880px;
         padding: clamp(16px, 5vw, 54px);
       }
-      h1 {
+      header {
         margin-bottom: 28px !important;
       }
     </style>
   </head>
-  <body class="relay">
+  <body class="relay glass-bg">
     <main>
-      <h1>Annual proposal</h1>
+      <header class="split">
+        <h1>Annual proposal</h1>
+        <relay-theme-toggle></relay-theme-toggle>
+      </header>
       <section class="vstack" aria-label="Discount approval" data-approval>
         <div class="req">
           <div class="reqL">
@@ -32,7 +36,7 @@
               <button type="button" data-rate="15" aria-pressed="false">15%</button>
             </div>
           </div>
-          <div class="reqR" aria-live="polite" aria-atomic="true">
+          <div class="reqR glass" aria-live="polite" aria-atomic="true">
             <div class="kicker">Annual total</div>
             <output class="price num">$25,920</output>
             <p class="sm num" data-saving>$2,880 off the list price</p>
@@ -52,6 +56,6 @@
         <p class="sm">Sample data. This approval stays in the browser.</p>
       </section>
     </main>
-    <script src="./starter.js"></script>
+    <script src="./starter.js?v=2"></script>
   </body>
 </html>

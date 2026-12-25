@@ -3,24 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script src="./ui-kit/theme.js?v=2"></script>
     <title>Relay · Future Vision UX</title>
     <meta
       name="description"
       content="Six interactive UX examples with shared components, from choosing a route to presenting a report."
     />
     <link rel="icon" href="./ui-kit/relay.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./ui-kit/relay.css" />
-    <link rel="stylesheet" href="./layout.css" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./ui-kit/relay.css?v=2" />
+    <link rel="stylesheet" href="./layout.css?v=2" />
+    <link rel="stylesheet" href="./style.css?v=2" />
   </head>
-  <body class="relay">
+  <body class="relay glass-bg">
     <noscript
       >These examples need JavaScript. <a href="./docs/">Read the UX guide</a> or
       <a href="./ui-kit/">open the UI kit</a>.</noscript
     >
     <div id="app"></div>
     <div class="sr" role="status" aria-live="polite" id="announce"></div>
-    <dialog id="resetModal" aria-labelledby="resetTitle">
+    <dialog class="glass" id="resetModal" aria-labelledby="resetTitle">
       <h2 id="resetTitle">Reset the examples?</h2>
       <p>This clears your changes to all six screens, including the draft and private notes.</p>
       <div class="row actions">
@@ -28,6 +29,7 @@
         ><button class="primary" data-act="confirmReset">Reset all</button>
       </div>
     </dialog>
-    <script src="./main.js"></script>
+    <script src="./ui-kit/concourse.js?v=2"></script>
+    <script src="./main.js?v=2"></script>
   </body>
 </html>

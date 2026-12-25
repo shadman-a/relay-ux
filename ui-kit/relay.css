@@ -1,4 +1,4 @@
-@import url("./tokens.css");
+@import url("./tokens.css?v=2");
 @font-face {
   font-family: Relay;
   src: url("./fonts/OpenSans-Light.woff2") format("woff2");
@@ -25,7 +25,7 @@
   font-family: var(--ui-font);
   color: var(--ink);
   font-weight: 400;
-  background: #fff;
+  background: var(--paper);
   line-height: 1.5;
   font-size: 16px;
   font-synthesis: none;
@@ -477,4 +477,323 @@
 }
 :where(.relay) [hidden] {
   display: none !important;
+}
+
+/* A light field behind the glass. Opt in on the page or a section. */
+.relay.glass-bg,
+:where(.relay) .glass-bg {
+  --glass-scene:
+    linear-gradient(
+      115deg,
+      #ffffff3b 0 30%,
+      transparent 30.1% 62%,
+      #ffffff55 62.1% 68%,
+      transparent 68.1%
+    ),
+    linear-gradient(154deg, transparent 0 51%, #0091b930 51.1%, transparent 81%),
+    linear-gradient(115deg, #c9e3e9, #ebf5f7 46%, #91cbda 92%, #87b7c7);
+  background:
+    linear-gradient(109deg, transparent 0 55%, #ffffff82 55.1% 63%, transparent 63.1% 100%),
+    linear-gradient(154deg, transparent 0 37%, #fff9 37.1%, transparent 65%),
+    linear-gradient(111deg, #fff9 0 18%, transparent 18.1% 73%, #ffffff68 73.1%, transparent 83%),
+    radial-gradient(ellipse 60% 83% at 100% 10%, #addce6 0, transparent 83%),
+    radial-gradient(ellipse 42% 65% at 12% 95%, #d0edf0, transparent 86%),
+    linear-gradient(140deg, #e5f3f8 0, #fcfefe 39%, #f9fcfc 65%, #e1eff5 100%);
+  background-attachment: fixed;
+}
+body.glass-bg {
+  min-height: 100vh;
+}
+
+/* Material is applied to a pane's backing only. Its foreground stays sharp. */
+.relay .glass {
+  --pane-fill: 255 255 255;
+  --pane-alpha: var(--glass-frost-opacity);
+  --pane-blur: var(--glass-frost-blur);
+  --pane-rim: var(--glass-edge);
+  --pane-sheen: linear-gradient(119deg, #ffffff48, transparent 44%, #ffffff20 68%, transparent 68.2%);
+  background: #f4fafc;
+  box-shadow:
+    inset 0 0 0 1px var(--pane-rim),
+    var(--glass-shadow);
+}
+.relay .glass--ink {
+  --pane-fill: 0 50 69;
+  --pane-alpha: var(--glass-ink-opacity);
+  --pane-blur: var(--glass-ink-blur);
+  --pane-rim: rgb(224 248 255 / 44%);
+  --pane-sheen:
+    linear-gradient(
+      119deg,
+      #ffffff0c 0 35%,
+      #dffaff21 35.1%,
+      transparent 35.4% 69%,
+      #ace8ff0d 69.15%,
+      transparent 90%
+    ),
+    linear-gradient(151deg, #30a8bb26, #033d531a 49%, #001e347a);
+  color: white;
+  background: #0a4155;
+}
+:where(.relay) .glass--ink :is(p, .kicker, .meta, .sm) {
+  color: #e0f6ff;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .relay .glass {
+    background: var(--pane-sheen), rgb(var(--pane-fill) / var(--glass-opacity, var(--pane-alpha)));
+    -webkit-backdrop-filter: blur(var(--glass-blur, var(--pane-blur))) saturate(var(--glass-saturation));
+    backdrop-filter: blur(var(--glass-blur, var(--pane-blur))) saturate(var(--glass-saturation));
+  }
+}
+.relay .glass-nav {
+  --glass-opacity: 0.67;
+  --glass-blur: 22px;
+  border-bottom: 1px solid #679aaf3d;
+  box-shadow:
+    inset 0 -1px #ffffffab,
+    0 3px 18px #1a516b09;
+}
+.relay dialog.glass {
+  --glass-opacity: 0.84;
+  box-shadow:
+    0 22px 74px #00354c33,
+    inset 0 0 0 1px #fff;
+}
+@media screen and (min-height: 540px) {
+  .relay .glass-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+}
+.relay .req {
+  background: var(--glass-scene, #cfe5ed);
+  box-shadow: var(--glass-shadow);
+}
+.relay .reqL {
+  background: #fbfefecc;
+}
+.relay .reqR.glass {
+  --glass-opacity: 0.32;
+  --glass-blur: 9px;
+}
+.relay .reqR .sm {
+  color: #284d61;
+}
+.relay .reqR .kicker {
+  color: #005771;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .relay .glass,
+  .relay dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .relay .glass,
+  .relay .reqL {
+    background: #f4fafc;
+  }
+  .relay .glass--ink {
+    background: #083745;
+  }
+  .relay.glass-bg,
+  :where(.relay) .glass-bg {
+    background: #fff;
+  }
+  .relay .glass-nav {
+    border-bottom: 1px solid #7998a3;
+  }
+}
+
+/* The same native button appears in the demo, guide, kit and starter. */
+relay-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.relay relay-theme-toggle button {
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+relay-theme-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+relay-theme-toggle .sun,
+[data-theme="dark"] relay-theme-toggle .moon {
+  display: none;
+}
+[data-theme="dark"] relay-theme-toggle .sun {
+  display: block;
+}
+
+/* Night palette for reusable controls and translucent planes. */
+[data-theme="dark"] .relay.glass-bg,
+[data-theme="dark"] .relay .glass-bg {
+  --glass-scene:
+    linear-gradient(
+      115deg,
+      #d1fbff0d 0 30%,
+      transparent 30.1% 62%,
+      #8ee9ff11 62.1% 68%,
+      transparent 68.1%
+    ),
+    linear-gradient(153deg, transparent 0 51%, #31c5dc28 51.1%, transparent 81%),
+    linear-gradient(115deg, #103345, #0c2638 46%, #1c5265 92%, #123743);
+  background:
+    linear-gradient(109deg, transparent 0 55%, #acdcff0a 55.1% 63%, transparent 63.1%),
+    linear-gradient(154deg, transparent 0 37%, #92e9ff0c 37.1%, transparent 65%),
+    linear-gradient(111deg, #b2ecff08 0 18%, transparent 18.1% 73%, #abeafe0d 73.1%, transparent 83%),
+    radial-gradient(ellipse 52% 76% at 100% 6%, #10445a 0, transparent 86%),
+    radial-gradient(ellipse 45% 70% at 0% 105%, #063445, transparent 88%),
+    linear-gradient(135deg, #0c2333, #071924 44%, #071622 64%, #0b2233);
+  background-attachment: fixed;
+}
+[data-theme="dark"] .relay .glass {
+  --pane-fill: 17 47 65;
+  --pane-sheen: linear-gradient(119deg, #d3f5ff0d, transparent 47%, #98ddff07 68%, transparent 68.2%);
+}
+[data-theme="dark"] .relay .glass--ink {
+  --pane-fill: 0 19 33;
+  --pane-rim: rgb(152 224 250 / 28%);
+  --pane-sheen:
+    linear-gradient(
+      119deg,
+      #ffffff03 0 35%,
+      #96ddff19 35.1%,
+      transparent 35.4% 69%,
+      #ace8ff0b 69.15%,
+      transparent 90%
+    ),
+    linear-gradient(148deg, #19b3dd30, #15324718 55%, #03172690);
+}
+[data-theme="dark"] .relay .glass-nav {
+  --pane-fill: 4 22 35;
+  --glass-opacity: 0.74;
+  box-shadow:
+    inset 0 -1px #e0feff0a,
+    0 4px 16px #010e1921;
+}
+[data-theme="dark"] .relay dialog.glass {
+  --glass-opacity: 0.94;
+  box-shadow: 0 18px 70px #0006;
+  border-color: var(--line);
+}
+[data-theme="dark"] .relay dialog::backdrop {
+  background: #010e1885;
+}
+[data-theme="dark"] .relay .reqL {
+  background: #0a1f2cd4;
+}
+[data-theme="dark"] .relay .reqR.glass {
+  --pane-fill: 23 86 103;
+  --glass-opacity: 0.42;
+}
+[data-theme="dark"] .relay .reqR :is(.sm, .kicker) {
+  color: var(--body);
+}
+[data-theme="dark"] .relay button:hover:not(:disabled) {
+  background: #1b485c;
+  color: #f4fbfe;
+}
+[data-theme="dark"] .relay :is(.primary, .choice button[aria-pressed="true"]) {
+  background: var(--ocean);
+  color: #062433;
+  border-color: var(--ocean);
+}
+[data-theme="dark"] .relay .primary:hover:not(:disabled),
+[data-theme="dark"] .relay .choice button[aria-pressed="true"]:hover {
+  background: #b4f3ff;
+  color: #061c2a;
+}
+[data-theme="dark"] .relay .secondary {
+  box-shadow: inset 0 0 0 1px #6292a6;
+}
+[data-theme="dark"] .relay .choice button {
+  border-color: #5a879b;
+}
+[data-theme="dark"] .relay .switch button[aria-pressed="true"] {
+  background: #1b4b61;
+  color: #d7f8ff;
+}
+[data-theme="dark"] .relay .tag {
+  background: #114256;
+  color: #a3eefe;
+}
+[data-theme="dark"] .relay .tag.ok {
+  background: var(--pale);
+  color: var(--green);
+}
+[data-theme="dark"] .relay .tag.orange {
+  background: #4d371e;
+  color: #ffcd85;
+}
+[data-theme="dark"] .relay .tag.gray {
+  background: var(--fog);
+  color: var(--dim);
+}
+[data-theme="dark"] .relay :is(textarea, input[type="text"]) {
+  border-color: #537a8b;
+  background: #081c29;
+}
+[data-theme="dark"] .relay .teal {
+  color: var(--sea);
+}
+[data-theme="dark"] .relay .glass-bg {
+  color: var(--ink);
+}
+
+/* SVG geometry stays identical in both palettes. */
+[data-theme="dark"] .relay {
+  --map-grid: #426276;
+  --map-outline: #75a3b5;
+  --map-roof: #487389;
+  --map-face: #244258;
+  --map-side: #132c3e;
+  --map-skylight: #80a8b8;
+  --map-seat: #5f8297;
+  --map-cafe: #34606d;
+  --map-garden: #4f796d;
+  --map-stripe: #537786;
+  --map-shadow: #010a0f;
+  --map-jet: #8cb6c3;
+  --map-fuselage: #ccebf1;
+  --map-paving: #1b3f51;
+  --map-paving-end: #28566a;
+  --map-halo: #06405b;
+  --map-route: #32eaff;
+  --map-code: #d5f1ff;
+  --map-chip: #112d40;
+  --map-gate: #a8f2ff;
+  --map-label: #062b3d;
+  --map-active: #007897;
+}
+[data-theme="dark"] .routeTrace {
+  filter: drop-shadow(0 0 5px #00cfee88);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  [data-theme="dark"] .relay .glass {
+    background: #102e41;
+  }
+  [data-theme="dark"] .relay .glass--ink {
+    background: #082236;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-theme="dark"] .relay .glass,
+  [data-theme="dark"] .relay .reqL {
+    background: #102e41;
+  }
+  [data-theme="dark"] .relay .glass--ink {
+    background: #082236;
+  }
+  [data-theme="dark"] .relay.glass-bg,
+  [data-theme="dark"] .relay .glass-bg {
+    background: var(--paper);
+  }
 }

@@ -3,23 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="./theme.js?v=2"></script>
     <title>Relay UI kit · Relay</title>
     <meta
       name="description"
       content="Use the same controls, typography, colors and icons as the six interactive examples. Plain HTML, CSS and JavaScript."
     />
     <link rel="icon" href="./relay.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./relay.css" />
-    <link rel="stylesheet" href="./reference.css" />
+    <link rel="stylesheet" href="./relay.css?v=2" />
+    <link rel="stylesheet" href="./reference.css?v=2" />
   </head>
-  <body class="relay" id="top">
-    <header class="refHeader">
+  <body class="relay glass-bg" id="top">
+    <header class="refHeader glass glass-nav">
       <div class="refShell refBar">
         <a class="refLogo" href="../"><img src="./relay.svg" alt="" />Relay</a>
         <nav class="refNav" aria-label="Project">
           <a href="../">Examples</a><a href="../docs/">Docs</a
           ><a href="./" aria-current="page">UI kit</a>
         </nav>
+        <relay-theme-toggle></relay-theme-toggle>
         <a class="fileLink" href="https://github.com/shadman-a/relay-ux"
           >GitHub
           <svg
@@ -67,8 +69,9 @@
         ></a>
       </div>
       <nav class="indexRow" aria-label="On this page">
-        <a href="#components">Components</a><a href="#setup">Setup</a><a href="#states">States</a
-        ><a href="#color">Color</a><a href="#type">Type and space</a><a href="#icons">Icons</a>
+        <a href="#components">Components</a><a href="#glass">Glass</a><a href="#setup">Setup</a
+        ><a href="#states">States</a><a href="#color">Color</a><a href="#type">Type and space</a
+        ><a href="#icons">Icons</a>
       </nav>
       <section class="reference" id="components">
         <div class="side">
@@ -109,7 +112,7 @@
                   <button type="button" data-rate="15" aria-pressed="false">15%</button>
                 </div>
               </div>
-              <div class="reqR" aria-live="polite" aria-atomic="true">
+              <div class="reqR glass" aria-live="polite" aria-atomic="true">
                 <div class="kicker">Annual total</div>
                 <output class="price num">$25,920</output>
                 <p class="sm num" data-saving>$2,880 off the list price</p>
@@ -130,9 +133,100 @@
           </section>
         </div>
       </section>
+      <section class="reference" id="glass" aria-labelledby="glassTitle">
+        <div class="side">
+          <div class="kicker">02 &nbsp; / &nbsp; Glass</div>
+          <h2 id="glassTitle">Glass surfaces</h2>
+          <p>
+            Use frosted glass for controls and a darker tint for the boarding pass. Adjust the surface
+            until the map is visible and the gate number is easy to read.
+          </p>
+          <a class="fileLink" href="../#journey">See it in Journey →</a>
+        </div>
+        <div class="glassDemo">
+          <div class="glassStage">
+            <div class="glassMap" aria-hidden="true"></div>
+            <div class="glass glass--ink boardingSample">
+              <div class="sampleFlight">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  class="ic"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.65"
+                >
+                  <path
+                    d="M12 2c1 0 1.5 1 1.5 2.3V9l8.5 5v2l-8.5-2.5V19l3 2v1L12 21l-4.5 1v-1l3-2v-5.5L2 16v-2l8.5-5V4.3C10.5 3 11 2 12 2Z"
+                  />
+                </svg>
+                Flight 182
+              </div>
+              <div class="sampleGate">B16</div>
+              <div class="sampleTime">Boarding at 9:00 AM</div>
+            </div>
+          </div>
+          <div class="glassControls">
+            <div class="controlLine">
+              <div class="switch" role="group" aria-label="Glass finish">
+                <button type="button" aria-pressed="false" data-finish="frost">Frosted</button>
+                <button type="button" aria-pressed="true" data-finish="ink">Tinted</button>
+              </div>
+              <button type="button" class="tiny" id="resetGlass">Reset</button>
+            </div>
+            <div class="sliders">
+              <label for="opacity"
+                >Opacity <output for="opacity" id="glassAlpha">76%</output>
+                <input id="opacity" type="range" min="60" max="100" value="76" step="1" />
+              </label>
+              <label for="blur"
+                >Blur <output for="blur" id="glassRadius">6 px</output>
+                <input id="blur" type="range" min="0" max="32" value="6" step="1" />
+              </label>
+            </div>
+          </div>
+          <p class="sm" id="solidNotice" hidden>
+            This display uses the solid fallback. The controls still update the code.
+          </p>
+          <div class="codeSample">
+            <div class="split">
+              <span class="meta">Glass markup</span
+              ><button type="button" data-copy>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  class="ic"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.65"
+                >
+                  <path d="M8 8h13v13H8ZM3 16V3h13" />
+                </svg>
+                Copy
+              </button>
+            </div>
+            <pre><code id="glassCode">&lt;div class="glass glass--ink"&gt;Gate B16&lt;/div&gt;</code></pre>
+          </div>
+          <p class="sm">
+            Place the snippet inside a <code>.relay</code> container, over an image or the
+            <code>.glass-bg</code> background. The same classes switch to solid fills when the browser
+            requests reduced transparency or higher contrast.
+          </p>
+        </div>
+      </section>
       <section class="reference" id="setup">
         <div class="side">
-          <div class="kicker">02 &nbsp; / &nbsp; Setup</div>
+          <div class="kicker">03 &nbsp; / &nbsp; Setup</div>
           <h2>Add Relay</h2>
           <p>
             Unzip the kit beside your HTML file. Keep the ui-kit folder intact so the stylesheet can find
@@ -248,7 +342,7 @@
       </section>
       <section class="reference" id="states">
         <div class="side">
-          <div class="kicker">03 &nbsp; / &nbsp; States</div>
+          <div class="kicker">04 &nbsp; / &nbsp; States</div>
           <h2>Review status</h2>
           <p>
             Try each state. A label and one sentence explain what changed, even when the color is hard to
@@ -295,11 +389,11 @@
       </section>
       <section class="reference" id="color">
         <div class="side">
-          <div class="kicker">04 &nbsp; / &nbsp; Color</div>
+          <div class="kicker">05 &nbsp; / &nbsp; Color</div>
           <h2>Color roles</h2>
           <p>
-            Use ink for headings, ocean for primary actions and sky for selection marks. Choose a swatch
-            to copy its hex value.
+            Switch the theme above to compare light and dark colors. Select a swatch to copy its current
+            hex value.
           </p>
           <a class="fileLink" href="./tokens.json" download
             >Download JSON
@@ -325,8 +419,8 @@
               <i style="--value: var(--ink)"></i><span>ink</span><code>#143A49</code></button
             ><button class="swatch" type="button" data-value="#365765" aria-label="Copy body #365765">
               <i style="--value: var(--body)"></i><span>body</span><code>#365765</code></button
-            ><button class="swatch" type="button" data-value="#526f7a" aria-label="Copy dim #526f7a">
-              <i style="--value: var(--dim)"></i><span>dim</span><code>#526F7A</code></button
+            ><button class="swatch" type="button" data-value="#415f6d" aria-label="Copy dim #415f6d">
+              <i style="--value: var(--dim)"></i><span>dim</span><code>#415F6D</code></button
             ><button class="swatch" type="button" data-value="#637e88" aria-label="Copy muted #637e88">
               <i style="--value: var(--muted)"></i><span>muted</span><code>#637E88</code></button
             ><button class="swatch" type="button" data-value="#006c91" aria-label="Copy blue #006c91">
@@ -339,8 +433,13 @@
               <i style="--value: var(--sea)"></i><span>sea</span><code>#068D99</code></button
             ><button class="swatch" type="button" data-value="#fff" aria-label="Copy paper #fff">
               <i style="--value: var(--paper)"></i><span>paper</span><code>#FFF</code></button
-            ><button class="swatch" type="button" data-value="#d5e4e9" aria-label="Copy line #d5e4e9">
-              <i style="--value: var(--line)"></i><span>line</span><code>#D5E4E9</code></button
+            ><button
+              class="swatch"
+              type="button"
+              data-value="#477e9338"
+              aria-label="Copy line #477e9338"
+            >
+              <i style="--value: var(--line)"></i><span>line</span><code>#477E9338</code></button
             ><button class="swatch" type="button" data-value="#edf5f8" aria-label="Copy fog #edf5f8">
               <i style="--value: var(--fog)"></i><span>fog</span><code>#EDF5F8</code></button
             ><button class="swatch" type="button" data-value="#f4f9fb" aria-label="Copy hint #f4f9fb">
@@ -363,7 +462,7 @@
       </section>
       <section class="reference" id="type">
         <div class="side">
-          <div class="kicker">05 &nbsp; / &nbsp; Type</div>
+          <div class="kicker">06 &nbsp; / &nbsp; Type</div>
           <h2>Type and space</h2>
           <p>
             Open Sans in three weights. Use tabular numerals for amounts and the spacing scale for gaps
@@ -422,7 +521,7 @@
       </section>
       <section class="reference" id="icons">
         <div class="side">
-          <div class="kicker">06 &nbsp; / &nbsp; Icons</div>
+          <div class="kicker">07 &nbsp; / &nbsp; Icons</div>
           <h2>40 icons</h2>
           <p>
             Select an icon to download its SVG. Each uses a 24 × 24 viewBox and a 1.65 stroke. Inline the
@@ -1129,7 +1228,8 @@
       </footer>
     </div>
     <div role="status" class="notice" aria-live="polite"></div>
-    <script src="./starter.js"></script>
-    <script src="./reference.js"></script>
+    <script src="./concourse.js?v=2"></script>
+    <script src="./starter.js?v=2"></script>
+    <script src="./reference.js?v=2"></script>
   </body>
 </html>

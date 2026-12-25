@@ -3,15 +3,75 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>"use strict";
+
+// Load in the head so the first paint already uses the selected palette.
+(() => {
+  const key = "relay-ux:theme";
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const valid = (value) => (value === "light" || value === "dark" ? value : null);
+  let preference = null;
+  try {
+    preference = valid(localStorage.getItem(key));
+  } catch {
+    // Opening a local file or blocking storage still allows changes on this page.
+  }
+
+  function apply() {
+    root.dataset.theme = preference || (system.matches ? "dark" : "light");
+    document.querySelectorAll("relay-theme-toggle").forEach((el) => el.update?.());
+    document.dispatchEvent(new CustomEvent("relay-theme-change", { detail: root.dataset.theme }));
+  }
+  apply();
+
+  system.addEventListener("change", () => {
+    if (!preference) apply();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  class RelayThemeToggle extends HTMLElement {
+    connectedCallback() {
+      if (!this.button) {
+        this.button = document.createElement("button");
+        this.button.type = "button";
+        this.button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path class="moon" d="M20.8 14.3A9.1 9.1 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></g>
+        </svg>`;
+        this.button.addEventListener("click", () => {
+          preference = root.dataset.theme === "dark" ? "light" : "dark";
+          apply();
+          try {
+            localStorage.setItem(key, preference);
+          } catch {
+            // The in-memory choice still applies until this document closes.
+          }
+        });
+        this.append(this.button);
+      }
+      this.update();
+    }
+    update() {
+      if (!this.button) return;
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      this.button.title = "Switch to " + next + " mode";
+      this.button.setAttribute("aria-label", this.button.title);
+    }
+  }
+  customElements.define("relay-theme-toggle", RelayThemeToggle);
+})();
+</script>
     <title>Relay · Future Vision UX</title>
     <meta
       name="description"
       content="Six interactive UX examples with shared components, from choosing a route to presenting a report."
     />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAzNiIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik0xIDEyIDIyIDMgMjIgMTQgMSAyM1oiIGZpbGw9IiM5MWM3MzUiLz48cGF0aCBkPSJNOCAxNyAzMCA3IDMwIDE5IDggMjlaIiBmaWxsPSIjMDBhZGQxIiBmaWxsLW9wYWNpdHk9Ii45NCIvPjxwYXRoIGQ9Ik0xNiAyMiAzNyAxMiAzNyAyNCAxNiAzNFoiIGZpbGw9IiMwMDY1OGMiIGZpbGwtb3BhY2l0eT0iLjk0Ii8+PC9zdmc+Cg==" type="image/svg+xml" />
-    
-    
-    
   <style>/*
 Relay packages these Open Sans fonts in WOFF2 format, converted from TrueType. The original type designs are unchanged.
 
@@ -252,14 +312,14 @@ License: Apache-2.0
   /* color */
   --ink: #143a49;
   --body: #365765;
-  --dim: #526f7a;
+  --dim: #415f6d;
   --muted: #637e88;
   --blue: #006c91;
   --ocean: #076688;
   --sky: #00a6ce;
   --sea: #068d99;
   --paper: #fff;
-  --line: #d5e4e9;
+  --line: #477e9338;
   --fog: #edf5f8;
   --hint: #f4f9fb;
   --ice: #d5f2f6;
@@ -299,6 +359,15 @@ License: Apache-2.0
 
   /* interaction */
   --target: 44px;
+
+  /* glass */
+  --glass-frost-opacity: 0.62;
+  --glass-ink-opacity: 0.76;
+  --glass-frost-blur: 16px;
+  --glass-ink-blur: 6px;
+  --glass-saturation: 135%;
+  --glass-edge: rgb(255 255 255 / 76%);
+  --glass-shadow: 0 12px 36px rgb(18 70 91 / 9%), 0 2px 6px rgb(18 70 91 / 4%);
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -306,6 +375,33 @@ License: Apache-2.0
     --reveal: 0ms;
     --handoff: 0ms;
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf9ff;
+  --body: #c5dce6;
+  --dim: #acc8d6;
+  --muted: #97b6c7;
+  --blue: #80e4ff;
+  --ocean: #7de4ff;
+  --sky: #38cbe8;
+  --sea: #5be0dc;
+  --paper: #0b1d2b;
+  --line: #345569;
+  --fog: #153346;
+  --hint: #112e40;
+  --ice: #1a4558;
+  --sun: #f6b746;
+  --green: #c2eb87;
+  --pale: #253f33;
+  --dark: #092434;
+  --rust: #ffad82;
+  --glass-edge: rgb(183 234 255 / 20%);
+  --glass-shadow: 0 14px 38px rgb(0 10 23 / 22%), 0 2px 6px rgb(0 10 23 / 15%);
 }
 
 @font-face {
@@ -334,7 +430,7 @@ License: Apache-2.0
   font-family: var(--ui-font);
   color: var(--ink);
   font-weight: 400;
-  background: #fff;
+  background: var(--paper);
   line-height: 1.5;
   font-size: 16px;
   font-synthesis: none;
@@ -788,6 +884,325 @@ License: Apache-2.0
   display: none !important;
 }
 
+/* A light field behind the glass. Opt in on the page or a section. */
+.relay.glass-bg,
+:where(.relay) .glass-bg {
+  --glass-scene:
+    linear-gradient(
+      115deg,
+      #ffffff3b 0 30%,
+      transparent 30.1% 62%,
+      #ffffff55 62.1% 68%,
+      transparent 68.1%
+    ),
+    linear-gradient(154deg, transparent 0 51%, #0091b930 51.1%, transparent 81%),
+    linear-gradient(115deg, #c9e3e9, #ebf5f7 46%, #91cbda 92%, #87b7c7);
+  background:
+    linear-gradient(109deg, transparent 0 55%, #ffffff82 55.1% 63%, transparent 63.1% 100%),
+    linear-gradient(154deg, transparent 0 37%, #fff9 37.1%, transparent 65%),
+    linear-gradient(111deg, #fff9 0 18%, transparent 18.1% 73%, #ffffff68 73.1%, transparent 83%),
+    radial-gradient(ellipse 60% 83% at 100% 10%, #addce6 0, transparent 83%),
+    radial-gradient(ellipse 42% 65% at 12% 95%, #d0edf0, transparent 86%),
+    linear-gradient(140deg, #e5f3f8 0, #fcfefe 39%, #f9fcfc 65%, #e1eff5 100%);
+  background-attachment: fixed;
+}
+body.glass-bg {
+  min-height: 100vh;
+}
+
+/* Material is applied to a pane's backing only. Its foreground stays sharp. */
+.relay .glass {
+  --pane-fill: 255 255 255;
+  --pane-alpha: var(--glass-frost-opacity);
+  --pane-blur: var(--glass-frost-blur);
+  --pane-rim: var(--glass-edge);
+  --pane-sheen: linear-gradient(119deg, #ffffff48, transparent 44%, #ffffff20 68%, transparent 68.2%);
+  background: #f4fafc;
+  box-shadow:
+    inset 0 0 0 1px var(--pane-rim),
+    var(--glass-shadow);
+}
+.relay .glass--ink {
+  --pane-fill: 0 50 69;
+  --pane-alpha: var(--glass-ink-opacity);
+  --pane-blur: var(--glass-ink-blur);
+  --pane-rim: rgb(224 248 255 / 44%);
+  --pane-sheen:
+    linear-gradient(
+      119deg,
+      #ffffff0c 0 35%,
+      #dffaff21 35.1%,
+      transparent 35.4% 69%,
+      #ace8ff0d 69.15%,
+      transparent 90%
+    ),
+    linear-gradient(151deg, #30a8bb26, #033d531a 49%, #001e347a);
+  color: white;
+  background: #0a4155;
+}
+:where(.relay) .glass--ink :is(p, .kicker, .meta, .sm) {
+  color: #e0f6ff;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .relay .glass {
+    background: var(--pane-sheen), rgb(var(--pane-fill) / var(--glass-opacity, var(--pane-alpha)));
+    -webkit-backdrop-filter: blur(var(--glass-blur, var(--pane-blur))) saturate(var(--glass-saturation));
+    backdrop-filter: blur(var(--glass-blur, var(--pane-blur))) saturate(var(--glass-saturation));
+  }
+}
+.relay .glass-nav {
+  --glass-opacity: 0.67;
+  --glass-blur: 22px;
+  border-bottom: 1px solid #679aaf3d;
+  box-shadow:
+    inset 0 -1px #ffffffab,
+    0 3px 18px #1a516b09;
+}
+.relay dialog.glass {
+  --glass-opacity: 0.84;
+  box-shadow:
+    0 22px 74px #00354c33,
+    inset 0 0 0 1px #fff;
+}
+@media screen and (min-height: 540px) {
+  .relay .glass-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+}
+.relay .req {
+  background: var(--glass-scene, #cfe5ed);
+  box-shadow: var(--glass-shadow);
+}
+.relay .reqL {
+  background: #fbfefecc;
+}
+.relay .reqR.glass {
+  --glass-opacity: 0.32;
+  --glass-blur: 9px;
+}
+.relay .reqR .sm {
+  color: #284d61;
+}
+.relay .reqR .kicker {
+  color: #005771;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .relay .glass,
+  .relay dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .relay .glass,
+  .relay .reqL {
+    background: #f4fafc;
+  }
+  .relay .glass--ink {
+    background: #083745;
+  }
+  .relay.glass-bg,
+  :where(.relay) .glass-bg {
+    background: #fff;
+  }
+  .relay .glass-nav {
+    border-bottom: 1px solid #7998a3;
+  }
+}
+
+/* The same native button appears in the demo, guide, kit and starter. */
+relay-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.relay relay-theme-toggle button {
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+relay-theme-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+relay-theme-toggle .sun,
+[data-theme="dark"] relay-theme-toggle .moon {
+  display: none;
+}
+[data-theme="dark"] relay-theme-toggle .sun {
+  display: block;
+}
+
+/* Night palette for reusable controls and translucent planes. */
+[data-theme="dark"] .relay.glass-bg,
+[data-theme="dark"] .relay .glass-bg {
+  --glass-scene:
+    linear-gradient(
+      115deg,
+      #d1fbff0d 0 30%,
+      transparent 30.1% 62%,
+      #8ee9ff11 62.1% 68%,
+      transparent 68.1%
+    ),
+    linear-gradient(153deg, transparent 0 51%, #31c5dc28 51.1%, transparent 81%),
+    linear-gradient(115deg, #103345, #0c2638 46%, #1c5265 92%, #123743);
+  background:
+    linear-gradient(109deg, transparent 0 55%, #acdcff0a 55.1% 63%, transparent 63.1%),
+    linear-gradient(154deg, transparent 0 37%, #92e9ff0c 37.1%, transparent 65%),
+    linear-gradient(111deg, #b2ecff08 0 18%, transparent 18.1% 73%, #abeafe0d 73.1%, transparent 83%),
+    radial-gradient(ellipse 52% 76% at 100% 6%, #10445a 0, transparent 86%),
+    radial-gradient(ellipse 45% 70% at 0% 105%, #063445, transparent 88%),
+    linear-gradient(135deg, #0c2333, #071924 44%, #071622 64%, #0b2233);
+  background-attachment: fixed;
+}
+[data-theme="dark"] .relay .glass {
+  --pane-fill: 17 47 65;
+  --pane-sheen: linear-gradient(119deg, #d3f5ff0d, transparent 47%, #98ddff07 68%, transparent 68.2%);
+}
+[data-theme="dark"] .relay .glass--ink {
+  --pane-fill: 0 19 33;
+  --pane-rim: rgb(152 224 250 / 28%);
+  --pane-sheen:
+    linear-gradient(
+      119deg,
+      #ffffff03 0 35%,
+      #96ddff19 35.1%,
+      transparent 35.4% 69%,
+      #ace8ff0b 69.15%,
+      transparent 90%
+    ),
+    linear-gradient(148deg, #19b3dd30, #15324718 55%, #03172690);
+}
+[data-theme="dark"] .relay .glass-nav {
+  --pane-fill: 4 22 35;
+  --glass-opacity: 0.74;
+  box-shadow:
+    inset 0 -1px #e0feff0a,
+    0 4px 16px #010e1921;
+}
+[data-theme="dark"] .relay dialog.glass {
+  --glass-opacity: 0.94;
+  box-shadow: 0 18px 70px #0006;
+  border-color: var(--line);
+}
+[data-theme="dark"] .relay dialog::backdrop {
+  background: #010e1885;
+}
+[data-theme="dark"] .relay .reqL {
+  background: #0a1f2cd4;
+}
+[data-theme="dark"] .relay .reqR.glass {
+  --pane-fill: 23 86 103;
+  --glass-opacity: 0.42;
+}
+[data-theme="dark"] .relay .reqR :is(.sm, .kicker) {
+  color: var(--body);
+}
+[data-theme="dark"] .relay button:hover:not(:disabled) {
+  background: #1b485c;
+  color: #f4fbfe;
+}
+[data-theme="dark"] .relay :is(.primary, .choice button[aria-pressed="true"]) {
+  background: var(--ocean);
+  color: #062433;
+  border-color: var(--ocean);
+}
+[data-theme="dark"] .relay .primary:hover:not(:disabled),
+[data-theme="dark"] .relay .choice button[aria-pressed="true"]:hover {
+  background: #b4f3ff;
+  color: #061c2a;
+}
+[data-theme="dark"] .relay .secondary {
+  box-shadow: inset 0 0 0 1px #6292a6;
+}
+[data-theme="dark"] .relay .choice button {
+  border-color: #5a879b;
+}
+[data-theme="dark"] .relay .switch button[aria-pressed="true"] {
+  background: #1b4b61;
+  color: #d7f8ff;
+}
+[data-theme="dark"] .relay .tag {
+  background: #114256;
+  color: #a3eefe;
+}
+[data-theme="dark"] .relay .tag.ok {
+  background: var(--pale);
+  color: var(--green);
+}
+[data-theme="dark"] .relay .tag.orange {
+  background: #4d371e;
+  color: #ffcd85;
+}
+[data-theme="dark"] .relay .tag.gray {
+  background: var(--fog);
+  color: var(--dim);
+}
+[data-theme="dark"] .relay :is(textarea, input[type="text"]) {
+  border-color: #537a8b;
+  background: #081c29;
+}
+[data-theme="dark"] .relay .teal {
+  color: var(--sea);
+}
+[data-theme="dark"] .relay .glass-bg {
+  color: var(--ink);
+}
+
+/* SVG geometry stays identical in both palettes. */
+[data-theme="dark"] .relay {
+  --map-grid: #426276;
+  --map-outline: #75a3b5;
+  --map-roof: #487389;
+  --map-face: #244258;
+  --map-side: #132c3e;
+  --map-skylight: #80a8b8;
+  --map-seat: #5f8297;
+  --map-cafe: #34606d;
+  --map-garden: #4f796d;
+  --map-stripe: #537786;
+  --map-shadow: #010a0f;
+  --map-jet: #8cb6c3;
+  --map-fuselage: #ccebf1;
+  --map-paving: #1b3f51;
+  --map-paving-end: #28566a;
+  --map-halo: #06405b;
+  --map-route: #32eaff;
+  --map-code: #d5f1ff;
+  --map-chip: #112d40;
+  --map-gate: #a8f2ff;
+  --map-label: #062b3d;
+  --map-active: #007897;
+}
+[data-theme="dark"] .routeTrace {
+  filter: drop-shadow(0 0 5px #00cfee88);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  [data-theme="dark"] .relay .glass {
+    background: #102e41;
+  }
+  [data-theme="dark"] .relay .glass--ink {
+    background: #082236;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-theme="dark"] .relay .glass,
+  [data-theme="dark"] .relay .reqL {
+    background: #102e41;
+  }
+  [data-theme="dark"] .relay .glass--ink {
+    background: #082236;
+  }
+  [data-theme="dark"] .relay.glass-bg,
+  [data-theme="dark"] .relay .glass-bg {
+    background: var(--paper);
+  }
+}
+
 html,
 body {
   margin: 0;
@@ -1013,6 +1428,60 @@ a.brand {
   }
 }
 
+@media screen and (min-height: 540px) {
+  html {
+    scroll-padding-top: calc(var(--h) + 12px);
+  }
+}
+
+.barTools relay-theme-toggle {
+  margin-inline: -8px;
+}
+@media (max-width: 1130px) {
+  .barTools {
+    gap: 14px;
+  }
+  .barTools .reset span {
+    display: none;
+  }
+}
+@media (min-width: 741px) and (max-width: 850px) {
+  .top .bar {
+    gap: 12px;
+  }
+  .barTools {
+    gap: 9px;
+  }
+  .top .tabset {
+    gap: 10px;
+  }
+  .barTools relay-theme-toggle {
+    margin-inline: -5px;
+  }
+}
+@media (max-width: 740px) {
+  .barTools {
+    gap: 18px;
+  }
+  .barTools .reset span {
+    display: inline;
+  }
+}
+@media (max-width: 450px) {
+  .barTools .reset span {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .barTools {
+    gap: 11px;
+  }
+}
+[data-theme="dark"] .relay .tabset button:hover:not(:disabled) {
+  color: var(--blue);
+  background: none;
+}
+
 /* Journey */
 .localClock {
   display: flex;
@@ -1031,7 +1500,20 @@ a.brand {
 .travel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(322px, 29.5%);
-  background: var(--hint);
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      117deg,
+      #fff2 0 25%,
+      transparent 25.15% 63%,
+      #efffff40 63.15% 67%,
+      transparent 67.1%
+    ),
+    linear-gradient(153deg, transparent 0 40%, #e7f9fa33 40.1% 61%, transparent 61.1%),
+    radial-gradient(ellipse at 45% 33%, #e9f3f6, transparent 68%),
+    linear-gradient(118deg, #a6cbd9, #c2dee5 52%, #4c98ac 100%);
+  box-shadow: var(--glass-shadow);
   overflow: hidden;
 }
 .transit {
@@ -1040,14 +1522,12 @@ a.brand {
   min-width: 0;
 }
 .mapPane {
-  background: linear-gradient(125deg, #d8e7ec 0%, #e5eff3 45%, #c7dce4 100%);
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 423px;
   flex: 1;
-  overflow: hidden;
 }
 .mapHead {
   display: flex;
@@ -1061,6 +1541,8 @@ a.brand {
 }
 .mapTitle {
   display: flex;
+  min-height: 44px;
+  padding-inline: 15px;
   align-items: center;
   gap: 9px;
   font-size: 15px;
@@ -1068,10 +1550,10 @@ a.brand {
   font-weight: 600;
 }
 .mapHead .switch {
-  background: #f5fbfda6;
+  --glass-opacity: 0.56;
 }
 .mapHead .switch button[aria-pressed="true"] {
-  background: #11637c;
+  background: #006685e8;
   color: #fff;
 }
 .mapImage {
@@ -1085,6 +1567,8 @@ a.brand {
 }
 .mapImage > svg {
   display: block;
+  overflow: visible;
+  pointer-events: none;
   width: 100%;
   height: auto;
   max-height: clamp(390px, 30vw, 506px);
@@ -1108,7 +1592,9 @@ a.brand {
   }
 }
 .transitFoot {
-  background: var(--hint);
+  position: relative;
+  --glass-opacity: 0.67;
+  --glass-blur: 9px;
   padding: 23px 28px;
   display: flex;
   justify-content: space-between;
@@ -1130,7 +1616,7 @@ a.brand {
   margin-top: 6px;
 }
 .pass {
-  background: linear-gradient(150deg, #13576b, #063949 64%, #072f41);
+  z-index: 2;
   color: white;
   display: flex;
   flex-direction: column;
@@ -1149,7 +1635,7 @@ a.brand {
 .pass .sm,
 .pass p,
 .pass .micro {
-  color: #c1dfe7;
+  color: #e0f6ff;
 }
 .pass .passTop {
   font-size: 14px;
@@ -1162,7 +1648,7 @@ a.brand {
   transform: rotate(45deg);
 }
 .pass .news {
-  color: #bae087;
+  color: #d5f99e;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.036em;
@@ -1174,7 +1660,7 @@ a.brand {
   line-height: 1.02;
 }
 .oldGate {
-  color: #c8dce3;
+  color: #d6edf6;
   font-size: 25px;
   display: flex;
   gap: 9px;
@@ -1208,7 +1694,8 @@ a.brand {
   font-size: 11px;
 }
 .boardingInfo {
-  border-top: 1px dashed #7aa0ac;
+  border-top: 1px solid #c3f0ff70;
+  background: #002d3d26;
   padding: 20px clamp(24px, 2.4vw, 46px);
   display: flex;
   align-items: center;
@@ -1390,7 +1877,7 @@ a.brand {
 .reviewGrid {
   display: grid;
   grid-template-columns: 54% 46%;
-  background: linear-gradient(128deg, #dfebf0, #eff5f5);
+  background: var(--glass-scene);
 }
 .pageStack {
   padding: 26px 48px 32px;
@@ -1473,8 +1960,7 @@ a.brand {
   color: var(--dim);
 }
 .inspect {
-  background: white;
-  padding: 25px 0 23px var(--g);
+  padding: 25px var(--g) 23px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1749,11 +2235,10 @@ a.brand {
 .authoring {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
-  background: var(--fog);
+  background: var(--glass-scene);
 }
 .docWrap {
   padding: 28px 7%;
-  background: #eaf2f5;
   display: flex;
   align-items: stretch;
 }
@@ -1831,8 +2316,7 @@ a.brand {
   padding: 7px 14px;
 }
 .asideSources {
-  background: white;
-  padding: 29px 0 23px var(--g);
+  padding: 29px var(--g) 23px;
   display: flex;
   flex-direction: column;
   gap: 17px;
@@ -1947,7 +2431,7 @@ dl.extra {
   justify-content: space-between;
   min-height: 350px;
   padding: 4.3% 5.2%;
-  background: linear-gradient(121deg, #062b38, #10536a);
+  --glass-opacity: 0.88;
   color: #f6fbff;
   overflow: hidden;
   isolation: isolate;
@@ -2098,7 +2582,7 @@ dl.extra {
   border: 0;
   border-bottom: 1px solid #86adbc;
   padding: 7px 0;
-  background: #fff;
+  background: rgb(255 255 255 / 36%);
   font-size: 19px;
 }
 .presentSide .primary {
@@ -2380,7 +2864,7 @@ button:focus-visible {
     padding: 20px 18px;
   }
   .inspect {
-    padding: 15px 0 19px 18px;
+    padding: 15px 18px 19px;
     gap: 12px;
   }
   .inspect h2 {
@@ -2552,7 +3036,6 @@ button:focus-visible {
   .travel {
     display: flex;
     flex-direction: column;
-    background: #fff;
     margin: 0 calc(-1 * var(--edge));
   }
   .transit {
@@ -2643,6 +3126,8 @@ button:focus-visible {
   .mapTitle {
     font-size: 13px;
     gap: 5px;
+    min-height: 42px;
+    padding-inline: 9px;
   }
   .mapTitle .ic {
     width: 20px;
@@ -2752,7 +3237,7 @@ button:focus-visible {
     border: 0;
   }
   .inspect {
-    padding: 20px 0;
+    padding: 20px 13px;
   }
   .pageStack {
     padding: 14px 16px 16px;
@@ -2856,7 +3341,6 @@ button:focus-visible {
   }
   .authoring {
     display: block;
-    background: #fff;
   }
   .docWrap {
     margin-inline: calc(-1 * var(--edge));
@@ -2871,7 +3355,7 @@ button:focus-visible {
     line-height: 1.55;
   }
   .asideSources {
-    padding: 23px 0;
+    padding: 23px 15px;
     gap: 14px;
   }
   .sourceFig .miniChart {
@@ -3258,16 +3742,190 @@ button:focus-visible {
     }
   }
 }
+
+.travel .mapHead .glass {
+  box-shadow:
+    inset 0 0 0 1px #fff9,
+    0 3px 14px #154d6612;
+}
+.travel .boardingInfo {
+  min-height: 114px;
+}
+.travel .pass {
+  box-shadow:
+    inset 1px 0 #e1fcff8f,
+    -6px 0 30px #00415620;
+}
+.travel .transitFoot {
+  border: 0;
+  color: var(--ink);
+}
+.travel .mapTitle {
+  --glass-opacity: 0.56;
+}
+.detailPanel.glass,
+.people.glass,
+.private.glass {
+  --pane-fill: 238 249 251;
+  --glass-opacity: 0.54;
+}
+.inspect.glass,
+.asideSources.glass {
+  --glass-opacity: 0.7;
+}
+.bigDisplay.glass {
+  --pane-fill: 0 45 65;
+}
+
+@media (max-width: 940px) {
+  .travel .boardingInfo {
+    min-height: 96px;
+  }
+}
+@media (max-width: 740px) {
+  .travel .boardingInfo {
+    min-height: 0;
+  }
+  .travel .pass {
+    box-shadow:
+      inset 0 -1px #ffffff8f,
+      0 6px 18px #00415615;
+  }
+  .travel .mapHead {
+    left: 12px;
+    right: 12px;
+  }
+  .travel .mapTitle {
+    padding-inline: 8px;
+  }
+}
+@media screen and (min-width: 941px) and (max-height: 800px) {
+  .travel .boardingInfo {
+    min-height: 94px;
+  }
+}
+
+/* Night: the route, selected bar and slide stay prominent. */
+[data-theme="dark"] .travel {
+  background:
+    linear-gradient(
+      117deg,
+      #c0edff08 0 25%,
+      transparent 25.15% 63%,
+      #c8ffff0a 63.15% 67%,
+      transparent 67.1%
+    ),
+    radial-gradient(ellipse at 45% 33%, #254d61, transparent 68%),
+    linear-gradient(118deg, #0a2637, #062535 52%, #11465a);
+}
+[data-theme="dark"] .travel .mapHead .glass {
+  --glass-opacity: 0.78;
+  box-shadow:
+    inset 0 0 0 1px #ceffff45,
+    0 3px 16px #00132038;
+}
+[data-theme="dark"] .travel .mapHead .switch button[aria-pressed="true"] {
+  background: #82e8ff;
+  color: #022c3b;
+}
+[data-theme="dark"] .travel .pass {
+  box-shadow:
+    inset 0 0 0 1px #adeeff42,
+    -7px 0 38px #00192245;
+  --glass-opacity: 0.7;
+}
+[data-theme="dark"] .travel .transitFoot {
+  --glass-opacity: 0.83;
+}
+[data-theme="dark"] .pass .news {
+  color: #c1ff97;
+}
+[data-theme="dark"] .relay .passSteps .textbtn:hover {
+  background: none;
+}
+[data-theme="dark"] .person.active {
+  background: #1d4c627a;
+}
+[data-theme="dark"] .av0 {
+  background: #154d62;
+  color: #b3efff;
+}
+[data-theme="dark"] .av1 {
+  background: #314c3c;
+  color: #d8f391;
+}
+[data-theme="dark"] .av2 {
+  background: #59382f;
+  color: #ffc7a2;
+}
+[data-theme="dark"] .seatCheck {
+  color: var(--blue);
+}
+[data-theme="dark"] :is(.doc, .sheet) {
+  background: var(--paper);
+  box-shadow: var(--glass-shadow);
+}
+[data-theme="dark"] .mesa {
+  color: var(--ink);
+}
+[data-theme="dark"] .sheet .sourceLine {
+  border-color: var(--line);
+}
+[data-theme="dark"] .sheet .sourceLine.active,
+[data-theme="dark"] .matchline.active {
+  background: #174356;
+}
+[data-theme="dark"] .axis:after {
+  background: #314d5e;
+}
+[data-theme="dark"] .axis.mid:after {
+  background: #78a1b1;
+}
+[data-theme="dark"] .col.active {
+  background: #88dbff14;
+}
+[data-theme="dark"] .relay .col:hover:not(:disabled) {
+  background: #a9e8fa20;
+}
+[data-theme="dark"] .col .val:not(.neg) {
+  background: linear-gradient(to top, #008cb3, #36cce2);
+}
+[data-theme="dark"] .col.active .val {
+  background: #faba44;
+}
+[data-theme="dark"] :is(.pull, .sourceFig, .inlineCite) {
+  background: #133849;
+}
+[data-theme="dark"] .presentSide select {
+  background: #0b2536;
+}
+[data-theme="dark"] .presentSide .private textarea {
+  background: transparent;
+}
+[data-theme="dark"] .step:before {
+  background: #547488;
+}
+[data-theme="dark"] .step[aria-pressed="true"]:before {
+  background: var(--blue);
+}
+[data-theme="dark"] .relay .primary.stop {
+  background: #b24b29;
+  color: white;
+}
+[data-theme="dark"] .relay .primary.stop:hover {
+  background: #8a311c;
+  color: white;
+}
 </style>
 </head>
-  <body class="relay">
+  <body class="relay glass-bg">
     <noscript
       >These examples need JavaScript. <a href="https://shadman-a.github.io/relay-ux/docs/">Read the UX guide</a> or
       <a href="https://shadman-a.github.io/relay-ux/ui-kit/">open the UI kit</a>.</noscript
     >
     <div id="app"></div>
     <div class="sr" role="status" aria-live="polite" id="announce"></div>
-    <dialog id="resetModal" aria-labelledby="resetTitle">
+    <dialog class="glass" id="resetModal" aria-labelledby="resetTitle">
       <h2 id="resetTitle">Reset the examples?</h2>
       <p>This clears your changes to all six screens, including the draft and private notes.</p>
       <div class="row actions">
@@ -3275,7 +3933,131 @@ button:focus-visible {
         ><button class="primary" data-act="confirmReset">Reset all</button>
       </div>
     </dialog>
-    <script>"use strict";
+  <script>"use strict";
+
+// Original isometric airport map shared by Journey and the glass preview.
+function relayConcourse(viaCoffee = false) {
+  const project = (x, y) => [60 + x + 0.77 * y, 333 - 0.31 * x + 0.59 * y];
+  function block(
+    x,
+    y,
+    w,
+    h,
+    d,
+    roof = "var(--map-roof,#f6fbfd)",
+    face = "var(--map-face,#aec6ce)",
+    side = "var(--map-side,#91b1bc)",
+  ) {
+    const corners = [
+      [x, y],
+      [x + w, y],
+      [x + w, y + h],
+      [x, y + h],
+    ].map((v) => project(...v));
+    const pts = (indices) =>
+      indices.map(([i, dh]) => `${corners[i][0]},${corners[i][1] - dh}`).join(" ");
+    return `<polygon points="${pts([
+      [3, d],
+      [2, d],
+      [2, 0],
+      [3, 0],
+    ])}" fill="${face}"/><polygon points="${pts([
+      [2, d],
+      [1, d],
+      [1, 0],
+      [2, 0],
+    ])}" fill="${side}"/><polygon points="${pts([
+      [0, d],
+      [1, d],
+      [2, d],
+      [3, d],
+    ])}" fill="${roof}" stroke="var(--map-outline,#fff)" stroke-width="1.35"/>`;
+  }
+  const planes = [
+    [142, 104, -54],
+    [356, 49, -54],
+    [693, 301, 126],
+    [817, 235, 126],
+    [32, 188, -54],
+    // Continue the floor behind the tinted pass and the walking directions.
+    [949, 174, 126],
+    [1091, 108, 126],
+    [234, 439, 126],
+    [374, 393, 126],
+  ];
+  const path = viaCoffee ? "M22 54V0H343V78H362V0H568V-62" : "M22 54V0H568V-62";
+  let models = "",
+    seats = "",
+    way = "";
+  const codes = ["B06", "B08", "B10", "B12", "B14", "B16", "B18"];
+  for (let k = 0; k < 11; k++) {
+    let x = 48 + 104 * k;
+    models +=
+      block(x - 25, -116, 14, 39, 5, "var(--map-roof,#e5f0f3)") +
+      block(x - 37, -124, 27, 14, 4, "var(--map-roof,#eef7fb)");
+    models += block(x - 36, -82, 49, 29, 12, "var(--map-roof,#f6fbfc)");
+    models += block(x - 30, -76, 35, 12, 14, "var(--map-skylight,#d3e6ec)", "var(--map-face,#bcd0d8)");
+    if (k !== 5 && k < codes.length) {
+      const [a, b] = project(x, -29);
+      way += `<text x="${a}" y="${b}" transform="rotate(-17 ${a} ${b})" fill="var(--map-code,#4a7383)" font-size="14" font-weight="600" text-anchor="middle">${codes[k]}</text>`;
+    }
+    if (k !== 3 && k !== 0) {
+      models += block(x - 12, 44, 48, 35, 11, "var(--map-roof,#e8f4f8)");
+      models += block(x - 9, 55, 38, 11, 14, "var(--map-roof,#fff)");
+    }
+    if (k < 10)
+      for (let i = 0; i < 5; i++)
+        seats += block(
+          x + 27 + 8 * i,
+          -52,
+          6,
+          19,
+          4,
+          "var(--map-seat,#c1dce5)",
+          "var(--map-face,#9abdc8)",
+        );
+  }
+  for (let x of [115, 221, 438, 545, 650]) {
+    models +=
+      block(x, 17, 35, 17, 8, "var(--map-roof,#fff)") +
+      block(x + 7, 17, 15, 17, 9, "var(--map-skylight,#d4e7ec)");
+  }
+  const cafe = viaCoffee
+    ? ["var(--map-active,#126481)", "#fff"]
+    : ["var(--map-chip,#f9fdff)", "var(--map-code,#326878)"];
+  return `<svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concourse B. Start at security. Pass B08, then ${viaCoffee ? "stop at Juniper Coffee and return to the main hall" : "follow the main hall"} to B16.">
+ <defs>
+ <pattern id="floor" width="80" height="64" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.31 .77 .59 60 333)"><path d="M0 64V0H80" fill="none" stroke="var(--map-grid,#fff)" stroke-width="1.3" opacity=".6"/></pattern>
+ <g id="jet"><path d="M0 -45Q-4 -43 -4 -34L-5 -10 -40 11 -40 16 -5 7 -3 31 -15 39 -15 42 0 40 15 42 15 39 3 31 5 7 40 16 40 11 5 -10 4 -34Q4 -43 0 -45Z"/><path d="M-16 1v-10h-4V3ZM16 1v-10h4V3Z"/></g>
+ <linearGradient id="walkway" x1=".1" y1="0" x2=".8" y2=".6"><stop stop-color="var(--map-paving,#cde2e9)"/><stop offset="1" stop-color="var(--map-paving-end,#fbfeff)"/></linearGradient>
+ </defs>
+ <rect x="-400" y="-650" width="2250" height="1950" fill="url(#floor)"/>
+ <g transform="matrix(1 -.31 .77 .59 60 333)" stroke="var(--map-stripe,#f8fcff)" fill="none">
+ <path d="M-180 -150H1670M-180 -152H1670M-180 157H1670M-180 161H1670" stroke-width="2"/>
+ <path d="M-180 -184H1670M-180 184H1670" stroke-width="2.3" stroke-dasharray="19 12"/>
+ <path d="M-60 -115H1640M-60 110H1640" stroke="var(--map-stripe,#8bb2c1)" stroke-dasharray="14 9" opacity=".45"/>
+ </g>
+ ${planes.map(([x, y, rot]) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(1.16 .92)"><use href="#jet" x="6" y="6" fill="var(--map-shadow,#81a6b5)" opacity=".28"/><use href="#jet" fill="var(--map-jet,#f7fbfd)"/><path d="M0 -39V38" stroke="var(--map-fuselage,#c4dae4)" stroke-width="2"/></g>`).join("")}
+ <g transform="matrix(1 -.31 .77 .59 60 340)"><rect x="-71" y="-82" width="1470" height="166" fill="var(--map-shadow,#7397a5)" opacity=".34"/></g>
+ ${block(-70, -82, 1464, 166, 6, "url(#walkway)", "var(--map-side,#afcad5)")}
+ ${block(298, 52, 95, 62, 8, "var(--map-cafe,#e5f6f4)", "var(--map-side,#8ababb)")}
+ ${block(287, 78, 46, 31, 16, "var(--map-roof,#fff)") + block(372, 76, 42, 36, 12, "var(--map-garden,#d7e7ca)")}
+ ${models}${seats}${way}
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1 -.31 .77 .59 60 333) translate(4 -6)">
+ <path class="mappath" d="${path}" stroke="var(--map-halo,white)" stroke-width="14"/>
+ <path class="mappath routeTrace" d="${path}" pathLength="1" stroke="var(--map-route,#009dc9)" stroke-width="7"/>
+ </g>
+ <g class="mapLabels"><g transform="translate(123 352)"><circle r="25" fill="#09a7d1" opacity=".16"/><circle r="11" fill="#0077a5" stroke="#fff" stroke-width="4"/>
+ <rect x="20" y="-13" width="78" height="29" fill="var(--map-chip,#fff)"/><text x="59" y="7" fill="var(--map-code,#075b79)" font-size="15" font-weight="600" text-anchor="middle">You</text></g>
+ <g transform="translate(581 114)"><circle r="14" fill="#007fa6" stroke="#fff" stroke-width="4"/><path d="M0 -6v-27" stroke="var(--map-gate,#0d5368)" stroke-width="2"/>
+ <path d="M-47 -67H47V-20H6L0 -13 -6 -20H-47Z" fill="var(--map-gate,#0b465a)"/><text fill="var(--map-label,#fff)" font-weight="600" text-anchor="middle" y="-34" font-size="26">B16</text></g>
+ <g transform="translate(473 265)"><circle r="9" fill="#fff" stroke="${viaCoffee ? "#007ca2" : "#78a79f"}" stroke-width="4"/>
+ <rect x="-5" y="14" width="112" height="34" fill="${cafe[0]}" rx="1"/>
+ <g transform="translate(6 18)" fill="none" stroke="${cafe[1]}" stroke-width="1.65"><path d="M1 7h15v7q0 6-7 6t-8-6zM16 9q9 0 0 7M6 1v3m4-3v3"/></g>
+ <text x="37" y="37" fill="${cafe[1]}" font-size="16" font-weight="600">Coffee</text></g></g></svg>`;
+}
+
+"use strict";
 const app = document.getElementById("app"),
   live = document.getElementById("announce"),
   dialog = document.getElementById("resetModal");
@@ -3330,7 +4112,7 @@ const pair = (a, b, ex = "") =>
   `<div class="pair ${ex}"><span class="meta">${a}</span><strong>${b}</strong></div>`;
 const tag = (t, c = "") => `<span class="tag ${c}">${t}</span>`;
 const group = (act, items, i, descr) =>
-  `<div class="switch" role="group" aria-label="${descr}">${items.map((t, j) => button(act + ":" + j, t, "", `aria-pressed="${j === i}"`)).join("")}</div>`;
+  `<div class="switch glass" role="group" aria-label="${descr}">${items.map((t, j) => button(act + ":" + j, t, "", `aria-pressed="${j === i}"`)).join("")}</div>`;
 const header = (k, t, side = "") =>
   `<div class="titleRow"><div><div class="kicker">${k}</div><h1>${t}</h1></div>${side ? `<div class="aside">${side}</div>` : ""}</div>`;
 const cash = (x) => "$" + Math.abs(x).toLocaleString("en-US");
@@ -3392,100 +4174,9 @@ function screen(n = page) {
   const switcher = views
     .map((x, i) => button("view:" + i, x, "", n === i ? 'aria-current="page"' : ""))
     .join("");
-  return `<header class="top"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset" aria-label="UI examples">${switcher}</nav><div class="barTools"><a href="https://shadman-a.github.io/relay-ux/docs/" target="_blank" rel="noopener">Docs</a><a href="https://shadman-a.github.io/relay-ux/ui-kit/" target="_blank" rel="noopener">UI kit</a>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
+  return `<header class="top glass glass-nav"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset" aria-label="UI examples">${switcher}</nav><div class="barTools"><a href="https://shadman-a.github.io/relay-ux/docs/" target="_blank" rel="noopener">Docs</a><a href="https://shadman-a.github.io/relay-ux/ui-kit/" target="_blank" rel="noopener">UI kit</a><relay-theme-toggle></relay-theme-toggle>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
  <main class="shell"><div class="pageView">${[journey, messages, review, sales, brief, present][n]()}</div>
  <footer class="appFoot"><div class="hintcap"><span class="dot">●</span><span>Local demo &nbsp; / &nbsp; Sample data</span></div><nav class="appLinks" aria-label="Resources"><a href="https://shadman-a.github.io/relay-ux/docs/Relay-UX.pdf" target="_blank" rel="noopener">UX guide (PDF)</a><a href="https://github.com/shadman-a/relay-ux" target="_blank" rel="noopener">GitHub</a></nav><a href="${anchor}&amp;t=${min * 60 + sec}s" target="_blank" rel="noopener" title="Microsoft Productivity Future Vision (2011) · ${originals[n]}">${originals[n]} &nbsp; · &nbsp; ${film[n]} ${ic("external")}</a></footer></main>`;
-}
-function mapSvg() {
-  const project = (x, y) => [60 + x + 0.77 * y, 333 - 0.31 * x + 0.59 * y];
-  function block(x, y, w, h, d, roof = "#f6fbfd", face = "#aec6ce", side = "#91b1bc") {
-    const corners = [
-      [x, y],
-      [x + w, y],
-      [x + w, y + h],
-      [x, y + h],
-    ].map((v) => project(...v));
-    const pts = (indices) =>
-      indices.map(([i, dh]) => `${corners[i][0]},${corners[i][1] - dh}`).join(" ");
-    return `<polygon points="${pts([
-      [3, d],
-      [2, d],
-      [2, 0],
-      [3, 0],
-    ])}" fill="${face}"/><polygon points="${pts([
-      [2, d],
-      [1, d],
-      [1, 0],
-      [2, 0],
-    ])}" fill="${side}"/><polygon points="${pts([
-      [0, d],
-      [1, d],
-      [2, d],
-      [3, d],
-    ])}" fill="${roof}" stroke="#fff" stroke-width="1.35"/>`;
-  }
-  const planes = [
-    [142, 104, -54],
-    [356, 49, -54],
-    [693, 301, 126],
-    [817, 235, 126],
-    [32, 188, -54],
-  ];
-  const path = st.route ? "M22 54V0H343V78H362V0H568V-62" : "M22 54V0H568V-62";
-  let models = "",
-    seats = "",
-    way = "";
-  const codes = ["B06", "B08", "B10", "B12", "B14", "B16", "B18"];
-  for (let k = 0; k < 7; k++) {
-    let x = 48 + 104 * k;
-    models += block(x - 25, -116, 14, 39, 5, "#e5f0f3") + block(x - 37, -124, 27, 14, 4, "#eef7fb");
-    models += block(x - 36, -82, 49, 29, 12, "#f6fbfc");
-    models += block(x - 30, -76, 35, 12, 14, "#d3e6ec", "#bcd0d8");
-    if (k != 5) {
-      const [a, b] = project(x, -29);
-      way += `<text x="${a}" y="${b}" transform="rotate(-17 ${a} ${b})" fill="#4a7383" font-size="14" font-weight="600" text-anchor="middle">${codes[k]}</text>`;
-    }
-    if (k !== 3 && k !== 0) {
-      models += block(x - 12, 44, 48, 35, 11, "#e8f4f8");
-      models += block(x - 9, 55, 38, 11, 14, "#fff");
-    }
-    if (k < 6)
-      for (let i = 0; i < 5; i++) seats += block(x + 27 + 8 * i, -52, 6, 19, 4, "#c1dce5", "#9abdc8");
-  }
-  for (let x of [115, 221, 438, 545, 650]) {
-    models += block(x, 17, 35, 17, 8, "#fff") + block(x + 7, 17, 15, 17, 9, "#d4e7ec");
-  }
-  const cafe = st.route ? ["#126481", "#fff"] : ["#f9fdff", "#326878"];
-  return `<svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concourse B. Start at security. Pass B08, then ${st.route ? "stop at Juniper Coffee and return to the main hall" : "follow the main hall"} to B16.">
- <defs>
- <pattern id="floor" width="80" height="64" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.31 .77 .59 60 333)"><path d="M0 64V0H80" fill="none" stroke="#fff" stroke-width="1.3" opacity=".6"/></pattern>
- <g id="jet"><path d="M0 -45Q-4 -43 -4 -34L-5 -10 -40 11 -40 16 -5 7 -3 31 -15 39 -15 42 0 40 15 42 15 39 3 31 5 7 40 16 40 11 5 -10 4 -34Q4 -43 0 -45Z"/><path d="M-16 1v-10h-4V3ZM16 1v-10h4V3Z"/></g>
- <linearGradient id="walkway" x1=".1" y1="0" x2=".8" y2=".6"><stop stop-color="#cde2e9"/><stop offset="1" stop-color="#fbfeff"/></linearGradient>
- </defs>
- <rect width="860" height="420" fill="url(#floor)"/>
- <g transform="matrix(1 -.31 .77 .59 60 333)" stroke="#f8fcff" fill="none">
- <path d="M-180 -150H960M-180 -152H960M-180 157H960M-180 161H960" stroke-width="2"/>
- <path d="M-180 -184H960M-180 184H960" stroke-width="2.3" stroke-dasharray="19 12"/>
- <path d="M-60 -115H780M-60 110H780" stroke="#8bb2c1" stroke-dasharray="14 9" opacity=".45"/>
- </g>
- ${planes.map(([x, y, rot]) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(1.16 .92)"><use href="#jet" x="6" y="6" fill="#81a6b5" opacity=".28"/><use href="#jet" fill="#f7fbfd"/><path d="M0 -39V38" stroke="#c4dae4" stroke-width="2"/></g>`).join("")}
- <g transform="matrix(1 -.31 .77 .59 60 340)"><rect x="-71" y="-82" width="810" height="166" fill="#7397a5" opacity=".34"/></g>
- ${block(-70, -82, 804, 166, 6, "url(#walkway)", "#afcad5")}
- ${block(298, 52, 95, 62, 8, "#e5f6f4", "#8ababb")}
- ${block(287, 78, 46, 31, 16, "#fff") + block(372, 76, 42, 36, 12, "#d7e7ca")}
- ${models}${seats}${way}
- <g transform="matrix(1 -.31 .77 .59 60 333) translate(4 -6)">
- <path class="mappath" d="${path}" stroke="white" stroke-width="14"/>
- <path class="mappath routeTrace" d="${path}" pathLength="1" stroke="#009dc9" stroke-width="7"/>
- </g>
- <g transform="translate(123 352)"><circle r="25" fill="#09a7d1" opacity=".16"/><circle r="11" fill="#0077a5" stroke="#fff" stroke-width="4"/>
- <rect x="20" y="-13" width="78" height="29" fill="#fff"/><text x="59" y="7" fill="#075b79" font-size="15" font-weight="600" text-anchor="middle">You</text></g>
- <g transform="translate(581 114)"><circle r="14" fill="#007fa6" stroke="#fff" stroke-width="4"/><path d="M0 -6v-27" stroke="#0d5368" stroke-width="2"/>
- <path d="M-47 -67H47V-20H6L0 -13 -6 -20H-47Z" fill="#0b465a"/><text fill="white" font-weight="600" text-anchor="middle" y="-34" font-size="26">B16</text></g>
- <g transform="translate(473 265)"><circle r="9" fill="#fff" stroke="${st.route ? "#007ca2" : "#78a79f"}" stroke-width="4"/>
- <rect x="-5" y="14" width="112" height="34" fill="${cafe[0]}" rx="1"/>
- <g transform="translate(6 18)" fill="none" stroke="${cafe[1]}" stroke-width="1.65"><path d="M1 7h15v7q0 6-7 6t-8-6zM16 9q9 0 0 7M6 1v3m4-3v3"/></g>
- <text x="37" y="37" fill="${cafe[1]}" font-size="16" font-weight="600">Coffee</text></g></svg>`;
 }
 function journey() {
   const routes = [
@@ -3513,10 +4204,10 @@ function journey() {
       '<div class="localClock"><div class="clockDigit num">8:42</div><div class="meta">AM<span class="place"><br>New York</span></div></div>',
     ) +
     `<div class="travel"><div class="transit">
- <div class="mapPane"><div class="mapHead"><div class="mapTitle">${ic("terminal")} Concourse B</div>${group("route", ["Direct", "Via coffee"], st.route, "Walking route")}</div>
- <div class="mapImage">${mapSvg()}</div></div>
- <div class="transitFoot"><div><div class="walkTime">${mins} min ${st.route ? "via coffee" : "walk"}</div><p class="walkSub">Security to B16 &nbsp; · &nbsp; Arrive at ${next} AM</p></div>${button("steps", (st.steps ? "Flight details" : "Directions") + ic(st.steps ? "back" : "next"), "primary", 'aria-expanded="' + st.steps + '"')}</div>
- </div><aside class="pass">${st.steps ? steps : pass}</aside></div>`
+ <div class="mapPane"><div class="mapHead"><div class="mapTitle glass">${ic("terminal")} Concourse B</div>${group("route", ["Direct", "Via coffee"], st.route, "Walking route")}</div>
+ <div class="mapImage">${relayConcourse(st.route)}</div></div>
+ <div class="transitFoot glass"><div><div class="walkTime">${mins} min ${st.route ? "via coffee" : "walk"}</div><p class="walkSub">Security to B16 &nbsp; · &nbsp; Arrive at ${next} AM</p></div>${button("steps", (st.steps ? "Flight details" : "Directions") + ic(st.steps ? "back" : "next"), "primary", 'aria-expanded="' + st.steps + '"')}</div>
+ </div><aside class="pass glass glass--ink">${st.steps ? steps : pass}</aside></div>`
   );
 }
 
@@ -3570,7 +4261,7 @@ function approvalControl(i) {
     a = `<div><div class="meta">Room request</div><h3>Quarterly review</h3></div><div class="choice" role="group" aria-label="Layout">${setups.map((d, k) => button("layout:" + k, d, "", `aria-pressed="${j === k}"`)).join("")}</div>`;
     b = `<div class="kicker">Capacity</div><div class="price">${[12, 40, 20][j]} seats</div><p class="sm">${["One table and a display", "Rows facing the stage", "Four tables and a whiteboard"][j]}</p>`;
   }
-  return `<div class="req"><div class="reqL">${a}</div><div class="reqR">${b}</div></div>`;
+  return `<div class="req"><div class="reqL">${a}</div><div class="reqR glass">${b}</div></div>`;
 }
 function messages() {
   const i = st.thread,
@@ -3599,7 +4290,7 @@ function messages() {
       "Messages",
       `<div class="infoBadge"><b>${open}</b> awaiting ${open === 1 ? "a reply" : "replies"}</div>`,
     ) +
-    `<div class="messageGrid stageBody"><nav class="people" aria-label="Threads">${inbox}</nav><div class="messageView"><div class="split"><div><b>${name}</b> &nbsp; <span class="dim">${company}</span></div><time class="sm">${time}</time></div><p class="msg">${msg}</p>
+    `<div class="messageGrid stageBody"><nav class="people glass" aria-label="Threads">${inbox}</nav><div class="messageView"><div class="split"><div><b>${name}</b> &nbsp; <span class="dim">${company}</span></div><time class="sm">${time}</time></div><p class="msg">${msg}</p>
  ${!decision && !st.revision ? approvalControl(i) : ""}
  ${answer}
  ${decision ? `<p class="sm">Saved in this demo thread. No message was sent.</p>` : ""}
@@ -3660,7 +4351,7 @@ function review() {
       ),
     ) +
     `<div class="reviewGrid stageBody">${sheet}
- <div class="inspect"><div><h2>${summary}</h2><p class="sm">Select a field to locate it in the order.</p></div>
+ <div class="inspect glass"><div><h2>${summary}</h2><p class="sm">Select a field to locate it in the order.</p></div>
  <div class="details"><div class="matchline rhead"><span>Field</span><span>Order</span><span>CRM</span><span></span></div>${list}</div>
  <div class="inspectDetails"><div><h3>${label}</h3><p>${delta}${st.defer && j === 0 && !st.applied ? " Review paused. The discrepancy remains open." : ""}</p></div><div class="actions">${cta}</div></div>
  </div></div>`
@@ -3748,7 +4439,7 @@ function sales() {
     header("Quarter 2 &nbsp; / &nbsp; Sales team", "Booked revenue", groupCTA) +
     `<div class="analytics stageBody"><div class="vizArea">
  <div class="headMetrics">${pair("Quarter total", quantity(gross)) + pair("Goal", "$650,000") + pair("Difference", "+" + quantity(total), "positive")}</div>
- ${plot()}</div><aside class="detailPanel">
+ ${plot()}</div><aside class="detailPanel glass">
  <div><div class="kicker">Selected ${st.period ? "period" : "week"}</div><h2>${d.label}</h2></div>
  <div>${amountRow("Booked", quantity(d.actual)) + amountRow("Plan", quantity(d.target))}<div style="margin-top:11px" class="${d.dv > 0 ? "gto" : "ato"}">${change(d.dv)}</div></div>
  <p>${d.desc}</p><div class="actions">${button("toBrief", ic("note") + "Draft from selection")}${st.period ? button("drill", "See weeks " + ic("next"), "textbtn") : ""}</div>
@@ -3804,7 +4495,7 @@ function brief() {
  <h2>Sales review</h2>${draft}
  ${!added && st.prior ? '<p class="hint">Current finding · ' + sourceCopy(periodData(st.prior.period)[st.prior.point]) + "</p>" : ""}${suggestion}
  </article></div>
- <aside class="asideSources"><div class="kicker">Source 01</div><h2>${d.label} sales</h2>
+ <aside class="asideSources glass"><div class="kicker">Source 01</div><h2>${d.label} sales</h2>
  <div class="sourceFig"><strong>${change(d.dv)}</strong>${littleGraph(st.source)}<div class="sm">Q2 &nbsp; · &nbsp; ${st.source.period ? "Fiscal periods" : "Weekly sales"} vs. plan</div></div>
  <div>${amountRow("Booked", quantity(d.actual)) + amountRow("Plan", quantity(d.target))}</div>
  <div class="sm">${d.desc}</div>
@@ -3847,7 +4538,7 @@ function showScreen() {
   st.slide = Math.min(st.slide, items.length - 1);
   const s = items[st.slide],
     phase = st.slide + 1;
-  return `<div class="bigDisplay" aria-label="Shared slide">
+  return `<div class="bigDisplay glass glass--ink" aria-label="Shared slide">
  ${split(`<div class="sumName">${symbol}${s.cat}</div>`, `<span class="sm">${phase} &nbsp; / &nbsp; ${items.length}</span>`)}
  <div class="audWords">${s.amount ? `<div class="audNumber">${s.amount}</div><div class="audLabel">${s.line}</div>` : `<p class="audNote ${s.text.length > 145 ? "long" : ""}">${esc(s.text)}</p>`}</div>
  ${s.amount ? `<div class="audChart">${littleGraph(st.slide ? savedSource() : { period: 0, point: -1 }, true)}</div>` : ""}
@@ -3881,7 +4572,7 @@ function present() {
  <div><label for="dest" class="kicker">Show on</label><select id="dest" ${active ? "disabled" : ""}><option value="0" ${st.dest === 0 ? "selected" : ""}>Studio display</option><option value="1" ${st.dest === 1 ? "selected" : ""}>Meeting window</option></select></div>
  <p class="sm">${slides().length} slides from the quarterly brief. ${active ? "This is a local simulation." : "Only the slides will appear in the audience view."}</p>
  ${act}
- <div class="private"><label for="private" class="meta">${ic("lock")}Private notes</label><textarea id="private" rows="5" spellcheck="false" maxlength="640">${esc(st.privateNote)}</textarea></div>
+ <div class="private glass"><label for="private" class="meta">${ic("lock")}Private notes</label><textarea id="private" rows="5" spellcheck="false" maxlength="640">${esc(st.privateNote)}</textarea></div>
  ${!active ? button("view:4", ic("prev") + "Edit the brief", "textbtn") : ""}
  </aside></div>`
   );
@@ -4202,5 +4893,5 @@ document.addEventListener("keydown", (e) => {
 });
 render();
 </script>
-  </body>
+</body>
 </html>

@@ -33,6 +33,43 @@ Copy the `ui-kit` folder beside your own HTML file and keep the relative paths i
 | `.row`, `.vstack`, `.split`, `.actions` | Horizontal, vertical, separated and wrapping layouts |
 | `.ic`, `.sr` | Inline icon sizes and visually hidden text |
 
+## Light and dark modes
+
+Load `theme.js` in the head before the stylesheets so the first paint uses the right palette. Place the toggle inside a `.relay` container.
+
+```html
+<head>
+  <script src="./ui-kit/theme.js"></script>
+  <link rel="stylesheet" href="./ui-kit/relay.css">
+</head>
+<body class="relay glass-bg">
+  <header><relay-theme-toggle></relay-theme-toggle></header>
+</body>
+```
+
+The toggle follows the device until someone chooses a theme. It stores the choice in `relay-ux:theme` and syncs tabs on the same origin. If storage is blocked, the choice lasts for the current page. To manage themes yourself, omit the script and toggle and set `data-theme="light"` or `data-theme="dark"` on `<html>`. The tokens in `tokens.css` and `tokens.json` include the dark palette.
+
+## Glass surfaces
+
+Open the [glass preview](https://shadman-a.github.io/relay-ux/ui-kit/#glass) to tune opacity and blur, then copy the markup. The preview uses the same SVG map as Journey. The table below shows light mode. Switch themes in the header to see the night palette.
+
+```html
+<div class="relay glass-bg" style="padding: 32px">
+  <aside class="glass glass--ink" style="padding: 24px">
+    <span class="meta">Flight 182</span>
+    <h2>Gate B16</h2>
+  </aside>
+</div>
+```
+
+| Class | Default fill | Backdrop blur | Example |
+| --- | --- | --- | --- |
+| `.glass` | 62% white | 16 px | A toolbar over the map |
+| `.glass.glass--ink` | 76% deep blue | 6 px | A boarding pass |
+| `.glass.glass-nav` | 67% white | 22 px | A sticky header |
+
+Set `--glass-opacity` and `--glass-blur` on the pane to tune its backing. Leave the element's own opacity at 1 so the text stays sharp. Check contrast against the brightest and darkest parts of the background. The default fallback is solid when backdrop filtering is missing, higher contrast is requested, or reduced transparency is enabled.
+
 ## Behavior
 
 For a working example, copy the whole `[data-approval]` section from `starter.html`. Load `starter.js` at the end of the body. Set `seats` and `monthlyRate` in that script. The initial discount is the button with `aria-pressed="true"`. The example calculates its total locally and returns focus to the relevant action after approval or undo.
