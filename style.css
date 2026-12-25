@@ -18,18 +18,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(322px, 29.5%);
   position: relative;
   isolation: isolate;
-  background:
-    linear-gradient(
-      117deg,
-      #fff2 0 25%,
-      transparent 25.15% 63%,
-      #efffff40 63.15% 67%,
-      transparent 67.1%
-    ),
-    linear-gradient(153deg, transparent 0 40%, #e7f9fa33 40.1% 61%, transparent 61.1%),
-    radial-gradient(ellipse at 45% 33%, #e9f3f6, transparent 68%),
-    linear-gradient(118deg, #a6cbd9, #c2dee5 52%, #4c98ac 100%);
-  box-shadow: var(--glass-shadow);
+  background: linear-gradient(125deg, #d8e7ec 0%, #e5eff3 45%, #c7dce4 100%);
   overflow: hidden;
 }
 .transit {
@@ -109,7 +98,7 @@
 }
 .transitFoot {
   position: relative;
-  --glass-opacity: 0.67;
+  --glass-opacity: 0.78;
   --glass-blur: 9px;
   padding: 23px 28px;
   display: flex;
@@ -2270,7 +2259,7 @@ button:focus-visible {
 .travel .pass {
   box-shadow:
     inset 1px 0 #e1fcff8f,
-    -6px 0 30px #00415620;
+    -2px 0 9px #00415612;
 }
 .travel .transitFoot {
   border: 0;
@@ -2279,15 +2268,17 @@ button:focus-visible {
 .travel .mapTitle {
   --glass-opacity: 0.56;
 }
+.people.glass {
+  --glass-opacity: 0.94;
+}
 .detailPanel.glass,
-.people.glass,
 .private.glass {
   --pane-fill: 238 249 251;
-  --glass-opacity: 0.54;
+  --glass-opacity: 0.56;
 }
 .inspect.glass,
 .asideSources.glass {
-  --glass-opacity: 0.7;
+  --glass-opacity: 0.87;
 }
 .bigDisplay.glass {
   --pane-fill: 0 45 65;
@@ -2323,16 +2314,7 @@ button:focus-visible {
 
 /* Night: the route, selected bar and slide stay prominent. */
 [data-theme="dark"] .travel {
-  background:
-    linear-gradient(
-      117deg,
-      #c0edff08 0 25%,
-      transparent 25.15% 63%,
-      #c8ffff0a 63.15% 67%,
-      transparent 67.1%
-    ),
-    radial-gradient(ellipse at 45% 33%, #254d61, transparent 68%),
-    linear-gradient(118deg, #0a2637, #062535 52%, #11465a);
+  background: linear-gradient(125deg, #2a5064, #386278 45%, #204358);
 }
 [data-theme="dark"] .travel .mapHead .glass {
   --glass-opacity: 0.78;
@@ -2360,7 +2342,7 @@ button:focus-visible {
   background: none;
 }
 [data-theme="dark"] .person.active {
-  background: #1d4c627a;
+  background: #42728b91;
 }
 [data-theme="dark"] .av0 {
   background: #154d62;
@@ -2389,10 +2371,10 @@ button:focus-visible {
 }
 [data-theme="dark"] .sheet .sourceLine.active,
 [data-theme="dark"] .matchline.active {
-  background: #174356;
+  background: #31596a;
 }
 [data-theme="dark"] .axis:after {
-  background: #314d5e;
+  background: #466479;
 }
 [data-theme="dark"] .axis.mid:after {
   background: #78a1b1;
@@ -2410,10 +2392,10 @@ button:focus-visible {
   background: #faba44;
 }
 [data-theme="dark"] :is(.pull, .sourceFig, .inlineCite) {
-  background: #133849;
+  background: #2b4e60;
 }
 [data-theme="dark"] .presentSide select {
-  background: #0b2536;
+  background: #1b3548;
 }
 [data-theme="dark"] .presentSide .private textarea {
   background: transparent;

@@ -39,8 +39,10 @@ def bundle_demo():
     page = page.replace("./ui-kit/relay.svg", inline(KIT / "relay.svg", "image/svg+xml"))
     page = page.replace('href="./docs/"', f'href="{SITE}docs/"')
     page = page.replace('href="./ui-kit/"', f'href="{SITE}ui-kit/"')
-    styles = read(KIT / "relay.css").replace(
-        '@import url("./tokens.css?v=2");', read(KIT / "tokens.css")
+    styles = re.sub(
+        r'@import url\("\./tokens\.css(?:\?[^"]*)?"\);',
+        lambda _: read(KIT / "tokens.css"),
+        read(KIT / "relay.css"),
     )
     for font in (KIT / "fonts").glob("*.woff2"):
         styles = styles.replace("./fonts/" + font.name, inline(font, "font/woff2"))

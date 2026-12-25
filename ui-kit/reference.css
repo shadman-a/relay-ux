@@ -840,14 +840,14 @@ pre {
   }
 }
 [data-theme="dark"] .glassStage {
-  background: linear-gradient(125deg, #153345, #1c4d61 65%, #0b2433);
+  background: linear-gradient(125deg, #2a5064, #386278 45%, #204358);
 }
 [data-theme="dark"] .controlLine .switch {
-  background: #0a2333;
+  background: #224559;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 [data-theme="dark"] .refShell .codeSample {
-  background: #041622;
+  background: #172f40;
   border: 1px solid var(--line);
 }
 [data-theme="dark"] .refShell kbd {

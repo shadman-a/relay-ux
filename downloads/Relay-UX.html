@@ -9,28 +9,24 @@
 (() => {
   const key = "relay-ux:theme";
   const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const valid = (value) => (value === "light" || value === "dark" ? value : null);
-  let preference = null;
+  // Light is the original Relay palette. Only an explicit choice enables dark mode.
+  let preference = "light";
   try {
-    preference = valid(localStorage.getItem(key));
+    if (localStorage.getItem(key) === "dark") preference = "dark";
   } catch {
     // Opening a local file or blocking storage still allows changes on this page.
   }
 
   function apply() {
-    root.dataset.theme = preference || (system.matches ? "dark" : "light");
+    root.dataset.theme = preference;
     document.querySelectorAll("relay-theme-toggle").forEach((el) => el.update?.());
     document.dispatchEvent(new CustomEvent("relay-theme-change", { detail: root.dataset.theme }));
   }
   apply();
 
-  system.addEventListener("change", () => {
-    if (!preference) apply();
-  });
   window.addEventListener("storage", (event) => {
     if (event.key !== key && event.key !== null) return;
-    preference = valid(event.newValue);
+    preference = event.newValue === "dark" ? "dark" : "light";
     apply();
   });
 
@@ -319,7 +315,7 @@ License: Apache-2.0
   --sky: #00a6ce;
   --sea: #068d99;
   --paper: #fff;
-  --line: #477e9338;
+  --line: #d5e4e9;
   --fog: #edf5f8;
   --hint: #f4f9fb;
   --ice: #d5f2f6;
@@ -367,7 +363,7 @@ License: Apache-2.0
   --glass-ink-blur: 6px;
   --glass-saturation: 135%;
   --glass-edge: rgb(255 255 255 / 76%);
-  --glass-shadow: 0 12px 36px rgb(18 70 91 / 9%), 0 2px 6px rgb(18 70 91 / 4%);
+  --glass-shadow: 0 2px 8px rgb(18 70 91 / 4%);
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -383,25 +379,25 @@ License: Apache-2.0
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ink: #edf9ff;
-  --body: #c5dce6;
-  --dim: #acc8d6;
-  --muted: #97b6c7;
+  --body: #d9ecf4;
+  --dim: #c5deea;
+  --muted: #b3d1df;
   --blue: #80e4ff;
   --ocean: #7de4ff;
   --sky: #38cbe8;
   --sea: #5be0dc;
-  --paper: #0b1d2b;
-  --line: #345569;
-  --fog: #153346;
-  --hint: #112e40;
-  --ice: #1a4558;
+  --paper: #1d3749;
+  --line: #507083;
+  --fog: #29495c;
+  --hint: #244356;
+  --ice: #31596a;
   --sun: #f6b746;
   --green: #c2eb87;
   --pale: #253f33;
-  --dark: #092434;
+  --dark: #133247;
   --rust: #ffad82;
   --glass-edge: rgb(183 234 255 / 20%);
-  --glass-shadow: 0 14px 38px rgb(0 10 23 / 22%), 0 2px 6px rgb(0 10 23 / 15%);
+  --glass-shadow: 0 2px 8px rgb(8 29 42 / 12%);
 }
 
 @font-face {
@@ -884,27 +880,13 @@ License: Apache-2.0
   display: none !important;
 }
 
-/* A light field behind the glass. Opt in on the page or a section. */
+/* Keep the page clear. Only layered panels need a backdrop. */
 .relay.glass-bg,
 :where(.relay) .glass-bg {
+  background: var(--paper);
   --glass-scene:
-    linear-gradient(
-      115deg,
-      #ffffff3b 0 30%,
-      transparent 30.1% 62%,
-      #ffffff55 62.1% 68%,
-      transparent 68.1%
-    ),
-    linear-gradient(154deg, transparent 0 51%, #0091b930 51.1%, transparent 81%),
-    linear-gradient(115deg, #c9e3e9, #ebf5f7 46%, #91cbda 92%, #87b7c7);
-  background:
-    linear-gradient(109deg, transparent 0 55%, #ffffff82 55.1% 63%, transparent 63.1% 100%),
-    linear-gradient(154deg, transparent 0 37%, #fff9 37.1%, transparent 65%),
-    linear-gradient(111deg, #fff9 0 18%, transparent 18.1% 73%, #ffffff68 73.1%, transparent 83%),
-    radial-gradient(ellipse 60% 83% at 100% 10%, #addce6 0, transparent 83%),
-    radial-gradient(ellipse 42% 65% at 12% 95%, #d0edf0, transparent 86%),
-    linear-gradient(140deg, #e5f3f8 0, #fcfefe 39%, #f9fcfc 65%, #e1eff5 100%);
-  background-attachment: fixed;
+    linear-gradient(117deg, transparent 50%, #ffffff50 50.2%, transparent 74%),
+    linear-gradient(125deg, #dfecef, #eff6f8 48%, #cce6ec);
 }
 body.glass-bg {
   min-height: 100vh;
@@ -953,10 +935,8 @@ body.glass-bg {
 .relay .glass-nav {
   --glass-opacity: 0.67;
   --glass-blur: 22px;
-  border-bottom: 1px solid #679aaf3d;
-  box-shadow:
-    inset 0 -1px #ffffffab,
-    0 3px 18px #1a516b09;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
 }
 .relay dialog.glass {
   --glass-opacity: 0.84;
@@ -972,11 +952,10 @@ body.glass-bg {
   }
 }
 .relay .req {
-  background: var(--glass-scene, #cfe5ed);
-  box-shadow: var(--glass-shadow);
+  background: var(--glass-scene, var(--fog));
 }
 .relay .reqL {
-  background: #fbfefecc;
+  background: #f5fafcc9;
 }
 .relay .reqR.glass {
   --glass-opacity: 0.32;
@@ -1040,30 +1019,15 @@ relay-theme-toggle .sun,
 [data-theme="dark"] .relay.glass-bg,
 [data-theme="dark"] .relay .glass-bg {
   --glass-scene:
-    linear-gradient(
-      115deg,
-      #d1fbff0d 0 30%,
-      transparent 30.1% 62%,
-      #8ee9ff11 62.1% 68%,
-      transparent 68.1%
-    ),
-    linear-gradient(153deg, transparent 0 51%, #31c5dc28 51.1%, transparent 81%),
-    linear-gradient(115deg, #103345, #0c2638 46%, #1c5265 92%, #123743);
-  background:
-    linear-gradient(109deg, transparent 0 55%, #acdcff0a 55.1% 63%, transparent 63.1%),
-    linear-gradient(154deg, transparent 0 37%, #92e9ff0c 37.1%, transparent 65%),
-    linear-gradient(111deg, #b2ecff08 0 18%, transparent 18.1% 73%, #abeafe0d 73.1%, transparent 83%),
-    radial-gradient(ellipse 52% 76% at 100% 6%, #10445a 0, transparent 86%),
-    radial-gradient(ellipse 45% 70% at 0% 105%, #063445, transparent 88%),
-    linear-gradient(135deg, #0c2333, #071924 44%, #071622 64%, #0b2233);
-  background-attachment: fixed;
+    linear-gradient(117deg, transparent 50%, #aff2ff10 50.2%, transparent 74%),
+    linear-gradient(125deg, #2e566a, #254559 48%, #326275);
 }
 [data-theme="dark"] .relay .glass {
-  --pane-fill: 17 47 65;
+  --pane-fill: 42 77 96;
   --pane-sheen: linear-gradient(119deg, #d3f5ff0d, transparent 47%, #98ddff07 68%, transparent 68.2%);
 }
 [data-theme="dark"] .relay .glass--ink {
-  --pane-fill: 0 19 33;
+  --pane-fill: 12 48 70;
   --pane-rim: rgb(152 224 250 / 28%);
   --pane-sheen:
     linear-gradient(
@@ -1074,10 +1038,10 @@ relay-theme-toggle .sun,
       #ace8ff0b 69.15%,
       transparent 90%
     ),
-    linear-gradient(148deg, #19b3dd30, #15324718 55%, #03172690);
+    linear-gradient(148deg, #19b3dd30, #15324718 55%, #0d304856);
 }
 [data-theme="dark"] .relay .glass-nav {
-  --pane-fill: 4 22 35;
+  --pane-fill: 28 55 73;
   --glass-opacity: 0.74;
   box-shadow:
     inset 0 -1px #e0feff0a,
@@ -1092,7 +1056,7 @@ relay-theme-toggle .sun,
   background: #010e1885;
 }
 [data-theme="dark"] .relay .reqL {
-  background: #0a1f2cd4;
+  background: #203f53d4;
 }
 [data-theme="dark"] .relay .reqR.glass {
   --pane-fill: 23 86 103;
@@ -1102,7 +1066,7 @@ relay-theme-toggle .sun,
   color: var(--body);
 }
 [data-theme="dark"] .relay button:hover:not(:disabled) {
-  background: #1b485c;
+  background: #315b72;
   color: #f4fbfe;
 }
 [data-theme="dark"] .relay :is(.primary, .choice button[aria-pressed="true"]) {
@@ -1122,7 +1086,7 @@ relay-theme-toggle .sun,
   border-color: #5a879b;
 }
 [data-theme="dark"] .relay .switch button[aria-pressed="true"] {
-  background: #1b4b61;
+  background: #34637a;
   color: #d7f8ff;
 }
 [data-theme="dark"] .relay .tag {
@@ -1143,7 +1107,7 @@ relay-theme-toggle .sun,
 }
 [data-theme="dark"] .relay :is(textarea, input[type="text"]) {
   border-color: #537a8b;
-  background: #081c29;
+  background: #1a3344;
 }
 [data-theme="dark"] .relay .teal {
   color: var(--sea);
@@ -1156,23 +1120,23 @@ relay-theme-toggle .sun,
 [data-theme="dark"] .relay {
   --map-grid: #426276;
   --map-outline: #75a3b5;
-  --map-roof: #487389;
-  --map-face: #244258;
-  --map-side: #132c3e;
-  --map-skylight: #80a8b8;
+  --map-roof: #6999ae;
+  --map-face: #395f75;
+  --map-side: #29495f;
+  --map-skylight: #a7ccda;
   --map-seat: #5f8297;
   --map-cafe: #34606d;
   --map-garden: #4f796d;
   --map-stripe: #537786;
-  --map-shadow: #010a0f;
+  --map-shadow: #143347;
   --map-jet: #8cb6c3;
   --map-fuselage: #ccebf1;
-  --map-paving: #1b3f51;
-  --map-paving-end: #28566a;
+  --map-paving: #30586e;
+  --map-paving-end: #406c81;
   --map-halo: #06405b;
   --map-route: #32eaff;
-  --map-code: #d5f1ff;
-  --map-chip: #112d40;
+  --map-code: #f0fcff;
+  --map-chip: #17394c;
   --map-gate: #a8f2ff;
   --map-label: #062b3d;
   --map-active: #007897;
@@ -1183,19 +1147,19 @@ relay-theme-toggle .sun,
 
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   [data-theme="dark"] .relay .glass {
-    background: #102e41;
+    background: #29495c;
   }
   [data-theme="dark"] .relay .glass--ink {
-    background: #082236;
+    background: #17394f;
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   [data-theme="dark"] .relay .glass,
   [data-theme="dark"] .relay .reqL {
-    background: #102e41;
+    background: #29495c;
   }
   [data-theme="dark"] .relay .glass--ink {
-    background: #082236;
+    background: #17394f;
   }
   [data-theme="dark"] .relay.glass-bg,
   [data-theme="dark"] .relay .glass-bg {
@@ -1502,18 +1466,7 @@ a.brand {
   grid-template-columns: minmax(0, 1fr) minmax(322px, 29.5%);
   position: relative;
   isolation: isolate;
-  background:
-    linear-gradient(
-      117deg,
-      #fff2 0 25%,
-      transparent 25.15% 63%,
-      #efffff40 63.15% 67%,
-      transparent 67.1%
-    ),
-    linear-gradient(153deg, transparent 0 40%, #e7f9fa33 40.1% 61%, transparent 61.1%),
-    radial-gradient(ellipse at 45% 33%, #e9f3f6, transparent 68%),
-    linear-gradient(118deg, #a6cbd9, #c2dee5 52%, #4c98ac 100%);
-  box-shadow: var(--glass-shadow);
+  background: linear-gradient(125deg, #d8e7ec 0%, #e5eff3 45%, #c7dce4 100%);
   overflow: hidden;
 }
 .transit {
@@ -1593,7 +1546,7 @@ a.brand {
 }
 .transitFoot {
   position: relative;
-  --glass-opacity: 0.67;
+  --glass-opacity: 0.78;
   --glass-blur: 9px;
   padding: 23px 28px;
   display: flex;
@@ -3754,7 +3707,7 @@ button:focus-visible {
 .travel .pass {
   box-shadow:
     inset 1px 0 #e1fcff8f,
-    -6px 0 30px #00415620;
+    -2px 0 9px #00415612;
 }
 .travel .transitFoot {
   border: 0;
@@ -3763,15 +3716,17 @@ button:focus-visible {
 .travel .mapTitle {
   --glass-opacity: 0.56;
 }
+.people.glass {
+  --glass-opacity: 0.94;
+}
 .detailPanel.glass,
-.people.glass,
 .private.glass {
   --pane-fill: 238 249 251;
-  --glass-opacity: 0.54;
+  --glass-opacity: 0.56;
 }
 .inspect.glass,
 .asideSources.glass {
-  --glass-opacity: 0.7;
+  --glass-opacity: 0.87;
 }
 .bigDisplay.glass {
   --pane-fill: 0 45 65;
@@ -3807,16 +3762,7 @@ button:focus-visible {
 
 /* Night: the route, selected bar and slide stay prominent. */
 [data-theme="dark"] .travel {
-  background:
-    linear-gradient(
-      117deg,
-      #c0edff08 0 25%,
-      transparent 25.15% 63%,
-      #c8ffff0a 63.15% 67%,
-      transparent 67.1%
-    ),
-    radial-gradient(ellipse at 45% 33%, #254d61, transparent 68%),
-    linear-gradient(118deg, #0a2637, #062535 52%, #11465a);
+  background: linear-gradient(125deg, #2a5064, #386278 45%, #204358);
 }
 [data-theme="dark"] .travel .mapHead .glass {
   --glass-opacity: 0.78;
@@ -3844,7 +3790,7 @@ button:focus-visible {
   background: none;
 }
 [data-theme="dark"] .person.active {
-  background: #1d4c627a;
+  background: #42728b91;
 }
 [data-theme="dark"] .av0 {
   background: #154d62;
@@ -3873,10 +3819,10 @@ button:focus-visible {
 }
 [data-theme="dark"] .sheet .sourceLine.active,
 [data-theme="dark"] .matchline.active {
-  background: #174356;
+  background: #31596a;
 }
 [data-theme="dark"] .axis:after {
-  background: #314d5e;
+  background: #466479;
 }
 [data-theme="dark"] .axis.mid:after {
   background: #78a1b1;
@@ -3894,10 +3840,10 @@ button:focus-visible {
   background: #faba44;
 }
 [data-theme="dark"] :is(.pull, .sourceFig, .inlineCite) {
-  background: #133849;
+  background: #2b4e60;
 }
 [data-theme="dark"] .presentSide select {
-  background: #0b2536;
+  background: #1b3548;
 }
 [data-theme="dark"] .presentSide .private textarea {
   background: transparent;

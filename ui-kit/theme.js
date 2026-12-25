@@ -4,28 +4,24 @@
 (() => {
   const key = "relay-ux:theme";
   const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const valid = (value) => (value === "light" || value === "dark" ? value : null);
-  let preference = null;
+  // Light is the original Relay palette. Only an explicit choice enables dark mode.
+  let preference = "light";
   try {
-    preference = valid(localStorage.getItem(key));
+    if (localStorage.getItem(key) === "dark") preference = "dark";
   } catch {
     // Opening a local file or blocking storage still allows changes on this page.
   }
 
   function apply() {
-    root.dataset.theme = preference || (system.matches ? "dark" : "light");
+    root.dataset.theme = preference;
     document.querySelectorAll("relay-theme-toggle").forEach((el) => el.update?.());
     document.dispatchEvent(new CustomEvent("relay-theme-change", { detail: root.dataset.theme }));
   }
   apply();
 
-  system.addEventListener("change", () => {
-    if (!preference) apply();
-  });
   window.addEventListener("storage", (event) => {
     if (event.key !== key && event.key !== null) return;
-    preference = valid(event.newValue);
+    preference = event.newValue === "dark" ? "dark" : "light";
     apply();
   });
 

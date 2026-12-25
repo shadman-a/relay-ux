@@ -15,7 +15,7 @@ Relay explores how a decision can travel between screens without losing its cont
 
 All records are fictional. The demo runs entirely in the browser. It simulates replies, CRM updates and presentations. Reloading clears your edits. Screen links include only the name of the view.
 
-Use the sun or moon in the header to switch themes without losing your work. Relay follows your device setting until you pick a theme. It remembers that choice across the demo, docs and UI kit when browser storage is available.
+Relay opens in light mode by default. Choose the moon in the header for dark mode or the sun to switch back. Your edits stay in place, and the demo, docs and UI kit remember the same theme when browser storage is available.
 
 ## Downloads
 

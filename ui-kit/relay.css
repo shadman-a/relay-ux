@@ -1,4 +1,4 @@
-@import url("./tokens.css?v=2");
+@import url("./tokens.css?v=3");
 @font-face {
   font-family: Relay;
   src: url("./fonts/OpenSans-Light.woff2") format("woff2");
@@ -479,27 +479,13 @@
   display: none !important;
 }
 
-/* A light field behind the glass. Opt in on the page or a section. */
+/* Keep the page clear. Only layered panels need a backdrop. */
 .relay.glass-bg,
 :where(.relay) .glass-bg {
+  background: var(--paper);
   --glass-scene:
-    linear-gradient(
-      115deg,
-      #ffffff3b 0 30%,
-      transparent 30.1% 62%,
-      #ffffff55 62.1% 68%,
-      transparent 68.1%
-    ),
-    linear-gradient(154deg, transparent 0 51%, #0091b930 51.1%, transparent 81%),
-    linear-gradient(115deg, #c9e3e9, #ebf5f7 46%, #91cbda 92%, #87b7c7);
-  background:
-    linear-gradient(109deg, transparent 0 55%, #ffffff82 55.1% 63%, transparent 63.1% 100%),
-    linear-gradient(154deg, transparent 0 37%, #fff9 37.1%, transparent 65%),
-    linear-gradient(111deg, #fff9 0 18%, transparent 18.1% 73%, #ffffff68 73.1%, transparent 83%),
-    radial-gradient(ellipse 60% 83% at 100% 10%, #addce6 0, transparent 83%),
-    radial-gradient(ellipse 42% 65% at 12% 95%, #d0edf0, transparent 86%),
-    linear-gradient(140deg, #e5f3f8 0, #fcfefe 39%, #f9fcfc 65%, #e1eff5 100%);
-  background-attachment: fixed;
+    linear-gradient(117deg, transparent 50%, #ffffff50 50.2%, transparent 74%),
+    linear-gradient(125deg, #dfecef, #eff6f8 48%, #cce6ec);
 }
 body.glass-bg {
   min-height: 100vh;
@@ -548,10 +534,8 @@ body.glass-bg {
 .relay .glass-nav {
   --glass-opacity: 0.67;
   --glass-blur: 22px;
-  border-bottom: 1px solid #679aaf3d;
-  box-shadow:
-    inset 0 -1px #ffffffab,
-    0 3px 18px #1a516b09;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
 }
 .relay dialog.glass {
   --glass-opacity: 0.84;
@@ -567,11 +551,10 @@ body.glass-bg {
   }
 }
 .relay .req {
-  background: var(--glass-scene, #cfe5ed);
-  box-shadow: var(--glass-shadow);
+  background: var(--glass-scene, var(--fog));
 }
 .relay .reqL {
-  background: #fbfefecc;
+  background: #f5fafcc9;
 }
 .relay .reqR.glass {
   --glass-opacity: 0.32;
@@ -635,30 +618,15 @@ relay-theme-toggle .sun,
 [data-theme="dark"] .relay.glass-bg,
 [data-theme="dark"] .relay .glass-bg {
   --glass-scene:
-    linear-gradient(
-      115deg,
-      #d1fbff0d 0 30%,
-      transparent 30.1% 62%,
-      #8ee9ff11 62.1% 68%,
-      transparent 68.1%
-    ),
-    linear-gradient(153deg, transparent 0 51%, #31c5dc28 51.1%, transparent 81%),
-    linear-gradient(115deg, #103345, #0c2638 46%, #1c5265 92%, #123743);
-  background:
-    linear-gradient(109deg, transparent 0 55%, #acdcff0a 55.1% 63%, transparent 63.1%),
-    linear-gradient(154deg, transparent 0 37%, #92e9ff0c 37.1%, transparent 65%),
-    linear-gradient(111deg, #b2ecff08 0 18%, transparent 18.1% 73%, #abeafe0d 73.1%, transparent 83%),
-    radial-gradient(ellipse 52% 76% at 100% 6%, #10445a 0, transparent 86%),
-    radial-gradient(ellipse 45% 70% at 0% 105%, #063445, transparent 88%),
-    linear-gradient(135deg, #0c2333, #071924 44%, #071622 64%, #0b2233);
-  background-attachment: fixed;
+    linear-gradient(117deg, transparent 50%, #aff2ff10 50.2%, transparent 74%),
+    linear-gradient(125deg, #2e566a, #254559 48%, #326275);
 }
 [data-theme="dark"] .relay .glass {
-  --pane-fill: 17 47 65;
+  --pane-fill: 42 77 96;
   --pane-sheen: linear-gradient(119deg, #d3f5ff0d, transparent 47%, #98ddff07 68%, transparent 68.2%);
 }
 [data-theme="dark"] .relay .glass--ink {
-  --pane-fill: 0 19 33;
+  --pane-fill: 12 48 70;
   --pane-rim: rgb(152 224 250 / 28%);
   --pane-sheen:
     linear-gradient(
@@ -669,10 +637,10 @@ relay-theme-toggle .sun,
       #ace8ff0b 69.15%,
       transparent 90%
     ),
-    linear-gradient(148deg, #19b3dd30, #15324718 55%, #03172690);
+    linear-gradient(148deg, #19b3dd30, #15324718 55%, #0d304856);
 }
 [data-theme="dark"] .relay .glass-nav {
-  --pane-fill: 4 22 35;
+  --pane-fill: 28 55 73;
   --glass-opacity: 0.74;
   box-shadow:
     inset 0 -1px #e0feff0a,
@@ -687,7 +655,7 @@ relay-theme-toggle .sun,
   background: #010e1885;
 }
 [data-theme="dark"] .relay .reqL {
-  background: #0a1f2cd4;
+  background: #203f53d4;
 }
 [data-theme="dark"] .relay .reqR.glass {
   --pane-fill: 23 86 103;
@@ -697,7 +665,7 @@ relay-theme-toggle .sun,
   color: var(--body);
 }
 [data-theme="dark"] .relay button:hover:not(:disabled) {
-  background: #1b485c;
+  background: #315b72;
   color: #f4fbfe;
 }
 [data-theme="dark"] .relay :is(.primary, .choice button[aria-pressed="true"]) {
@@ -717,7 +685,7 @@ relay-theme-toggle .sun,
   border-color: #5a879b;
 }
 [data-theme="dark"] .relay .switch button[aria-pressed="true"] {
-  background: #1b4b61;
+  background: #34637a;
   color: #d7f8ff;
 }
 [data-theme="dark"] .relay .tag {
@@ -738,7 +706,7 @@ relay-theme-toggle .sun,
 }
 [data-theme="dark"] .relay :is(textarea, input[type="text"]) {
   border-color: #537a8b;
-  background: #081c29;
+  background: #1a3344;
 }
 [data-theme="dark"] .relay .teal {
   color: var(--sea);
@@ -751,23 +719,23 @@ relay-theme-toggle .sun,
 [data-theme="dark"] .relay {
   --map-grid: #426276;
   --map-outline: #75a3b5;
-  --map-roof: #487389;
-  --map-face: #244258;
-  --map-side: #132c3e;
-  --map-skylight: #80a8b8;
+  --map-roof: #6999ae;
+  --map-face: #395f75;
+  --map-side: #29495f;
+  --map-skylight: #a7ccda;
   --map-seat: #5f8297;
   --map-cafe: #34606d;
   --map-garden: #4f796d;
   --map-stripe: #537786;
-  --map-shadow: #010a0f;
+  --map-shadow: #143347;
   --map-jet: #8cb6c3;
   --map-fuselage: #ccebf1;
-  --map-paving: #1b3f51;
-  --map-paving-end: #28566a;
+  --map-paving: #30586e;
+  --map-paving-end: #406c81;
   --map-halo: #06405b;
   --map-route: #32eaff;
-  --map-code: #d5f1ff;
-  --map-chip: #112d40;
+  --map-code: #f0fcff;
+  --map-chip: #17394c;
   --map-gate: #a8f2ff;
   --map-label: #062b3d;
   --map-active: #007897;
@@ -778,19 +746,19 @@ relay-theme-toggle .sun,
 
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   [data-theme="dark"] .relay .glass {
-    background: #102e41;
+    background: #29495c;
   }
   [data-theme="dark"] .relay .glass--ink {
-    background: #082236;
+    background: #17394f;
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   [data-theme="dark"] .relay .glass,
   [data-theme="dark"] .relay .reqL {
-    background: #102e41;
+    background: #29495c;
   }
   [data-theme="dark"] .relay .glass--ink {
-    background: #082236;
+    background: #17394f;
   }
   [data-theme="dark"] .relay.glass-bg,
   [data-theme="dark"] .relay .glass-bg {

@@ -47,7 +47,7 @@ Load `theme.js` in the head before the stylesheets so the first paint uses the r
 </body>
 ```
 
-The toggle follows the device until someone chooses a theme. It stores the choice in `relay-ux:theme` and syncs tabs on the same origin. If storage is blocked, the choice lasts for the current page. To manage themes yourself, omit the script and toggle and set `data-theme="light"` or `data-theme="dark"` on `<html>`. The tokens in `tokens.css` and `tokens.json` include the dark palette.
+The kit starts in light mode, even on a device set to dark mode. The toggle stores the choice in `relay-ux:theme` and syncs tabs on the same origin. If storage is blocked, the choice lasts for the current page. To manage themes yourself, omit the script and toggle and set `data-theme="light"` or `data-theme="dark"` on `<html>`. The tokens in `tokens.css` and `tokens.json` include the dark palette.
 
 ## Glass surfaces
 
