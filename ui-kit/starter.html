@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relay · Approval example</title>
+    <link rel="stylesheet" href="./relay.css" />
+    <link rel="icon" href="./relay.svg" />
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 880px;
+        padding: clamp(16px, 5vw, 54px);
+      }
+      h1 {
+        margin-bottom: 28px !important;
+      }
+    </style>
+  </head>
+  <body class="relay">
+    <main>
+      <h1>Annual proposal</h1>
+      <section class="vstack" aria-label="Discount approval" data-approval>
+        <div class="req">
+          <div class="reqL">
+            <div class="kicker">Mesa Works &nbsp; / &nbsp; Annual offer</div>
+            <h3>48 seats × $50 × 12 months</h3>
+            <div class="choice" role="group" aria-label="Discount">
+              <button type="button" data-rate="0" aria-pressed="false">0%</button>
+              <button type="button" data-rate="5" aria-pressed="false">5%</button>
+              <button type="button" data-rate="10" aria-pressed="true">10%</button>
+              <button type="button" data-rate="15" aria-pressed="false">15%</button>
+            </div>
+          </div>
+          <div class="reqR" aria-live="polite" aria-atomic="true">
+            <div class="kicker">Annual total</div>
+            <output class="price num">$25,920</output>
+            <p class="sm num" data-saving>$2,880 off the list price</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" data-confirm>Approve 10%</button>
+          <button type="button" class="secondary" data-revert>Reset offer</button>
+        </div>
+        <div class="resolved" hidden>
+          <div>
+            <span class="tag ok">Approved</span>
+            <p data-receipt></p>
+          </div>
+          <button type="button" class="textbtn" data-undo>Undo</button>
+        </div>
+        <p class="sm">Sample data. This approval stays in the browser.</p>
+      </section>
+    </main>
+    <script src="./starter.js"></script>
+  </body>
+</html>

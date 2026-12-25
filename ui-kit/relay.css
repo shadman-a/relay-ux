@@ -1,0 +1,480 @@
+@import url("./tokens.css");
+@font-face {
+  font-family: Relay;
+  src: url("./fonts/OpenSans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Relay;
+  src: url("./fonts/OpenSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Relay;
+  src: url("./fonts/OpenSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:where(.relay) {
+  box-sizing: border-box;
+  font-family: var(--ui-font);
+  color: var(--ink);
+  font-weight: 400;
+  background: #fff;
+  line-height: 1.5;
+  font-size: 16px;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:where(.relay) * {
+  box-sizing: border-box;
+}
+:where(.relay) .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:where(.relay) button,
+:where(.relay) a,
+:where(.relay) select,
+:where(.relay) textarea,
+:where(.relay) input {
+  font: inherit;
+  color: inherit;
+}
+:where(.relay) button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: left;
+  min-height: var(--target);
+  font-weight: var(--semibold);
+  line-height: 1.32;
+  color: var(--blue);
+  transition:
+    background var(--reveal),
+    color var(--reveal),
+    box-shadow var(--reveal),
+    transform var(--press);
+  touch-action: manipulation;
+}
+:where(.relay) a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+:where(.relay) button:focus-visible,
+:where(.relay) a:focus-visible,
+:where(.relay) input:focus-visible,
+:where(.relay) textarea:focus-visible,
+:where(.relay) select:focus-visible {
+  outline: 3px solid #e09b2b;
+  outline-offset: 3px;
+  z-index: 4;
+}
+:where(.relay) button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+:where(.relay) button:hover:not(:disabled) {
+  color: var(--dark);
+  background: #e6f5f9;
+}
+:where(.relay) button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+:where(.relay) button svg {
+  flex: none;
+}
+:where(.relay) button .ic {
+  width: 20px;
+  height: 20px;
+}
+:where(.relay) .ic {
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+}
+:where(.relay) h1,
+:where(.relay) h2,
+:where(.relay) h3,
+:where(.relay) p,
+:where(.relay) figure,
+:where(.relay) dl,
+:where(.relay) dt,
+:where(.relay) dd {
+  margin: 0;
+}
+:where(.relay) h1,
+:where(.relay) h2,
+:where(.relay) h3 {
+  font-weight: var(--light);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+:where(.relay) h1 {
+  font-size: var(--lead);
+}
+:where(.relay) h2 {
+  font-size: clamp(28px, 2.55vw, 44px);
+}
+:where(.relay) h3 {
+  font-size: 26px;
+}
+:where(.relay) p {
+  color: var(--body);
+  line-height: 1.55;
+}
+:where(.relay) strong,
+:where(.relay) b {
+  font-weight: var(--semibold);
+}
+:where(.relay) small,
+:where(.relay) .sm {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+:where(.relay) .meta,
+:where(.relay) .kicker,
+:where(.relay) .micro {
+  font-size: 12px;
+  font-weight: var(--semibold);
+  line-height: 1.42;
+  text-transform: uppercase;
+  letter-spacing: 0.104em;
+  color: var(--dim);
+}
+:where(.relay) .kicker {
+  color: var(--blue);
+}
+:where(.relay) .micro {
+  font-size: 11px;
+  letter-spacing: 0.072em;
+}
+:where(.relay) .num {
+  font-variant-numeric: tabular-nums;
+}
+:where(.relay) .dim {
+  color: var(--dim);
+}
+:where(.relay) .blue {
+  color: var(--blue);
+}
+:where(.relay) .teal {
+  color: #087f8b;
+}
+:where(.relay) .group,
+:where(.relay) .row,
+:where(.relay) .split,
+:where(.relay) .vstack,
+:where(.relay) .wrap,
+:where(.relay) .links,
+:where(.relay) .actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+:where(.relay) .split {
+  justify-content: space-between;
+}
+:where(.relay) .wrap {
+  flex-wrap: wrap;
+}
+:where(.relay) .group {
+  gap: 6px;
+}
+:where(.relay) .vstack {
+  flex-direction: column;
+  align-items: stretch;
+}
+:where(.relay) .grow {
+  flex: 1;
+  min-width: 0;
+}
+:where(.relay) .actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:where(.relay) .plain {
+  white-space: nowrap;
+}
+:where(.relay) a.primary,
+:where(.relay) a.secondary,
+:where(.relay) a.textbtn,
+:where(.relay) a.altbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  line-height: 1.32;
+}
+:where(.relay) .primary,
+:where(.relay) .secondary,
+:where(.relay) .textbtn,
+:where(.relay) .altbtn {
+  padding: 10px 19px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: var(--semibold);
+}
+:where(.relay) .primary {
+  background: var(--ocean);
+  color: white;
+}
+:where(.relay) .primary:hover:not(:disabled) {
+  background: #09455c;
+  color: white;
+}
+:where(.relay) .secondary {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #99b9c4;
+  color: var(--blue);
+}
+:where(.relay) .textbtn {
+  padding: 9px 12px;
+}
+:where(.relay) .altbtn {
+  background: var(--ice);
+}
+:where(.relay) .positive {
+  color: var(--green);
+}
+:where(.relay) .highlight {
+  color: var(--rust);
+}
+:where(.relay) .tiny {
+  font-size: 13px;
+}
+:where(.relay) .hair {
+  height: 1px;
+  background: var(--line);
+}
+:where(.relay) .hintcap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where(.relay) .switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--fog);
+  padding: 3px;
+}
+:where(.relay) .switch button {
+  font-size: 14px;
+  min-height: 38px;
+  font-weight: var(--regular);
+  line-height: 1.3;
+  color: var(--body);
+  padding: 7px 17px;
+}
+:where(.relay) .switch button[aria-pressed="true"] {
+  background: white;
+  color: var(--blue);
+  font-weight: var(--semibold);
+  box-shadow: 0 2px 6px #204c5d19;
+}
+:where(.relay) .pair {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:where(.relay) .pair strong {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: var(--regular);
+}
+:where(.relay) .pair .sm {
+  font-size: 13px;
+}
+:where(.relay) .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  background: #def2f7;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: var(--semibold);
+}
+:where(.relay) .tag.ok {
+  background: var(--pale);
+  color: #42620a;
+}
+:where(.relay) .tag.orange {
+  background: #fff0d5;
+  color: #84460c;
+}
+:where(.relay) .tag .ic {
+  height: 16px;
+  width: 16px;
+}
+:where(.relay) .tag.gray {
+  background: var(--fog);
+  color: var(--dim);
+}
+:where(.relay) .icround {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--fog);
+  color: var(--body);
+  flex: none;
+}
+:where(.relay) .logotype {
+  font-weight: var(--semibold);
+  letter-spacing: 0.02em;
+}
+:where(.relay) dialog {
+  max-width: min(450px, 90vw);
+  padding: 30px 32px 24px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 20px 90px #06334622;
+}
+:where(.relay) dialog::backdrop {
+  background: #10334155;
+  backdrop-filter: blur(3px);
+}
+:where(.relay) dialog h2 {
+  margin-bottom: 14px;
+}
+:where(.relay) dialog .row {
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+:where(.relay) textarea,
+:where(.relay) input[type="text"] {
+  color: var(--ink);
+  background: #fff;
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #9ab7c3;
+  border-radius: 0;
+  padding: 12px 14px;
+  line-height: 1.53;
+}
+:where(.relay) ::selection {
+  background: #b9eef4;
+  color: #053b55;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.relay) *,
+  :where(.relay) *::before,
+  :where(.relay) *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Decision with a live estimate and a reversible confirmation */
+:where(.relay) .req {
+  display: grid;
+  grid-template-columns: 1fr minmax(264px, 39%);
+  border: 1px solid var(--line);
+  min-height: 200px;
+}
+:where(.relay) .reqL,
+:where(.relay) .reqR {
+  padding: 21px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 17px;
+}
+:where(.relay) .reqL {
+  background: var(--hint);
+}
+:where(.relay) .reqR {
+  background: #e4f2f4;
+}
+:where(.relay) .reqR .kicker {
+  font-size: 11.5px;
+}
+:where(.relay) .reqL h3 {
+  font-size: 23px;
+  font-weight: 400;
+}
+:where(.relay) .price {
+  font-size: clamp(34px, 3.15vw, 52px);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+}
+:where(.relay) .choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+:where(.relay) .choice button {
+  font-size: 15px;
+  min-height: 44px;
+  border: 1px solid #aec9d2;
+  min-width: 70px;
+  padding: 8px 18px;
+}
+:where(.relay) .choice button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+:where(.relay) .resolved {
+  background: var(--hint);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px;
+  border-left: 3px solid #7fa331;
+}
+:where(.relay) .resolved p {
+  margin-top: 4px;
+  color: var(--ink);
+  max-width: 620px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+:where(.relay) .resolved button {
+  flex: none;
+}
+
+@media (max-width: 740px) {
+  :where(.relay) .req {
+    display: block;
+  }
+  :where(.relay) .reqL,
+  :where(.relay) .reqR {
+    padding: 16px;
+  }
+  :where(.relay) .choice button {
+    min-width: 44px;
+    padding: 8px 10px;
+  }
+  :where(.relay) .resolved {
+    flex-wrap: wrap;
+  }
+}
+:where(.relay) [hidden] {
+  display: none !important;
+}

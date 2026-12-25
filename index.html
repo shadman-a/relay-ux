@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Relay · Future Vision UX</title>
+    <meta
+      name="description"
+      content="Six interactive UX examples with shared components, from choosing a route to presenting a report."
+    />
+    <link rel="icon" href="./ui-kit/relay.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./ui-kit/relay.css" />
+    <link rel="stylesheet" href="./layout.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="relay">
+    <noscript
+      >These examples need JavaScript. <a href="./docs/">Read the UX guide</a> or
+      <a href="./ui-kit/">open the UI kit</a>.</noscript
+    >
+    <div id="app"></div>
+    <div class="sr" role="status" aria-live="polite" id="announce"></div>
+    <dialog id="resetModal" aria-labelledby="resetTitle">
+      <h2 id="resetTitle">Reset the examples?</h2>
+      <p>This clears your changes to all six screens, including the draft and private notes.</p>
+      <div class="row actions">
+        <button class="secondary" data-act="cancelReset">Cancel</button
+        ><button class="primary" data-act="confirmReset">Reset all</button>
+      </div>
+    </dialog>
+    <script src="./main.js"></script>
+  </body>
+</html>

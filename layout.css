@@ -1,0 +1,224 @@
+html,
+body {
+  margin: 0;
+  min-width: 0;
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
+}
+.shell {
+  max-width: 1720px;
+  margin: auto;
+  padding: 0 var(--edge);
+}
+main {
+  position: relative;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(30px, 5vw, 86px);
+  height: var(--h);
+}
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 29px;
+  font-weight: 300;
+  letter-spacing: -1.4px;
+  color: var(--ink);
+  line-height: 1;
+}
+.brand svg {
+  height: 34px;
+  width: 36px;
+}
+.tabset {
+  display: flex;
+  gap: clamp(15px, 2.5vw, 44px);
+  height: 100%;
+  flex: 1;
+}
+.tabset button {
+  height: 100%;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--dim);
+  font-weight: 400;
+  position: relative;
+  white-space: nowrap;
+  padding: 0 1px;
+}
+.tabset button[aria-current="page"] {
+  color: var(--blue);
+  font-weight: 600;
+}
+.tabset button[aria-current="page"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--sky);
+}
+.tabset button:hover:not(:disabled) {
+  background: none;
+  color: var(--blue);
+}
+.reset {
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 400;
+  gap: 7px;
+  padding: 4px 6px;
+}
+.reset .ic {
+  height: 17px;
+  width: 17px;
+}
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  min-height: 151px;
+  padding: 32px 0 29px;
+}
+.titleRow .kicker {
+  margin-bottom: 10px;
+}
+.titleRow h1 .ic {
+  width: 0.83em;
+  height: 0.75em;
+  margin: 0 0.08em;
+  color: var(--sky);
+  stroke-width: 1;
+}
+.titleRow .aside {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  align-items: center;
+}
+.pageView {
+  min-height: calc(100vh - var(--h) - 76px);
+  padding-bottom: 25px;
+}
+.stageBody {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.appFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0 18px;
+  color: var(--dim);
+  font-size: 13px;
+  min-height: 76px;
+}
+.appFoot a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  text-decoration: none;
+}
+.appFoot a:hover {
+  text-decoration: underline;
+}
+.appFoot .ic {
+  width: 16px;
+  height: 16px;
+}
+.appFoot .dot {
+  color: var(--sea);
+  font-size: 16px;
+}
+a.brand {
+  text-decoration: none;
+}
+.barTools,
+.appLinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+.barTools a,
+.appLinks a {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.barTools a:hover,
+.appLinks a:hover {
+  text-decoration: underline;
+}
+.barTools .reset {
+  padding-right: 0;
+  padding-left: 0;
+  min-width: 32px;
+}
+.appFoot {
+  flex-wrap: wrap;
+}
+.top .bar {
+  gap: clamp(24px, 3.4vw, 64px);
+}
+@media (max-width: 1110px) {
+  .barTools .reset span {
+    display: none;
+  }
+  .barTools {
+    gap: 16px;
+  }
+}
+@media (min-width: 741px) and (max-width: 940px) {
+  .top .bar {
+    gap: 16px;
+  }
+  .barTools {
+    gap: 10px;
+  }
+  .barTools a {
+    font-size: 13px;
+  }
+  .top .tabset {
+    gap: clamp(10px, 1.6vw, 16px);
+  }
+  .top .brand {
+    gap: 6px;
+  }
+}
+@media (max-width: 740px) {
+  .top .bar {
+    gap: 0;
+  }
+  .barTools a {
+    font-size: 13px;
+  }
+  .barTools .reset span {
+    display: inline;
+  }
+  .barTools {
+    gap: 17px;
+  }
+  .appLinks {
+    gap: 15px;
+  }
+}
+@media (max-width: 415px) {
+  .barTools .reset span {
+    display: none;
+  }
+}

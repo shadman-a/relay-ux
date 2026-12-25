@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relay UI kit · Relay</title>
+    <meta
+      name="description"
+      content="Use the same controls, typography, colors and icons as the six interactive examples. Plain HTML, CSS and JavaScript."
+    />
+    <link rel="icon" href="./relay.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./relay.css" />
+    <link rel="stylesheet" href="./reference.css" />
+  </head>
+  <body class="relay" id="top">
+    <header class="refHeader">
+      <div class="refShell refBar">
+        <a class="refLogo" href="../"><img src="./relay.svg" alt="" />Relay</a>
+        <nav class="refNav" aria-label="Project">
+          <a href="../">Examples</a><a href="../docs/">Docs</a
+          ><a href="./" aria-current="page">UI kit</a>
+        </nav>
+        <a class="fileLink" href="https://github.com/shadman-a/relay-ux"
+          >GitHub
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="ic"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            stroke-width="1.65"
+          >
+            <path d="M6 18 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="refShell">
+      <div class="intro">
+        <div>
+          <h1>Relay UI kit</h1>
+          <p>
+            Use the same controls, typography, colors and icons as the six interactive examples. Plain
+            HTML, CSS and JavaScript.
+          </p>
+        </div>
+        <a class="primary" href="../downloads/relay-ui-kit.zip" download
+          >Download kit (ZIP)
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="ic"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            stroke-width="1.65"
+          >
+            <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+        ></a>
+      </div>
+      <nav class="indexRow" aria-label="On this page">
+        <a href="#components">Components</a><a href="#setup">Setup</a><a href="#states">States</a
+        ><a href="#color">Color</a><a href="#type">Type and space</a><a href="#icons">Icons</a>
+      </nav>
+      <section class="reference" id="components">
+        <div class="side">
+          <div class="kicker">01 &nbsp; / &nbsp; Components</div>
+          <h2>Approval</h2>
+          <p>
+            Change the discount to see the price update. Approve an offer to replace the controls with a
+            receipt, then undo it.
+          </p>
+          <a class="fileLink" href="./starter.html"
+            >Open standalone example
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M6 18 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div>
+          <section class="vstack" aria-label="Discount approval" data-approval>
+            <div class="req">
+              <div class="reqL">
+                <div class="kicker">Mesa Works &nbsp; / &nbsp; Annual offer</div>
+                <h3>48 seats × $50 × 12 months</h3>
+                <div class="choice" role="group" aria-label="Discount">
+                  <button type="button" data-rate="0" aria-pressed="false">0%</button>
+                  <button type="button" data-rate="5" aria-pressed="false">5%</button>
+                  <button type="button" data-rate="10" aria-pressed="true">10%</button>
+                  <button type="button" data-rate="15" aria-pressed="false">15%</button>
+                </div>
+              </div>
+              <div class="reqR" aria-live="polite" aria-atomic="true">
+                <div class="kicker">Annual total</div>
+                <output class="price num">$25,920</output>
+                <p class="sm num" data-saving>$2,880 off the list price</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="primary" data-confirm>Approve 10%</button>
+              <button type="button" class="secondary" data-revert>Reset offer</button>
+            </div>
+            <div class="resolved" hidden>
+              <div>
+                <span class="tag ok">Approved</span>
+                <p data-receipt></p>
+              </div>
+              <button type="button" class="textbtn" data-undo>Undo</button>
+            </div>
+            <p class="sm">Sample data. This approval stays in the browser.</p>
+          </section>
+        </div>
+      </section>
+      <section class="reference" id="setup">
+        <div class="side">
+          <div class="kicker">02 &nbsp; / &nbsp; Setup</div>
+          <h2>Add Relay</h2>
+          <p>
+            Unzip the kit beside your HTML file. Keep the ui-kit folder intact so the stylesheet can find
+            its tokens and local fonts.
+          </p>
+          <a class="fileLink" href="https://github.com/shadman-a/relay-ux/tree/main/ui-kit"
+            >View source
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M6 18 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="codeSample">
+            <div class="split">
+              <span class="meta">HTML</span
+              ><button type="button" data-copy>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  class="ic"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.65"
+                >
+                  <path d="M8 8h13v13H8ZM3 16V3h13" />
+                </svg>
+                Copy
+              </button>
+            </div>
+            <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;./ui-kit/relay.css&quot;&gt;
+
+&lt;div class=&quot;relay&quot;&gt;
+  &lt;div class=&quot;actions&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;primary&quot;&gt;Approve 10%&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;secondary&quot;&gt;Edit offer&lt;/button&gt;
+    &lt;span class=&quot;tag ok&quot;&gt;48 seats verified&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="actions linkList">
+            <a class="fileLink" href="./relay.css" download
+              >Component CSS
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg></a
+            ><a class="fileLink" href="./tokens.css" download
+              >CSS tokens
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg></a
+            ><a class="fileLink" href="./tokens.json" download
+              >JSON tokens
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+            ></a>
+          </div>
+          <p class="sm">
+            The stylesheet handles appearance. Connect actions to your application, or use
+            <a href="./starter.js">starter.js</a> for a working approval flow.
+          </p>
+        </div>
+      </section>
+      <section class="reference" id="states">
+        <div class="side">
+          <div class="kicker">03 &nbsp; / &nbsp; States</div>
+          <h2>Review status</h2>
+          <p>
+            Try each state. A label and one sentence explain what changed, even when the color is hard to
+            distinguish.
+          </p>
+        </div>
+        <div>
+          <div class="compactDemo">
+            <div class="statusField">
+              <div class="switch" role="group" aria-label="Review state">
+                <button aria-pressed="false" data-phase="0">Pending</button
+                ><button data-phase="1" aria-pressed="true">Check</button
+                ><button data-phase="2" aria-pressed="false">Done</button>
+              </div>
+              <span class="tag orange" role="status" id="phase">1 mismatch</span>
+            </div>
+            <p id="explain">The order shows 48 seats. The CRM shows 46.</p>
+            <div class="codeSample">
+              <div class="split">
+                <span class="meta">Status markup</span
+                ><button type="button" data-copy>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    class="ic"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    stroke-width="1.65"
+                  >
+                    <path d="M8 8h13v13H8ZM3 16V3h13" />
+                  </svg>
+                  Copy
+                </button>
+              </div>
+              <pre><code>&lt;span class=&quot;tag orange&quot; role=&quot;status&quot;&gt;1 mismatch&lt;/span&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="reference" id="color">
+        <div class="side">
+          <div class="kicker">04 &nbsp; / &nbsp; Color</div>
+          <h2>Color roles</h2>
+          <p>
+            Use ink for headings, ocean for primary actions and sky for selection marks. Choose a swatch
+            to copy its hex value.
+          </p>
+          <a class="fileLink" href="./tokens.json" download
+            >Download JSON
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="swatches">
+            <button class="swatch" type="button" data-value="#143a49" aria-label="Copy ink #143a49">
+              <i style="--value: var(--ink)"></i><span>ink</span><code>#143A49</code></button
+            ><button class="swatch" type="button" data-value="#365765" aria-label="Copy body #365765">
+              <i style="--value: var(--body)"></i><span>body</span><code>#365765</code></button
+            ><button class="swatch" type="button" data-value="#526f7a" aria-label="Copy dim #526f7a">
+              <i style="--value: var(--dim)"></i><span>dim</span><code>#526F7A</code></button
+            ><button class="swatch" type="button" data-value="#637e88" aria-label="Copy muted #637e88">
+              <i style="--value: var(--muted)"></i><span>muted</span><code>#637E88</code></button
+            ><button class="swatch" type="button" data-value="#006c91" aria-label="Copy blue #006c91">
+              <i style="--value: var(--blue)"></i><span>blue</span><code>#006C91</code></button
+            ><button class="swatch" type="button" data-value="#076688" aria-label="Copy ocean #076688">
+              <i style="--value: var(--ocean)"></i><span>ocean</span><code>#076688</code></button
+            ><button class="swatch" type="button" data-value="#00a6ce" aria-label="Copy sky #00a6ce">
+              <i style="--value: var(--sky)"></i><span>sky</span><code>#00A6CE</code></button
+            ><button class="swatch" type="button" data-value="#068d99" aria-label="Copy sea #068d99">
+              <i style="--value: var(--sea)"></i><span>sea</span><code>#068D99</code></button
+            ><button class="swatch" type="button" data-value="#fff" aria-label="Copy paper #fff">
+              <i style="--value: var(--paper)"></i><span>paper</span><code>#FFF</code></button
+            ><button class="swatch" type="button" data-value="#d5e4e9" aria-label="Copy line #d5e4e9">
+              <i style="--value: var(--line)"></i><span>line</span><code>#D5E4E9</code></button
+            ><button class="swatch" type="button" data-value="#edf5f8" aria-label="Copy fog #edf5f8">
+              <i style="--value: var(--fog)"></i><span>fog</span><code>#EDF5F8</code></button
+            ><button class="swatch" type="button" data-value="#f4f9fb" aria-label="Copy hint #f4f9fb">
+              <i style="--value: var(--hint)"></i><span>hint</span><code>#F4F9FB</code></button
+            ><button class="swatch" type="button" data-value="#d5f2f6" aria-label="Copy ice #d5f2f6">
+              <i style="--value: var(--ice)"></i><span>ice</span><code>#D5F2F6</code></button
+            ><button class="swatch" type="button" data-value="#e6a02c" aria-label="Copy sun #e6a02c">
+              <i style="--value: var(--sun)"></i><span>sun</span><code>#E6A02C</code></button
+            ><button class="swatch" type="button" data-value="#4d730a" aria-label="Copy green #4d730a">
+              <i style="--value: var(--green)"></i><span>green</span><code>#4D730A</code></button
+            ><button class="swatch" type="button" data-value="#e8f4c9" aria-label="Copy pale #e8f4c9">
+              <i style="--value: var(--pale)"></i><span>pale</span><code>#E8F4C9</code></button
+            ><button class="swatch" type="button" data-value="#083745" aria-label="Copy dark #083745">
+              <i style="--value: var(--dark)"></i><span>dark</span><code>#083745</code></button
+            ><button class="swatch" type="button" data-value="#ae431c" aria-label="Copy rust #ae431c">
+              <i style="--value: var(--rust)"></i><span>rust</span><code>#AE431C</code>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="reference" id="type">
+        <div class="side">
+          <div class="kicker">05 &nbsp; / &nbsp; Type</div>
+          <h2>Type and space</h2>
+          <p>
+            Open Sans in three weights. Use tabular numerals for amounts and the spacing scale for gaps
+            between related elements.
+          </p>
+          <a class="fileLink" href="./fonts/LICENSE.txt"
+            >Font license
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M5 2h9l5 5v15H5ZM14 2v6h5" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="typeSample">
+            <div class="heroText num">$694,000</div>
+            <span class="sm">Display · 300</span>
+          </div>
+          <div class="typeSample">
+            <div class="midText">Quarterly brief</div>
+            <span class="sm">Heading · 300</span>
+          </div>
+          <div class="typeSample">
+            <p>Two installations moved to July.</p>
+            <span class="sm">Body · 16 px · 400</span>
+          </div>
+          <div class="typeSample">
+            <div class="kicker">Booked revenue</div>
+            <span class="sm">Label · 12 px · 600</span>
+          </div>
+          <div class="ruler" aria-label="Spacing scale in pixels">
+            <span class="tick"><i style="--size: 4px"></i>4</span
+            ><span class="tick"><i style="--size: 8px"></i>8</span
+            ><span class="tick"><i style="--size: 12px"></i>12</span
+            ><span class="tick"><i style="--size: 16px"></i>16</span
+            ><span class="tick"><i style="--size: 24px"></i>24</span
+            ><span class="tick"><i style="--size: 32px"></i>32</span
+            ><span class="tick"><i style="--size: 48px"></i>48</span
+            ><span class="tick"><i style="--size: 64px"></i>64</span>
+          </div>
+          <p class="sm">
+            Spacing in pixels. Use <code>var(--space-16)</code> for a 16 px gap. The default button
+            target is 44 px tall.
+          </p>
+        </div>
+      </section>
+      <section class="reference" id="icons">
+        <div class="side">
+          <div class="kicker">06 &nbsp; / &nbsp; Icons</div>
+          <h2>40 icons</h2>
+          <p>
+            Select an icon to download its SVG. Each uses a 24 × 24 viewBox and a 1.65 stroke. Inline the
+            SVG to inherit the surrounding text color.
+          </p>
+        </div>
+        <div>
+          <div class="iconGrid">
+            <a href="./icons/arrow.svg" download title="Download arrow.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M8 5l7 7-7 7" /></svg
+              ><span>arrow</span></a
+            ><a href="./icons/back.svg" download title="Download back.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M16 5l-7 7 7 7" /></svg
+              ><span>back</span></a
+            ><a href="./icons/calendar.svg" download title="Download calendar.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 5h18v16H3ZM3 10h18M8 3v4m8-4v4M8 15h3" /></svg
+              ><span>calendar</span></a
+            ><a href="./icons/chart.svg" download title="Download chart.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 3v18h19M8 16v-5m5 5V5m5 11V8" /></svg
+              ><span>chart</span></a
+            ><a href="./icons/check.svg" download title="Download check.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 12l6 6L21 5" /></svg
+              ><span>check</span></a
+            ><a href="./icons/clock.svg" download title="Download clock.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M19 13a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM12 9v4l3 2M4 2 1 6M20 2l3 4M8 19l-2 3M16 19l2 3"
+                /></svg
+              ><span>clock</span></a
+            ><a href="./icons/close.svg" download title="Download close.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 5l14 14m0-14L5 19" /></svg
+              ><span>close</span></a
+            ><a href="./icons/cloud.svg" download title="Download cloud.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M6 18a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 9a4.5 4.5 0 0 1 0 9H6Z" /></svg
+              ><span>cloud</span></a
+            ><a href="./icons/copy.svg" download title="Download copy.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M8 8h13v13H8ZM3 16V3h13" /></svg
+              ><span>copy</span></a
+            ><a href="./icons/display.svg" download title="Download display.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M2 4h20v13H2ZM12 17v4M7 21h10M6 13l3-4 4 3 5-5" /></svg
+              ><span>display</span></a
+            ><a href="./icons/download.svg" download title="Download download.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg
+              ><span>download</span></a
+            ><a href="./icons/drop.svg" download title="Download drop.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13ZM8 15a4 4 0 0 0 4 4" /></svg
+              ><span>drop</span></a
+            ><a href="./icons/edit.svg" download title="Download edit.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 21l5-1L21 7l-4-4L4 16ZM14 6l4 4M3 21h18" /></svg
+              ><span>edit</span></a
+            ><a href="./icons/external.svg" download title="Download external.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M6 18 19 5M6 5h13v13" /></svg
+              ><span>external</span></a
+            ><a href="./icons/file.svg" download title="Download file.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 2h9l5 5v15H5ZM14 2v6h5" /></svg
+              ><span>file</span></a
+            ><a href="./icons/filter.svg" download title="Download filter.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M3 6h11m4 0h3M3 12h4m4 0h10M3 18h9m4 0h5M14 4h4v4h-4ZM7 10h4v4H7ZM12 16h4v4h-4Z"
+                /></svg
+              ><span>filter</span></a
+            ><a href="./icons/flag.svg" download title="Download flag.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M4 22V3m0 1c5-4 10 4 16 0v10c-5 4-11-4-16 0" /></svg
+              ><span>flag</span></a
+            ><a href="./icons/leaf.svg" download title="Download leaf.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M21 3C19 5 8 3 5 10c-2 4 0 8 4 9 8 3 13-5 12-16ZM3 22 16 9M11 14V9" /></svg
+              ><span>leaf</span></a
+            ><a href="./icons/list.svg" download title="Download list.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1" /></svg
+              ><span>list</span></a
+            ><a href="./icons/lock.svg" download title="Download lock.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 15v2" /></svg
+              ><span>lock</span></a
+            ><a href="./icons/message.svg" download title="Download message.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M2 5h20v13H10l-5 4v-4H2ZM2 5l10 8L22 5" /></svg
+              ><span>message</span></a
+            ><a href="./icons/next.svg" download title="Download next.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M2 12h19m-7-7 7 7-7 7" /></svg
+              ><span>next</span></a
+            ><a href="./icons/note.svg" download title="Download note.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5" /></svg
+              ><span>note</span></a
+            ><a href="./icons/pin.svg" download title="Download pin.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M20 10c0 4-8 12-8 12S4 14 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+                /></svg
+              ><span>pin</span></a
+            ><a href="./icons/plane.svg" download title="Download plane.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M12 2c1 0 1.5 1 1.5 2.3V9l8.5 5v2l-8.5-2.5V19l3 2v1L12 21l-4.5 1v-1l3-2v-5.5L2 16v-2l8.5-5V4.3C10.5 3 11 2 12 2Z"
+                /></svg
+              ><span>plane</span></a
+            ><a href="./icons/play.svg" download title="Download play.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M6 3l14 9-14 9Z" /></svg
+              ><span>play</span></a
+            ><a href="./icons/plus.svg" download title="Download plus.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M12 4v16M4 12h16" /></svg
+              ><span>plus</span></a
+            ><a href="./icons/prev.svg" download title="Download prev.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M22 12H3m7-7-7 7 7 7" /></svg
+              ><span>prev</span></a
+            ><a href="./icons/reset.svg" download title="Download reset.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7" /></svg
+              ><span>reset</span></a
+            ><a href="./icons/save.svg" download title="Download save.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 3h15l3 3v15H3ZM7 3v6h9V3M7 21v-7h10v7" /></svg
+              ><span>save</span></a
+            ><a href="./icons/screen.svg" download title="Download screen.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M2 4h20v13H2ZM12 17v4M7 21h10" /></svg
+              ><span>screen</span></a
+            ><a href="./icons/search.svg" download title="Download search.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0ZM15 15l6 6" /></svg
+              ><span>search</span></a
+            ><a href="./icons/send.svg" download title="Download send.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="m2 4 20 8-20 8 3-8zm3 8h17" /></svg
+              ><span>send</span></a
+            ><a href="./icons/spark.svg" download title="Download spark.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M9 5c.5 5.5 2 7 7 8-5 1-6.5 2.5-7 8-1-5.5-2-7-7-8 5-1 6-2.5 7-8ZM18 2c.2 3 1.2 4 4 4.5-2.8.5-3.8 1.4-4 4.5-.3-3-1.3-4-4-4.5C16.7 6 17.8 5 18 2Z"
+                /></svg
+              ><span>spark</span></a
+            ><a href="./icons/stop.svg" download title="Download stop.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 5h14v14H5Z" /></svg
+              ><span>stop</span></a
+            ><a href="./icons/sun.svg" download title="Download sun.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"
+                /></svg
+              ><span>sun</span></a
+            ><a href="./icons/terminal.svg" download title="Download terminal.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 21V5l6-2 6 3 6-2v16l-6 2-6-3ZM9 3v16M15 6v16" /></svg
+              ><span>terminal</span></a
+            ><a href="./icons/time.svg" download title="Download time.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 3" /></svg
+              ><span>time</span></a
+            ><a href="./icons/tree.svg" download title="Download tree.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M4 20l5-14 4 10 3-7 5 11ZM17 3v2m2-1h-4" /></svg
+              ><span>tree</span></a
+            ><a href="./icons/undo.svg" download title="Download undo.svg"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 10h12a6 6 0 0 1 0 12h-2M3 10l6 6M3 10l6-6" /></svg
+              ><span>undo</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="refShell">
+      <footer class="refFooter">
+        <span class="sm">Relay &nbsp; / &nbsp; Independent UX studies</span>
+        <div class="actions linkList">
+          <a class="fileLink" href="../docs/Relay-UX.pdf"
+            >UX guide (PDF)
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M5 2h9l5 5v15H5ZM14 2v6h5" /></svg></a
+          ><a class="fileLink" href="https://github.com/shadman-a/relay-ux"
+            >GitHub
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M6 18 19 5M6 5h13v13" /></svg></a
+          ><a href="#top" class="fileLink">Back to top</a>
+        </div>
+      </footer>
+    </div>
+    <div role="status" class="notice" aria-live="polite"></div>
+    <script src="./starter.js"></script>
+    <script src="./reference.js"></script>
+  </body>
+</html>

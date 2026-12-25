@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interaction guide · Relay</title>
+    <meta
+      name="description"
+      content="Try six ways to keep the right information in view while someone makes a decision."
+    />
+    <link rel="icon" href="../ui-kit/relay.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../ui-kit/relay.css" />
+    <link rel="stylesheet" href="../ui-kit/reference.css" />
+  </head>
+  <body class="relay" id="top">
+    <header class="refHeader">
+      <div class="refShell refBar">
+        <a class="refLogo" href="../"><img src="../ui-kit/relay.svg" alt="" />Relay</a>
+        <nav class="refNav" aria-label="Project">
+          <a href="../">Examples</a><a href="./" aria-current="page">Docs</a
+          ><a href="../ui-kit/">UI kit</a>
+        </nav>
+        <a class="fileLink" href="https://github.com/shadman-a/relay-ux"
+          >GitHub
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="ic"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            stroke-width="1.65"
+          >
+            <path d="M6 18 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="refShell">
+      <div class="intro">
+        <div>
+          <h1>Interaction guide</h1>
+          <p>Try six ways to keep the right information in view while someone makes a decision.</p>
+        </div>
+        <a class="primary" href="./Relay-UX.pdf"
+          >Open guide (PDF)
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="ic"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            stroke-width="1.65"
+          >
+            <path d="M5 2h9l5 5v15H5ZM14 2v6h5" /></svg
+        ></a>
+      </div>
+      <nav class="indexRow" aria-label="On this page">
+        <a href="#walkthrough">Walkthrough</a><a href="#examples">Examples</a
+        ><a href="#controls">Controls</a><a href="#build">Build with Relay</a>
+      </nav>
+      <section class="reference" id="walkthrough">
+        <div class="side">
+          <div class="kicker">01 &nbsp; / &nbsp; Walkthrough</div>
+          <h2>From chart to slide</h2>
+          <p>
+            A manager spots a dip in sales. Follow that one number through a report and into a meeting,
+            without typing it again.
+          </p>
+          <a class="fileLink" href="../#sales"
+            >Start in Sales
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M2 12h19m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="recap">
+            <div class="report">
+              <div class="meta">Sales &nbsp; / &nbsp; Week 9</div>
+              <svg
+                role="img"
+                aria-label="Thirteen weeks of variance from plan. Week nine is the lowest."
+                viewBox="0 0 257 111"
+              >
+                <path d="M0 52h257" stroke="#84b7bf" />
+                <rect x="2" y="28" width="13" height="24" fill="#73d9e3" />
+                <rect x="22" y="40" width="13" height="12" fill="#73d9e3" />
+                <rect x="42" y="52" width="13" height="15" fill="#7ca2af" />
+                <rect x="62" y="10" width="13" height="42" fill="#73d9e3" />
+                <rect x="82" y="52" width="13" height="21" fill="#7ca2af" />
+                <rect x="102" y="25" width="13" height="27" fill="#73d9e3" />
+                <rect x="122" y="16" width="13" height="36" fill="#73d9e3" />
+                <rect x="142" y="34" width="13" height="18" fill="#73d9e3" />
+                <rect x="162" y="52" width="13" height="54" fill="#f7b34c" />
+                <rect x="182" y="37" width="13" height="15" fill="#73d9e3" />
+                <rect x="202" y="52" width="13" height="6" fill="#7ca2af" />
+                <rect x="222" y="28" width="13" height="24" fill="#73d9e3" />
+                <rect x="242" y="22" width="13" height="30" fill="#73d9e3" />
+              </svg>
+              <div>
+                <div class="bigNumber num">$32,000</div>
+                <p>$18,000 below plan</p>
+              </div>
+            </div>
+            <div class="finding">
+              <div class="kicker">Quarterly brief</div>
+              <p>
+                Week 9 closed <span class="line">$18,000 below plan</span> at $32,000. Two installations
+                moved to July.
+              </p>
+              <a class="fileLink" href="../#sales"
+                >Open the source data
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  class="ic"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.65"
+                >
+                  <path d="M2 12h19m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <strong>Pick a week</strong>
+              <p>In Sales, select Week 9 and choose <b>Draft from selection</b>.</p>
+            </li>
+            <li>
+              <strong>Check the sentence</strong>
+              <p>Compare it with the figure in the margin. Choose <b>Insert with source</b>.</p>
+            </li>
+            <li>
+              <strong>Preview the slide</strong>
+              <p>Choose <b>Preview slides</b>. The week you just cited is already on screen.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="reference" id="examples">
+        <div class="side">
+          <div class="kicker">02 &nbsp; / &nbsp; Examples</div>
+          <h2>Six screens</h2>
+          <p>Open any screen directly. The tabs keep your edits as you move through the demo.</p>
+        </div>
+        <div>
+          <div class="viewGuide">
+            <a href="../#journey"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path
+                  d="M12 2c1 0 1.5 1 1.5 2.3V9l8.5 5v2l-8.5-2.5V19l3 2v1L12 21l-4.5 1v-1l3-2v-5.5L2 16v-2l8.5-5V4.3C10.5 3 11 2 12 2Z"
+                />
+              </svg>
+              Journey</a
+            >
+            <div>
+              <strong>Show the cost of a detour.</strong>
+              <p>
+                Choose <b>Via coffee</b>. The walk changes from 6 to 13 minutes. The time left before
+                boarding drops from 12 minutes to 5. The gate stays in view.
+              </p>
+            </div>
+          </div>
+          <div class="viewGuide">
+            <a href="../#messages"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M2 5h20v13H10l-5 4v-4H2ZM2 5l10 8L22 5" />
+              </svg>
+              Messages</a
+            >
+            <div>
+              <strong>Put the decision next to the request.</strong>
+              <p>
+                Choose a 15% discount for Mesa Works. The annual offer changes to $24,480. Approve it,
+                then use <b>Undo</b> to return to the same offer.
+              </p>
+            </div>
+          </div>
+          <div class="viewGuide">
+            <a href="../#review"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 2h9l5 5v15H5ZM14 2v6h5" />
+              </svg>
+              Review</a
+            >
+            <div>
+              <strong>Place the source and the proposed change side by side.</strong>
+              <p>
+                Select Seats. Compare the 48 seats on the order with 46 in the CRM. Update the record or
+                leave it open for later. Return to Messages to see the result.
+              </p>
+            </div>
+          </div>
+          <div class="viewGuide">
+            <a href="../#sales"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M3 3v18h19M8 16v-5m5 5V5m5 11V8" />
+              </svg>
+              Sales</a
+            >
+            <div>
+              <strong>Keep the selection visible when the scale changes.</strong>
+              <p>
+                Select Week 9, then switch to <b>4-4-5 periods</b>. Period 3 stays selected because it
+                contains that week. Choose <b>See weeks</b> to return to its first week.
+              </p>
+            </div>
+          </div>
+          <div class="viewGuide">
+            <a href="../#brief"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5" />
+              </svg>
+              Brief</a
+            >
+            <div>
+              <strong>Give every suggested finding a way back to the data.</strong>
+              <p>
+                Insert the finding and follow its citation to the chart. Pick another week, draft again,
+                then try replacing the finding and undoing that change. Your opening paragraph stays
+                intact.
+              </p>
+            </div>
+          </div>
+          <div class="viewGuide">
+            <a href="../#present"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="ic"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.65"
+              >
+                <path d="M2 4h20v13H2ZM12 17v4M7 21h10" />
+              </svg>
+              Present</a
+            >
+            <div>
+              <strong>Show the audience view before sharing.</strong>
+              <p>
+                Write a private note, then open <b>Audience view</b>. Only the slides and playback
+                controls appear. Return to the presenter view to see your note.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="reference" id="controls">
+        <div class="side">
+          <div class="kicker">03 &nbsp; / &nbsp; Controls</div>
+          <h2>Using the demo</h2>
+          <p>
+            All names, records and sales figures are sample data. The demo runs in your browser.
+            <a href="../downloads/Relay-UX.html" download>Save an offline copy</a> to keep the six
+            examples together.
+          </p>
+        </div>
+        <div>
+          <div class="noteList">
+            <p>
+              <strong>Keyboard</strong>Use <kbd>Tab</kbd> to move between controls. Use <kbd>←</kbd> and
+              <kbd>→</kbd> on the chart or in Present. Press <kbd>Esc</kbd> to leave audience view, then
+              press it again to end the simulated presentation.
+            </p>
+            <p>
+              <strong>On a phone</strong>Swipe the top row to reach more examples. The source, result and
+              controls stack vertically so you can inspect a change before you commit it.
+            </p>
+            <p>
+              <strong>Share a screen</strong>Copy the address after choosing a tab. The URL contains only
+              the screen name. Draft text, selections and private notes stay in memory.
+            </p>
+            <p>
+              <strong>Start over</strong>Choose <b>Reset demo</b> and confirm, or reload the page. Both
+              clear all six examples. Approvals, CRM changes and presentations are local simulations.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="reference" id="build">
+        <div class="side">
+          <div class="kicker">04 &nbsp; / &nbsp; Build</div>
+          <h2>Use the kit</h2>
+          <p>Bring the same decisions and feedback into your own project.</p>
+          <a class="fileLink" href="../ui-kit/"
+            >Explore the UI kit
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M2 12h19m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="noteList">
+            <p>
+              <strong>Start with the approval example</strong
+              ><a href="../ui-kit/starter.html">Open the starter</a> to try an editable offer. Download
+              the kit, then open <code>starter.html</code> and change the price or seat count in
+              <code>starter.js</code>.
+            </p>
+            <p>
+              <strong>Use just the parts you need</strong>Load
+              <a href="../ui-kit/tokens.css">tokens.css</a> for variables or
+              <a href="../ui-kit/relay.css">relay.css</a> for components and fonts. Add
+              <code>class="relay"</code> to the parent of the controls. The
+              <a href="../ui-kit/#setup">setup example</a> shows the markup.
+            </p>
+            <p>
+              <strong>Run the full project</strong>Clone the
+              <a href="https://github.com/shadman-a/relay-ux">repository</a> and run
+              <code>python3 -m http.server 8000</code> in its root. Open
+              <code>http://localhost:8000/</code>. The same static files run on GitHub Pages.
+            </p>
+            <p>
+              <strong>About the study</strong>These original interfaces interpret software interactions
+              in Microsoft’s
+              <a href="https://www.youtube.com/watch?v=HbvyjMhFpQM">Productivity Future Vision (2011)</a
+              >. Each demo footer links to the corresponding moment in the film.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="refShell">
+      <footer class="refFooter">
+        <span class="sm">Relay &nbsp; / &nbsp; Independent UX studies</span>
+        <div class="actions linkList">
+          <a class="fileLink" href="./Relay-UX.pdf"
+            >UX guide (PDF)
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M5 2h9l5 5v15H5ZM14 2v6h5" /></svg></a
+          ><a class="fileLink" href="https://github.com/shadman-a/relay-ux"
+            >GitHub
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="ic"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.65"
+            >
+              <path d="M6 18 19 5M6 5h13v13" /></svg></a
+          ><a href="#top" class="fileLink">Back to top</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
