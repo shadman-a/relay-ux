@@ -1,6 +1,6 @@
 # Relay UI kit
 
-Open `index.html` to browse the kit. Open `starter.html` for a small, working offer approval example. Both files work locally. Links to the full project and guide use the hosted site in the ZIP edition.
+Open `index.html` to browse the kit. Open `starter.html` for a small, working offer approval example. Both files work locally. The ZIP includes a local component catalog. Links to the PDF and the full examples open GitHub.
 
 ## Integrate
 
@@ -43,7 +43,7 @@ Use a visible label with each state. Pair an icon-only action with an accessible
 
 - `tokens.css` and `tokens.json` use matching property names. For the CSS form, prefix the key with `--`, as in `var(--ocean)`.
 - `icons/` contains 40 individual SVGs. Inline an SVG to inherit the parent text color. Use `aria-hidden="true"` for a decorative icon.
-- `fonts/` contains Open Sans Light, Regular and Semibold in WOFF2. Keep `fonts/LICENSE.txt` with the fonts.
+- `fonts/` contains the Inter variable font and Open Sans Light, Regular and Semibold in WOFF2. Keep `fonts/Inter-LICENSE.txt` and `fonts/LICENSE.txt` with the fonts.
 - `reference.css` and `reference.js` are for the catalog. The starter only needs `relay.css`, its imports, the fonts and `starter.js`.
 
 ## Globe and map
@@ -61,3 +61,7 @@ Give `<relay-globe>` a height. Call `configure({points, selected, center, flat})
 Load `time-budget.js`, then use `new RelayBudget(tasks, minutes)`. Each task needs a unique `id` and a positive whole number of `minutes`. Use `available` for a filtered list and `remaining` to show the current budget.
 
 `complete(id)` returns false when the task was already completed or no longer fits. `undo()` restores the last completion and `reset(minutes)` starts a fresh queue. No timers or remote calls are involved. See `patterns.js` for both catalog examples.
+
+## Departure dial
+
+Load `dial.js` and `relay.css`. The dial is driven by the current queue. Use `RelayDial(remaining, total, "Next train")` to get its HTML. Redraw after completing or undoing a task. The arc encodes remaining time as a fraction of the original wait. The number and unit convey the same state without color.

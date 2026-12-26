@@ -116,75 +116,66 @@ const Atlas = (() => {
       })
       .join("")}</div>`;
   }
-  function portrait(i) {
-    const tones = ["#b67950", "#dda073", "#824d39"];
-    return `<svg class="teamPic" viewBox="0 0 42 42" aria-hidden="true">
-      <circle fill="${["#d3e7eb", "#d9ecdb", "#f3e8d6"][i]}" cx="21" cy="21" r="21"/>
-      <path d="M9 30Q5 5 21 5T33 30" fill="#37373c"/>
-      <path d="M6 35q15-19 30 0a21 21 0 0 1-30 0" fill="${["#715c8e", "#287f9f", "#dc8b27"][i]}"/>
-      <path d="M17 23h8v5a5 5 0 0 1-8 0Z" fill="${tones[i]}"/>
-      <ellipse cx="21" cy="18" rx="8.5" ry="10" fill="${tones[i]}"/>
-      <path d="M11 17Q14 1 25 7q6 1 6 11l-6-7q-6 6-14 6Z" fill="#37373c"/>
-      <path d="M18 23q3 2 6 0" fill="none" stroke="#f3d5b5" stroke-width="1.3"/>
-      <path d="M17 18h1m6 0h1" stroke="#412d28" stroke-width="1.8"/></svg>`;
-  }
   function view() {
     const s = state(),
       list = visible(),
       site = sites[s.selected];
-    const modes = ["Globe", "Map", "Compare"];
     const avg = Math.round(list.reduce((sum, p) => sum + p.value, 0) / list.length);
-    const detail = `<div class="atlasHead"><label for="city" class="meta">Selected site</label>
+    const delta = Math.round(((site.value - avg) * 100) / avg);
+    const [lon, lat] = site.coords;
+    const coordinates = `${Math.abs(lat).toFixed(2)}° ${lat < 0 ? "S" : "N"} &nbsp; ${Math.abs(lon).toFixed(2)}° ${lon < 0 ? "W" : "E"}`;
+    const location = `<div class="sitePick"><label for="city" class="meta">Selected site</label>
       <select id="city">${list
         .slice()
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((p) => `<option value="${p.id}" ${p.id === site.id ? "selected" : ""}>${p.name}</option>`)
         .join("")}</select>
-      <div class="split wrap">${tag(site.planned ? "Proposed" : "Installed", site.planned ? "gray" : "ok")}
-        <span class="sm">${owners[site.owner]}’s team</span></div></div>
-      <div><div class="bigCount">${site.value} <span>L</span></div><p class="sm">Estimated savings per week</p></div>
-      <div class="vstack compareAvg"><div class="split"><strong>${site.name}</strong>${site.value} L</div><i style="width:${site.value / 10}%"></i>
-        <div class="split"><span>Group average</span>${avg} L</div><i style="width:${avg / 10}%"></i></div>
-      <div class="bottom">${
-        s.mode === 2
-          ? `<p class="sm">The chosen site and four other high estimates. Pick a column to inspect it.</p>`
-          : `<p class="sm">${s.mode === 0 ? "Drag to rotate. Pick a dot to see the estimate." : "Larger dots show higher estimates. Pick a dot to inspect a site."}</p>`
-      }
-        <div class="actions">${button("atlasMode:" + [1, 2, 0][s.mode], ["Open map", "Compare sites", "Locate on globe"][s.mode] + ic("next"))}
-        ${site.id === 0 ? button("sitePlan", "See plan", "textbtn") : ""}</div></div>`;
-    return (
-      header(
-        "Irrigation   /   " + list.length + " sites",
-        "Water savings",
-        group("atlasMode", modes, s.mode, "Geographic view"),
-      ) +
-      `<div class="scenes stageBody atlasScene"><section class="work">
-        <div class="worldPane projection${s.mode}">
-        ${s.mode === 2 ? columns() : "<relay-globe></relay-globe>"}
-        ${
-          s.mode === 0
-            ? `<div class="spinTools">
-            ${button("turn:-1", ic("back"), "spin", 'aria-label="Rotate west"')}
-            ${button("turn:1", ic("arrow"), "spin", 'aria-label="Rotate east"')}</div>
-            ${button("recenter", ic("pin") + "Center", "recenter")}`
-            : ""
-        }
-        </div>
-        <div class="worldLegend"><span>Installed</span><span>Proposed</span>
-          <span>${s.mode === 2 ? "Liters per week" : "Dot size shows liters saved per week"}</span></div>
-        <div class="teamPeople" role="group" aria-label="Filter by team">${["All teams", ...owners]
+        <div class="geoCoords">${coordinates}</div></div>`;
+    const metric = `<div class="waterMetric">
+      <div class="bigCount num">${site.value}<span> L</span></div>
+      <div class="unitName">Estimated savings per week</div>
+      <div class="volumeStrip" role="img" aria-label="${site.value} liters. Group average ${avg} liters." style="--avg:${avg / 10}%;--liters:${site.value / 10}%">
+         <i></i>
+      </div>
+      <div class="split"><span>Avg. ${avg} L</span><strong>${delta > 0 ? "+" : ""}${delta}%</strong></div>
+      <div class="statusSite">${tag(site.planned ? "Proposed" : "Installed", site.planned ? "gray" : "ok")} ${owners[site.owner]}’s team</div>
+    </div>`;
+    const team = `<div class="teamFilter"><div class="meta">Project teams</div>
+        <div class="teamPeople" role="group" aria-label="Filter by team">
+        ${["All", ...owners]
           .map((person, i) =>
             button(
               "team:" + (i - 1),
-              (i ? portrait(i - 1) : "") + person,
+              `<span class="teamSeal">${i ? initials[i - 1] : ic("list")}</span>${person}`,
               "teamMate",
-              `aria-pressed="${s.owner === i - 1}"`,
+              `aria-label="${i ? person + "'s team" : "All teams"}" aria-pressed="${s.owner === i - 1}"`,
             ),
           )
-          .join("")}</div>
-      </section><aside class="related">${detail}</aside></div>`
-    );
+          .join("")}</div></div>`;
+    return `<div class="orbitView mode${s.mode}">
+      <div class="orbitLead"><div class="orbitIntro"><div class="kicker">Global irrigation</div><h1>Water savings</h1>
+      <div class="siteCount">${list.length} sites <span>·</span> ${list.filter((p) => !p.planned).length} installed</div></div>
+      ${team}
+      <div class="legendKeys"><span>Installed</span><span>Proposed</span></div></div>
+      <section class="geography" aria-label="Explore sites">
+       <div class="worldPane projection${s.mode}">
+         ${s.mode === 2 ? columns() : "<relay-globe></relay-globe>"}
+         ${
+           s.mode === 0
+             ? `<div class="spinTools">
+           ${button("turn:-1", ic("back"), "spin", 'aria-label="Rotate west"')}
+           ${button("turn:1", ic("arrow"), "spin", 'aria-label="Rotate east"')}</div>`
+             : ""
+         }
+       </div>
+       <div class="viewSet">${group("atlasMode", ["Globe", "Map", "Compare"], s.mode, "Geographic view")}</div>
+      </section>
+      <aside class="orbitDetail">${location}${metric}
+      <div class="orbActions">${s.mode === 0 ? button("recenter", ic("pin") + "Center", "textbtn") : button("atlasMode:0", ic("pin") + "Locate", "textbtn")}
+        ${site.id === 0 ? button("sitePlan", ic("note") + "See plan", "textbtn") : ""}</div></aside>
+    </div>`;
   }
+  const initials = ["AY", "QL", "MC"];
   function mount() {
     const s = state(),
       globe = app.querySelector("relay-globe");

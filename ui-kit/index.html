@@ -6,7 +6,7 @@
     <title>Relay UI kit · Relay</title>
     <meta
       name="description"
-      content="Use the same controls, typography, colors and icons as the thirteen interactive examples. Plain HTML, CSS and JavaScript."
+      content="Build with Relay’s projection controls, time dial, typography and color system. Plain HTML, CSS and JavaScript."
     />
     <link rel="icon" href="./relay.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./relay.css" />
@@ -21,7 +21,7 @@
           <a href="../">Examples</a><a href="../docs/">Docs</a
           ><a href="./" aria-current="page">UI kit</a>
         </nav>
-        <a class="fileLink" href="https://github.com/shadman-a/relay-ux"
+        <a class="fileLink" href="https://github.com/shadman-a/relay-ux/tree/future"
           >GitHub
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -140,7 +140,7 @@
             Drag or use the arrow keys. Select a site and switch projections to keep that site in focus.
             Provide a site list for people who prefer a keyboard or a precise selection.
           </p>
-          <a href="../#globe" class="fileLink">Try all 60 sites →</a>
+          <a href="../#globe" class="fileLink">Try all 60 sites</a>
         </div>
         <div class="vstack">
           <div class="split wrap">
@@ -155,7 +155,7 @@
                 style="
                   min-height: 44px;
                   max-width: 100%;
-                  background: #fff;
+                  background: #ffffff;
                   border: 1px solid #adc9d1;
                   padding: 5px;
                 "
@@ -208,17 +208,19 @@
             Choose a task to finish it. The list updates when the time left changes. Undo returns the
             task and its minutes.
           </p>
-          <a href="../#focus" class="fileLink">Open Focus →</a>
+          <a href="../#focus" class="fileLink">Open Focus</a>
         </div>
         <div class="vstack">
           <div class="split">
             <h3 id="left" aria-live="polite"></h3>
             <button class="textbtn" id="reverseTask" type="button">Undo</button>
           </div>
+          <div id="dialKit"></div>
           <div class="actions" id="fits"></div>
           <p class="sm">
-            Give each task a unique ID and a positive estimate in whole minutes. Completing a task only
-            updates this local queue.
+            Load <code>dial.js</code> to draw a dial with
+            <code>RelayDial(queue.remaining, queue.minutes)</code>. Give each task a unique ID and a
+            positive estimate in whole minutes. Completing a task only updates this local queue.
           </p>
           <div class="codeSample">
             <div class="split">
@@ -246,7 +248,7 @@
             Unzip the kit beside your HTML file. Keep the ui-kit folder intact so the stylesheet can find
             its tokens and local fonts.
           </p>
-          <a class="fileLink" href="https://github.com/shadman-a/relay-ux/tree/main/ui-kit"
+          <a class="fileLink" href="https://github.com/shadman-a/relay-ux/tree/future/ui-kit"
             >View source
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -429,42 +431,42 @@
         </div>
         <div>
           <div class="swatches">
-            <button class="swatch" type="button" data-value="#143a49" aria-label="Copy ink #143a49">
-              <i style="--value: var(--ink)"></i><span>ink</span><code>#143A49</code></button
-            ><button class="swatch" type="button" data-value="#365765" aria-label="Copy body #365765">
-              <i style="--value: var(--body)"></i><span>body</span><code>#365765</code></button
-            ><button class="swatch" type="button" data-value="#526f7a" aria-label="Copy dim #526f7a">
-              <i style="--value: var(--dim)"></i><span>dim</span><code>#526F7A</code></button
-            ><button class="swatch" type="button" data-value="#637e88" aria-label="Copy muted #637e88">
-              <i style="--value: var(--muted)"></i><span>muted</span><code>#637E88</code></button
-            ><button class="swatch" type="button" data-value="#006c91" aria-label="Copy blue #006c91">
-              <i style="--value: var(--blue)"></i><span>blue</span><code>#006C91</code></button
-            ><button class="swatch" type="button" data-value="#076688" aria-label="Copy ocean #076688">
-              <i style="--value: var(--ocean)"></i><span>ocean</span><code>#076688</code></button
-            ><button class="swatch" type="button" data-value="#00a6ce" aria-label="Copy sky #00a6ce">
-              <i style="--value: var(--sky)"></i><span>sky</span><code>#00A6CE</code></button
-            ><button class="swatch" type="button" data-value="#068d99" aria-label="Copy sea #068d99">
-              <i style="--value: var(--sea)"></i><span>sea</span><code>#068D99</code></button
-            ><button class="swatch" type="button" data-value="#fff" aria-label="Copy paper #fff">
-              <i style="--value: var(--paper)"></i><span>paper</span><code>#FFF</code></button
-            ><button class="swatch" type="button" data-value="#d5e4e9" aria-label="Copy line #d5e4e9">
-              <i style="--value: var(--line)"></i><span>line</span><code>#D5E4E9</code></button
-            ><button class="swatch" type="button" data-value="#edf5f8" aria-label="Copy fog #edf5f8">
-              <i style="--value: var(--fog)"></i><span>fog</span><code>#EDF5F8</code></button
-            ><button class="swatch" type="button" data-value="#f4f9fb" aria-label="Copy hint #f4f9fb">
-              <i style="--value: var(--hint)"></i><span>hint</span><code>#F4F9FB</code></button
-            ><button class="swatch" type="button" data-value="#d5f2f6" aria-label="Copy ice #d5f2f6">
-              <i style="--value: var(--ice)"></i><span>ice</span><code>#D5F2F6</code></button
-            ><button class="swatch" type="button" data-value="#e6a02c" aria-label="Copy sun #e6a02c">
-              <i style="--value: var(--sun)"></i><span>sun</span><code>#E6A02C</code></button
-            ><button class="swatch" type="button" data-value="#4d730a" aria-label="Copy green #4d730a">
-              <i style="--value: var(--green)"></i><span>green</span><code>#4D730A</code></button
-            ><button class="swatch" type="button" data-value="#e8f4c9" aria-label="Copy pale #e8f4c9">
-              <i style="--value: var(--pale)"></i><span>pale</span><code>#E8F4C9</code></button
-            ><button class="swatch" type="button" data-value="#083745" aria-label="Copy dark #083745">
-              <i style="--value: var(--dark)"></i><span>dark</span><code>#083745</code></button
-            ><button class="swatch" type="button" data-value="#ae431c" aria-label="Copy rust #ae431c">
-              <i style="--value: var(--rust)"></i><span>rust</span><code>#AE431C</code>
+            <button class="swatch" type="button" data-value="#102c4c" aria-label="Copy ink #102c4c">
+              <i style="--value: var(--ink)"></i><span>ink</span><code>#102C4C</code></button
+            ><button class="swatch" type="button" data-value="#284969" aria-label="Copy body #284969">
+              <i style="--value: var(--body)"></i><span>body</span><code>#284969</code></button
+            ><button class="swatch" type="button" data-value="#486781" aria-label="Copy dim #486781">
+              <i style="--value: var(--dim)"></i><span>dim</span><code>#486781</code></button
+            ><button class="swatch" type="button" data-value="#537b98" aria-label="Copy muted #537b98">
+              <i style="--value: var(--muted)"></i><span>muted</span><code>#537B98</code></button
+            ><button class="swatch" type="button" data-value="#0063b1" aria-label="Copy blue #0063b1">
+              <i style="--value: var(--blue)"></i><span>blue</span><code>#0063B1</code></button
+            ><button class="swatch" type="button" data-value="#006cd4" aria-label="Copy ocean #006cd4">
+              <i style="--value: var(--ocean)"></i><span>ocean</span><code>#006cd4</code></button
+            ><button class="swatch" type="button" data-value="#00a7ef" aria-label="Copy sky #00a7ef">
+              <i style="--value: var(--sky)"></i><span>sky</span><code>#00A7EF</code></button
+            ><button class="swatch" type="button" data-value="#00888c" aria-label="Copy sea #00888c">
+              <i style="--value: var(--sea)"></i><span>sea</span><code>#00888C</code></button
+            ><button class="swatch" type="button" data-value="#ffffff" aria-label="Copy paper #ffffff">
+              <i style="--value: var(--paper)"></i><span>paper</span><code>#FFFFFF</code></button
+            ><button class="swatch" type="button" data-value="#bcd8e6" aria-label="Copy line #bcd8e6">
+              <i style="--value: var(--line)"></i><span>line</span><code>#BCD8E6</code></button
+            ><button class="swatch" type="button" data-value="#e3f2fb" aria-label="Copy fog #e3f2fb">
+              <i style="--value: var(--fog)"></i><span>fog</span><code>#E3F2FB</code></button
+            ><button class="swatch" type="button" data-value="#eff8fd" aria-label="Copy hint #eff8fd">
+              <i style="--value: var(--hint)"></i><span>hint</span><code>#EFF8FD</code></button
+            ><button class="swatch" type="button" data-value="#ccedff" aria-label="Copy ice #ccedff">
+              <i style="--value: var(--ice)"></i><span>ice</span><code>#CCEDFF</code></button
+            ><button class="swatch" type="button" data-value="#fc993e" aria-label="Copy sun #fc993e">
+              <i style="--value: var(--sun)"></i><span>sun</span><code>#FC993E</code></button
+            ><button class="swatch" type="button" data-value="#007966" aria-label="Copy green #007966">
+              <i style="--value: var(--green)"></i><span>green</span><code>#007966</code></button
+            ><button class="swatch" type="button" data-value="#d4f7ee" aria-label="Copy pale #d4f7ee">
+              <i style="--value: var(--pale)"></i><span>pale</span><code>#D4F7EE</code></button
+            ><button class="swatch" type="button" data-value="#092b58" aria-label="Copy dark #092b58">
+              <i style="--value: var(--dark)"></i><span>dark</span><code>#092b58</code></button
+            ><button class="swatch" type="button" data-value="#aa4320" aria-label="Copy rust #aa4320">
+              <i style="--value: var(--rust)"></i><span>rust</span><code>#AA4320</code>
             </button>
           </div>
         </div>
@@ -474,10 +476,10 @@
           <div class="kicker">07 &nbsp; / &nbsp; Type</div>
           <h2>Type and space</h2>
           <p>
-            Open Sans in three weights. Use tabular numerals for amounts and the spacing scale for gaps
+            Inter with variable weights. Use tabular numerals for amounts and the spacing scale for gaps
             between related elements.
           </p>
-          <a class="fileLink" href="./fonts/LICENSE.txt"
+          <a class="fileLink" href="./fonts/Inter-LICENSE.txt"
             >Font license
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -498,7 +500,7 @@
         <div>
           <div class="typeSample">
             <div class="heroText num">$694,000</div>
-            <span class="sm">Display · 300</span>
+            <span class="sm">Display · 245</span>
           </div>
           <div class="typeSample">
             <div class="midText">Quarterly brief</div>
@@ -1216,7 +1218,7 @@
               stroke-width="1.65"
             >
               <path d="M5 2h9l5 5v15H5ZM14 2v6h5" /></svg></a
-          ><a class="fileLink" href="https://github.com/shadman-a/relay-ux"
+          ><a class="fileLink" href="https://github.com/shadman-a/relay-ux/tree/future"
             >GitHub
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -1239,6 +1241,7 @@
     <div role="status" class="notice" aria-live="polite"></div>
     <script src="./world.js"></script>
     <script src="./globe.js"></script>
+    <script src="./dial.js"></script>
     <script src="./time-budget.js"></script>
     <script src="./patterns.js"></script>
     <script src="./starter.js"></script>

@@ -478,3 +478,212 @@
 :where(.relay) [hidden] {
   display: none !important;
 }
+
+/* Future branch. The raised edge marks a control. Passive labels stay flat. */
+@font-face {
+  font-family: InterVision;
+  src: url("./fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.relay {
+  --film: linear-gradient(120deg, #ffffffde, #e1f4ff88);
+  --rim: inset 0 1px 1px white, inset 0 -1px 2px #427aac14;
+  --depth: 0 12px 28px -16px #0c77c673, 0 1px 4px #18679c0c;
+  --beam: linear-gradient(115deg, #007fdf, #0965dc);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.relay :is(h1, h2, h3) {
+  font-variation-settings: "opsz" 32;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+.relay h1 {
+  font-weight: 235;
+}
+.relay h2 {
+  font-weight: 300;
+}
+.relay :is(.meta, .kicker, .micro) {
+  font-size: 12px;
+  line-height: 1.48;
+  font-weight: 590;
+  letter-spacing: 0.135em;
+}
+.relay :is(.primary, .secondary, .altbtn, .textbtn) {
+  font-weight: 510;
+  border-radius: 26px;
+  gap: 8px;
+  padding-inline: 21px;
+  font-size: 15px;
+  line-height: 1.35;
+  transition:
+    box-shadow 0.25s,
+    background 0.25s,
+    transform 0.25s;
+}
+.relay .primary {
+  background: var(--beam);
+  color: white;
+  box-shadow:
+    inset 0 1px 1px #b6ecffb8,
+    0 7px 18px -7px #0067c78c;
+}
+.relay .secondary,
+.relay .altbtn {
+  background: #ffffffa8;
+  box-shadow:
+    var(--rim),
+    inset 0 0 0 1px #6099c041;
+  color: #055aaa;
+}
+.relay :is(.primary, .secondary, .altbtn):hover:not(:disabled) {
+  background: #0453ad;
+  box-shadow: 0 7px 26px -7px #0071eb73;
+  transform: translateY(-2px);
+  color: white;
+}
+.relay .textbtn {
+  padding-inline: 13px;
+}
+.relay .textbtn:hover:not(:disabled) {
+  background: #fff9;
+  color: var(--blue);
+  box-shadow: var(--rim);
+}
+.relay :is(.primary, .secondary, .altbtn):active:not(:disabled) {
+  transform: translateY(1px);
+}
+.relay .switch {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: #b4d7f045;
+  box-shadow:
+    inset 0 1px 3px #3f729715,
+    0 1px 0 #fff;
+}
+.relay .switch button {
+  font-size: 14px;
+  border-radius: 99px;
+  font-weight: 450;
+  min-height: 39px;
+  padding-inline: 18px;
+  color: #26496a;
+}
+.relay .switch button:not(:disabled):hover {
+  background: #ffffffa1;
+  color: #09599e;
+}
+.relay .switch button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #065fbd;
+  box-shadow:
+    0 3px 10px #387faf26,
+    0 0 1px #2379ae66;
+  font-weight: 600;
+}
+.relay .tag {
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-weight: 540;
+  letter-spacing: 0.01em;
+  background: #cfeaff;
+}
+.relay .tag.ok {
+  background: #d1f6e9;
+  color: #006a5c;
+}
+.relay .tag.orange {
+  background: #ffead2;
+  color: #903b04;
+}
+.relay select {
+  appearance: none;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg width='14' height='9' viewBox='0 0 14 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230864b4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")
+    no-repeat right 12px center !important;
+  padding-right: 36px !important;
+}
+.relay textarea {
+  border-radius: 10px;
+  box-shadow: inset 0 1px 3px #3775a712;
+  background: #ffffffa6;
+  border-color: #98c8e6;
+}
+.relay :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #1971dd;
+  outline-offset: 3px;
+}
+.relay .req {
+  border: 0;
+  background: #eff9ffab;
+  border-radius: 15px;
+  box-shadow: var(--rim), var(--depth);
+}
+.relay .reqR {
+  background: linear-gradient(120deg, #dffaff9e, #a1dfff54);
+  border-radius: 0 14px 14px 0;
+}
+.relay .req .choice {
+  background: #e2f2ff80;
+  gap: 5px;
+}
+.relay .choice button {
+  border-radius: 8px;
+}
+.relay .choice button[aria-pressed="true"] {
+  background: #0879d7;
+  color: #fff;
+}
+.relay .price {
+  font-weight: 265;
+  letter-spacing: -0.04em;
+}
+.relay dialog {
+  border: 1px solid white;
+  border-radius: 22px;
+  background: #f2fafff5;
+  box-shadow: 0 40px 110px -25px #19537554;
+}
+.relay dialog::backdrop {
+  background: #d0e6f168;
+  backdrop-filter: blur(17px);
+}
+@media (max-width: 500px) {
+  .relay :is(.primary, .secondary, .altbtn, .textbtn) {
+    font-size: 14px;
+    padding-inline: 15px;
+  }
+  .relay .switch button {
+    padding-inline: 14px;
+  }
+}
+
+.countDial {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.countDial > svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 9px 9px #0075c723);
+}
+.countDial > div {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--dim);
+  font-size: 16px;
+}
+.countDial strong {
+  font-size: clamp(56px, 6.6vw, 119px);
+  font-weight: 190;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  color: var(--blue);
+}

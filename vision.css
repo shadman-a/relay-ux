@@ -1,0 +1,2353 @@
+/* A projected workspace. The light source stays put as the scene changes. */
+html {
+  background: #eaf6ff;
+  scroll-padding-block: 25px 116px;
+}
+.vision {
+  --gut: clamp(20px, 4.55vw, 100px);
+  --top: clamp(67px, 9.5vh, 110px);
+  --foot: clamp(98px, 13vh, 146px);
+  --surface: calc(100svh - var(--top) - var(--foot) - 1px);
+  --bloom: rgba(76, 200, 255, 0.21);
+  --sunrise: rgba(153, 180, 255, 0.18);
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 65% 78% at 50% 42%, #fff 4%, #f6fbffa8 56%, transparent 93%),
+    radial-gradient(78% 67% at 8% 104%, var(--bloom), transparent 89%),
+    radial-gradient(74% 88% at 100% 9%, var(--sunrise), transparent 76%),
+    linear-gradient(148deg, #e0f2fe 0, #f9fcff 45%, #dcedf8);
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+  font-feature-settings:
+    "cv11" 1,
+    "ss01" 1;
+}
+.vision::before,
+.vision::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.vision::before {
+  background-image: radial-gradient(circle, #4784b04a 0.7px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(115deg, #000a, transparent 31%, transparent 65%, #0009);
+}
+.vision::after {
+  height: 40%;
+  top: auto;
+  bottom: -22%;
+  background-image:
+    linear-gradient(#7ecbf04a 1px, transparent 1px),
+    linear-gradient(90deg, #7ecbf04a 1px, transparent 1px);
+  background-size: 52px 52px;
+  transform: perspective(220px) rotateX(45deg) scale(1.65);
+  mask-image: linear-gradient(transparent 2%, #0007 48%, transparent);
+}
+#app {
+  position: relative;
+  z-index: 1;
+  padding-bottom: var(--foot);
+}
+.visBar {
+  display: flex;
+  align-items: center;
+  height: var(--top);
+  margin: 0 auto;
+  max-width: 2110px;
+  padding: 0 var(--gut);
+  gap: clamp(16px, 2vw, 36px);
+}
+.visMark,
+.visLinks,
+.visLinks a,
+.visBar button {
+  display: flex;
+  align-items: center;
+}
+.visMark {
+  gap: 11px;
+  font-size: 23px;
+  letter-spacing: -0.055em;
+  font-weight: 465;
+  line-height: 1;
+  color: #0a345e;
+}
+.visMark > svg {
+  width: 34px;
+  height: 33px;
+  filter: drop-shadow(0 3px 5px #3cbffc3b);
+}
+.visBar .overviewButton {
+  position: relative;
+  padding: 0 5px 0 clamp(17px, 2vw, 30px);
+  font-weight: 450;
+}
+.overviewButton::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background: #a8c9de;
+}
+.visLinks {
+  margin-left: auto;
+  gap: clamp(10px, 1.4vw, 30px);
+}
+.visLinks a,
+.visBar button {
+  gap: 7px;
+  min-height: 44px;
+  min-width: 32px;
+  color: var(--body);
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  font-weight: 450;
+  text-decoration: none;
+  border-radius: 9px;
+}
+.visBar button .ic,
+.visLinks a .ic {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.5;
+}
+.visLinks .filmCue {
+  margin-right: 15px;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.visLinks .reset {
+  padding: 0;
+}
+.visLinks .reset + .expand {
+  margin-left: -12px;
+}
+.visLinks a:hover,
+.visBar button:hover:not(:disabled) {
+  color: #0076d7;
+  background: transparent;
+}
+.visBar button:hover .ic,
+.visLinks a:hover .ic {
+  filter: drop-shadow(0 0 6px #20b3ff88);
+}
+.vision main.shell {
+  width: 100%;
+  max-width: 1740px;
+  min-height: var(--surface);
+  display: grid;
+  align-items: center;
+  padding: 0 var(--gut);
+  grid-template-columns: minmax(0, 1fr);
+}
+.vision .pageView {
+  padding: 7px 0 26px;
+  min-width: 0;
+  min-height: 0;
+}
+.vision .titleRow {
+  min-height: 0;
+  padding: 0 0 clamp(21px, 3.4vh, 45px);
+}
+.vision .titleRow h1 {
+  font-size: clamp(40px, 4.35vw, 79px);
+  font-weight: 225;
+}
+.vision .titleRow .kicker,
+.orbitIntro .kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.vision .titleRow .kicker::before,
+.orbitIntro .kicker::before {
+  content: "";
+  width: 27px;
+  height: 2px;
+  background: linear-gradient(90deg, #00dfd0, #1784f9);
+}
+.vision .titleRow .hintcap,
+.vision .titleRow .infoBadge,
+.vision .localClock {
+  font-size: 15px;
+  color: var(--dim);
+  font-weight: 420;
+}
+.vision .titleRow .hintcap .ic {
+  height: 23px;
+  width: 23px;
+}
+.vision .stageBody {
+  border: 0;
+}
+.dockArea {
+  position: fixed;
+  z-index: 12;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  height: var(--foot);
+  pointer-events: none;
+  padding: 0 18px max(8px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #e4f4ffd9 43%, #eff8ffe6);
+}
+.dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1px, 0.45vw, 10px);
+  width: min(1080px, 100%);
+  padding: 12px 6px 9px;
+  pointer-events: auto;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  border-top: 1px solid #ffffffba;
+}
+.dock::-webkit-scrollbar {
+  display: none;
+}
+.dock .portal {
+  position: relative;
+  flex: 1 0 63px;
+  display: flex;
+  flex-direction: column;
+  color: #3c607c;
+  gap: 4px;
+  min-height: 65px;
+  font-size: 12px;
+  font-weight: 470;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  scroll-snap-align: center;
+  text-align: center;
+}
+.portal .lens,
+.sceneTile .lens {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition:
+    transform 0.35s var(--easing),
+    background 0.27s;
+}
+.vision .lens .ic {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.dock .portal:focus-visible {
+  outline-offset: 0;
+}
+.vision .portal:hover:not(:disabled) {
+  background: none;
+  color: #0064c3;
+}
+.portal:hover .lens,
+.sceneTile:hover .lens {
+  background: #ffffffde;
+  transform: translateY(-3px);
+}
+.portal[aria-current] .lens,
+.sceneTile[aria-pressed="true"] .lens {
+  color: white;
+  background: linear-gradient(135deg, #00bbf0, #0063e4 86%);
+  box-shadow:
+    inset 0 1px 3px #c7fcff,
+    0 5px 12px #0670d04a,
+    0 0 0 3px #ffffffc9,
+    0 0 0 4px #81d1fa88;
+  transform: translateY(-3px);
+}
+.dock .portal[aria-current] {
+  color: #005bb2;
+  font-weight: 635;
+}
+.quietMode .dockArea {
+  display: none;
+}
+.vision #gallery {
+  width: min(92%, 1050px);
+  max-width: none;
+  max-height: 92svh;
+  color: var(--ink);
+  padding: clamp(20px, 3vw, 40px);
+  overflow: auto;
+}
+#gallery h2 {
+  font-size: 40px;
+}
+.closeGallery {
+  min-width: 44px;
+}
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 11px;
+  margin: 28px 0;
+}
+.galleryGrid .sceneTile {
+  min-height: 84px;
+  justify-content: start;
+  font-weight: 540;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: #fff8;
+  color: var(--ink);
+}
+.sceneTile .lens {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.galleryGrid .sceneTile:hover {
+  background: #fff;
+  box-shadow: var(--depth);
+}
+.sceneTile small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.galleryFoot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.galleryFoot span {
+  margin-right: auto;
+}
+
+/* Global workspace */
+.vision[data-scene="globe"] main.shell {
+  max-width: 1980px;
+}
+.vision[data-scene="globe"] .pageView {
+  padding: 0;
+}
+.orbitView {
+  display: grid;
+  grid-template-columns: minmax(225px, 1fr) minmax(0, 2.65fr) minmax(241px, 1fr);
+  align-items: center;
+  position: relative;
+}
+.orbitLead,
+.orbitDetail,
+.teamFilter,
+.sitePick,
+.waterMetric,
+.geography {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.orbitLead {
+  gap: clamp(27px, 5.9vh, 78px);
+  z-index: 1;
+}
+.orbitIntro h1 {
+  font-size: clamp(56px, 5.5vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.067em;
+  margin: 17px 0 21px;
+  max-width: 7.1em;
+}
+.orbitIntro .siteCount {
+  color: var(--body);
+  font-size: clamp(15px, 1.22vw, 22px);
+  font-weight: 410;
+  letter-spacing: -0.018em;
+}
+.orbitIntro .siteCount span {
+  color: #80a7bd;
+  padding: 0 4px;
+}
+.teamFilter .teamPeople {
+  gap: 11px;
+  display: flex;
+  background: none;
+  padding: 15px 0 0;
+  justify-content: flex-start;
+}
+.teamFilter .teamMate {
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 475;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  min-width: 40px;
+  color: var(--body);
+}
+.teamFilter .teamMate:hover:not(:disabled) {
+  background: transparent;
+}
+.teamSeal {
+  width: clamp(36px, 3vw, 53px);
+  height: clamp(36px, 3vw, 53px);
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff;
+  background: linear-gradient(140deg, #fff, #c7e8ff);
+  box-shadow: 0 4px 12px #23699e17;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 560;
+  transition: transform 0.24s;
+}
+.teamMate:nth-child(3) .teamSeal {
+  background: linear-gradient(120deg, #faffff, #a5e9e4);
+}
+.teamMate:nth-child(4) .teamSeal {
+  background: linear-gradient(120deg, #fff, #cbd2ff);
+}
+.teamMate[aria-pressed="true"] .teamSeal {
+  background: #fbfeff;
+  color: var(--blue);
+  outline: 1.65px solid var(--sky);
+  outline-offset: 3px;
+}
+.teamMate:hover .teamSeal {
+  transform: translateY(-3px);
+}
+.legendKeys {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font-size: 13px;
+}
+.legendKeys span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legendKeys span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #0785f4;
+  box-shadow: 0 0 0 2px white;
+}
+.legendKeys span:last-child::before {
+  background: #4c7199;
+}
+.orbitDetail {
+  gap: clamp(20px, 4.5vh, 64px);
+  z-index: 1;
+  padding-left: 4%;
+}
+.sitePick select {
+  width: calc(100% + 14px);
+  min-height: 54px;
+  border: none;
+  background-position: right 12px center !important;
+  padding: 2px 30px 2px 0 !important;
+  color: #052c57;
+  font-size: clamp(24px, 2.18vw, 41px);
+  font-weight: 350;
+  letter-spacing: -0.046em;
+  cursor: pointer;
+}
+.geoCoords {
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--dim);
+  letter-spacing: 0.03em;
+}
+.waterMetric .bigCount {
+  font-weight: 205;
+  font-size: clamp(66px, 7vw, 132px);
+  letter-spacing: -0.086em;
+  color: #056bcf;
+  line-height: 1.08;
+}
+.waterMetric .bigCount span {
+  font-size: 0.46em;
+  letter-spacing: 0;
+  font-weight: 255;
+}
+.unitName {
+  color: var(--body);
+  font-size: clamp(14px, 1.08vw, 19px);
+  margin: 7px 0 22px;
+}
+.volumeStrip {
+  height: 24px;
+  position: relative;
+  background: linear-gradient(90deg, #00cddd, #0078fc var(--liters), #c3d9e8 var(--liters));
+  mask: repeating-linear-gradient(90deg, black 0 3px, transparent 3px 6px);
+}
+.volumeStrip i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--avg) - 3px);
+  width: 6px;
+  background: #184e7c;
+}
+.waterMetric .split {
+  font-size: 14px;
+  color: var(--body);
+  margin-top: 6px;
+}
+.waterMetric .split strong {
+  color: var(--ink);
+  font-weight: 510;
+}
+.statusSite {
+  display: flex;
+  align-items: center;
+  color: var(--dim);
+  gap: 11px;
+  font-size: 14px;
+  margin-top: 26px;
+}
+.orbActions {
+  display: flex;
+  gap: 12px;
+  margin-left: -11px;
+}
+.orbActions .textbtn {
+  padding-inline: 10px;
+  font-size: 14px;
+  gap: 6px;
+}
+.geography {
+  align-items: center;
+}
+.orbitView .worldPane {
+  position: relative;
+  min-height: 0;
+  flex: auto;
+  height: min(calc(var(--surface) - 74px), 55vw);
+  width: 100%;
+  isolation: isolate;
+  background: none;
+  max-height: 900px;
+}
+.orbitView .worldPane relay-globe {
+  inset: 0;
+  position: absolute;
+}
+.orbitView .spinTools {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  inset-inline: 2%;
+}
+.orbitView .spin {
+  background: #ffffffac;
+  box-shadow: var(--depth);
+  border: 1px solid white;
+}
+.orbitView .projection0::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(closest-side, #00c9ff48, transparent 100%);
+}
+.orbitView .viewSet {
+  margin: 2px auto 14px;
+}
+.orbitView .viewSet .switch {
+  background: #fff8;
+  border: 1px solid white;
+  box-shadow: 0 12px 30px -14px #3172ad47;
+}
+.orbitView .viewSet .switch button {
+  padding-inline: 24px;
+}
+.orbitView .viewSet .switch button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--blue);
+  box-shadow:
+    0 2px 8px #0876bd29,
+    inset 0 0 1px #0070c690;
+}
+.orbitView .projection1 {
+  padding: 0 12px;
+}
+.orbitView .projection1 relay-globe {
+  width: 96%;
+  margin: auto;
+}
+.orbitView .cityCol:hover:not(:disabled) {
+  background: #fff7;
+}
+.orbitView .cityCol {
+  font-size: 14px;
+}
+.orbitView .cityCol svg {
+  filter: drop-shadow(2px 8px 6px #2489ca16);
+}
+.orbitView .siteColumns {
+  width: 96%;
+}
+
+/* Each scene has a different center of attention. Keep sheets above drawings
+   and let measurements and secondary text sit directly on the work surface. */
+.vision .travel,
+.vision .reviewGrid,
+.vision .authoring,
+.vision .docWrap,
+.vision .asideSources,
+.vision .inspect,
+.vision .detailPanel,
+.vision .scenes .related,
+.vision .transitFoot,
+.vision .messageView,
+.vision .people,
+.vision .deskCanvas,
+.vision .platform,
+.vision .recipeArt {
+  background: none;
+  border: none;
+}
+.vision .stageBody,
+.vision .travel {
+  --seam: clamp(24px, 4.1vw, 88px);
+  gap: var(--seam);
+  min-height: 0;
+}
+.vision .scenes .related,
+.vision .detailPanel,
+.vision .presentSide,
+.vision .asideSources,
+.vision .inspect {
+  position: relative;
+  padding: clamp(12px, 1.65vw, 28px) 0 clamp(12px, 1.65vw, 28px) var(--pad, 2vw);
+  justify-content: center;
+}
+.vision :is(.scenes .related, .detailPanel, .asideSources, .inspect, .presentSide)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #71add75e 8%, #71add75e 90%, transparent);
+}
+.vision :is(.scenes .related, .detailPanel, .asideSources, .inspect, .presentSide)::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 12%;
+  height: 52px;
+  width: 3px;
+  background: linear-gradient(#00d3db, #1679f8);
+  box-shadow: 0 0 13px #0591eb4d;
+}
+.vision
+  :is(
+    .work,
+    .related,
+    .inspect,
+    .presentSide,
+    .messageView,
+    .detailPanel,
+    .people,
+    .pass,
+    .passMain,
+    .transit,
+    .vizArea,
+    .docWrap,
+    .pageStack,
+    .sheet,
+    .doc
+  ) {
+  min-width: 0;
+}
+.vision :is(.scenes h2, .detailPanel h2, .inspect h2, .asideSources h2) {
+  font-weight: 295;
+  letter-spacing: -0.045em;
+  font-size: clamp(29px, 2.4vw, 48px);
+}
+.vision :is(.scenes .sceneQuote, .linkedText, .messageView .msg, .doc .prose p) {
+  font-weight: 320;
+  letter-spacing: -0.024em;
+  line-height: 1.47;
+  font-size: clamp(21px, 1.95vw, 35px);
+}
+.vision .scenes .bottom {
+  margin-top: 8px;
+}
+.vision .scenes :is(.work, .related) {
+  padding-right: 0;
+}
+.vision .scenes textarea,
+.vision .messageView textarea {
+  background: #ffffffb8;
+  border: none;
+  border-bottom: 2px solid #85c4e4;
+  border-radius: 8px 8px 0 0;
+  font-weight: 400;
+  box-shadow: var(--depth);
+}
+.vision textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #1b91f0;
+}
+.vision :is(.sheet, .doc, .paperSheet) {
+  background: linear-gradient(137deg, #fffffffa, #ffffffde);
+  border: 1px solid white;
+  box-shadow:
+    0 40px 60px -40px #2377b958,
+    0 4px 20px #38769c0f;
+  border-radius: 9px;
+}
+.vision
+  :is(
+    .matchline.active,
+    .sourceLine.active,
+    .queueItem[aria-pressed="true"],
+    .person.active,
+    .sheetPick[aria-pressed="true"],
+    .appt[aria-pressed="true"]
+  ) {
+  background: linear-gradient(90deg, #cbeeffb8, #fff7);
+  box-shadow:
+    inset 3px 0 #0879ea,
+    0 8px 14px -11px #027bbb30;
+  color: #074677;
+}
+.vision .related .sm,
+.vision .sm {
+  line-height: 1.54;
+}
+.vision .scenes .receipt {
+  border: none;
+}
+.vision .receipt strong {
+  font-size: 21px;
+  font-weight: 420;
+  color: #0068c4;
+}
+/* A concourse model, the walking path and its departure signal */
+.vision .travel {
+  overflow: visible;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.95fr) minmax(290px, 0.88fr);
+}
+.vision .transit {
+  position: relative;
+}
+.vision .mapPane {
+  overflow: visible;
+  background: none;
+  min-height: 385px;
+}
+.vision .mapHead {
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.vision .mapImage {
+  min-height: 368px;
+  padding-top: 14px;
+  --fade: linear-gradient(90deg, transparent, #000 8%, #000 94%, transparent);
+}
+.vision .mapImage > svg {
+  filter: drop-shadow(0 18px 18px #2076bd35) saturate(1.6) hue-rotate(11deg);
+  overflow: visible;
+  margin-top: 9px;
+  mask-image: var(--fade);
+  max-height: clamp(315px, 45vh, 535px);
+}
+.vision .routeTrace {
+  filter: drop-shadow(0 0 3px #248cff);
+}
+.walkingFlow {
+  animation: transmit 2.8s linear infinite;
+}
+.vision .mapHead .switch button[aria-pressed="true"] {
+  background: white;
+  color: var(--blue);
+}
+.vision .transitFoot {
+  min-height: 0;
+  padding: 0 1vw 0 0;
+}
+.vision .walkTime,
+.vision .clockDigit {
+  font-weight: 235;
+  letter-spacing: -0.055em;
+  font-size: clamp(35px, 3.3vw, 74px);
+}
+.vision .pass {
+  min-height: 0;
+  background: var(--film);
+  color: var(--ink);
+  border-radius: 18px;
+  border: 1px solid #fff;
+  box-shadow: var(--depth);
+  overflow: hidden;
+}
+.vision .pass :is(.meta, .sm, .micro, .oldGate, p, .passTop) {
+  color: var(--dim);
+}
+.vision .pass .news,
+.vision .boardingInfo .ic {
+  color: var(--blue);
+}
+.vision .gate {
+  font-size: clamp(67px, 6.8vw, 135px);
+  font-weight: 210;
+  color: #066cdf;
+}
+.vision .passTimes .pair strong {
+  font-weight: 370;
+  font-size: clamp(19px, 1.65vw, 30px);
+}
+.vision .passMain {
+  gap: 21px;
+}
+.vision .boardingInfo {
+  background: linear-gradient(100deg, #ddf8fb, #d2ebffa8);
+  border-top: 1px dashed #6baacd;
+  min-height: 92px;
+}
+.vision .passSteps .textbtn {
+  color: var(--blue);
+}
+.vision .passSteps .no {
+  background: #e0f3ff;
+  color: var(--blue);
+}
+/* People and the open decision */
+.vision .messageGrid {
+  grid-template-columns: minmax(250px, 26%) minmax(0, 1fr);
+  align-items: center;
+}
+.vision .people {
+  gap: 7px;
+}
+.vision .person {
+  padding: 23px 16px;
+  border: none;
+  border-radius: 4px 15px 15px 4px;
+  gap: 15px;
+}
+.vision .avatar,
+.vision .senderDot {
+  background: linear-gradient(130deg, white 8%, #baebff 92%);
+  color: #1269a6;
+  box-shadow:
+    0 0 0 2px #ffffffdb,
+    0 0 0 3px #a3d4f0,
+    0 7px 16px #528fb427;
+  font-weight: 450;
+}
+.vision .avatar.av1 {
+  background: linear-gradient(140deg, #fff, #a6e7d9);
+  color: #007568;
+}
+.vision .avatar.av2 {
+  background: linear-gradient(140deg, #fff, #d3d6ff);
+  color: #4948a3;
+}
+.vision .messageView {
+  padding: 14px 0;
+  gap: 26px;
+}
+.vision .messageView .msg {
+  max-width: 50ch;
+}
+.vision .req {
+  min-height: 178px;
+  background: #fff9;
+  border: none;
+}
+.vision .reqR {
+  position: relative;
+  overflow: hidden;
+}
+.vision .reqR::after {
+  content: "";
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  position: absolute;
+  right: -45px;
+  top: -38px;
+  border: 1px solid #83cefc88;
+  box-shadow:
+    0 0 0 11px #fff3,
+    0 0 0 12px #80c8ed55,
+    0 0 0 28px #fff3;
+  pointer-events: none;
+}
+.vision .resolved,
+.vision .revise {
+  border-radius: 13px;
+}
+.vision .resolved {
+  background: #ecfff7ba;
+  box-shadow: inset 3px 0 #02c49a;
+}
+.vision .replyScene {
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+}
+.vision .replyScene .work {
+  padding: var(--pad) 0;
+  justify-content: center;
+  gap: 27px;
+}
+.vision .replyScene .replyArea {
+  margin-top: 6px;
+  border-top: 0;
+  padding: 0;
+}
+.vision .attachment {
+  background: #ffffff9e;
+  border-radius: 9px;
+  box-shadow: var(--depth);
+  gap: 15px;
+}
+.vision .diary .appt {
+  min-height: 51px;
+  border-color: #b5d6eaa6;
+}
+.vision .diary .booked {
+  background: #d8f9eb;
+  box-shadow: inset 3px 0 #00bb9b;
+}
+.vision .phrases button {
+  font-size: 14px;
+  line-height: 1.1;
+  min-height: 30px;
+}
+/* Tabletop documents and inline references */
+.vision .reviewGrid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(378px, 1fr);
+  align-items: center;
+}
+.vision .pageStack {
+  padding: 4px 5% 23px 3%;
+  perspective: 1500px;
+}
+.vision .sheet {
+  transform: rotateY(5deg) rotateZ(-1.4deg);
+  box-shadow:
+    5px 5px 0 #dceefa,
+    9px 11px 0 #ffffff9e,
+    14px 35px 44px -21px #1971ab40;
+}
+.vision .sheet .sourceLine {
+  min-height: 43px;
+}
+.vision .inspect .details {
+  margin: 0;
+}
+.vision .inspectDetails {
+  border: 0;
+}
+.vision .inspect .callout {
+  background: #fffc;
+  border-radius: 10px;
+}
+.vision .authoring {
+  align-items: center;
+}
+.vision .docWrap {
+  padding: 5px 0;
+}
+.vision .doc {
+  min-height: 410px;
+  padding: 26px 6%;
+}
+.vision .pull {
+  background: linear-gradient(90deg, #e3f6ff, #f3fbff9e);
+  border: 0;
+  border-left: 2px solid var(--sky);
+  border-radius: 0 12px 12px 0;
+}
+.vision .sourceFig {
+  background: transparent;
+  padding: 12px 0;
+}
+.vision .sourceFig strong {
+  font-weight: 325;
+  color: var(--blue);
+  letter-spacing: -0.04em;
+}
+.vision .evidenceDoc {
+  padding: 14px 0;
+  justify-content: center;
+}
+.vision .evidenceDoc h2 {
+  font-size: clamp(33px, 3.4vw, 65px);
+}
+.vision .linkedText .claim {
+  font-weight: 405;
+  letter-spacing: -0.028em;
+}
+.vision .claim[aria-pressed="true"] {
+  background: linear-gradient(transparent 62%, #9de9ffad 62%);
+  color: #006acc;
+}
+.vision .proofImage {
+  padding: 10px;
+  background: #ffffffbe;
+  border-radius: 10px;
+  box-shadow: var(--depth);
+  border: 0;
+  transform: rotate(1deg);
+}
+.vision .proofImage svg {
+  border-radius: 6px;
+}
+.vision .deskCanvas {
+  position: relative;
+  perspective: 1150px;
+  padding: 12px 0 25px;
+}
+.vision .paperSheet {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  padding: 4%;
+  transition: transform 0.4s;
+}
+.vision .smallDesk .paperSheet {
+  width: min(100%, 252px);
+  border-radius: 23px;
+  min-height: 342px;
+  border: 6px solid white;
+  padding: 20px 13px;
+  box-shadow:
+    inset 0 0 0 1px #8ec4de,
+    0 26px 45px -30px #106fbb88;
+}
+.edgePage {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  width: 32%;
+  top: 23%;
+  height: 54%;
+  z-index: 0;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 18px 48px -24px #0967aa5c;
+  font-size: 14px;
+  color: var(--body);
+  background: #ffffffac;
+  opacity: 0.84;
+}
+.edgePage svg {
+  width: 100%;
+}
+.edgePage.leftPage {
+  left: 0;
+  transform: rotateY(25deg) translateZ(-42px) rotate(-6deg);
+  align-items: start;
+}
+.edgePage.rightPage {
+  right: 0;
+  transform: rotateY(-25deg) translateZ(-42px) rotate(6deg);
+  align-items: end;
+}
+.edgePage:hover:not(:disabled) {
+  background: white;
+  opacity: 1;
+  z-index: 3;
+}
+.vision .pageStrip {
+  padding: 0;
+  gap: 8px;
+}
+.vision .sheetPick {
+  border-radius: 10px;
+  padding: 9px;
+  border: none;
+}
+.vision .sheetPick[aria-pressed="true"] {
+  background: #ffffffbd;
+  box-shadow:
+    var(--depth),
+    inset 0 -2px #167de0;
+}
+/* Data has depth. Keep labels and target positions orthographic. */
+.vision .analytics {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 27%);
+}
+.vision .vizArea {
+  padding: 0;
+  gap: 32px;
+}
+.vision .headMetrics {
+  align-items: end;
+  gap: clamp(19px, 4vw, 70px);
+}
+.vision .headMetrics .pair strong {
+  font-weight: 275;
+  letter-spacing: -0.055em;
+  font-size: clamp(28px, 2.8vw, 48px);
+}
+.vision .headMetrics .pair:first-child strong {
+  font-size: clamp(37px, 4.1vw, 76px);
+  color: var(--blue);
+  font-weight: 220;
+}
+.vision .detailPanel {
+  gap: 22px;
+}
+.vision .detailPanel h2 {
+  font-size: clamp(36px, 4vw, 68px);
+  font-weight: 230;
+}
+.vision .col .val {
+  --lightbar: #13d4f8;
+  --deepbar: #006ce3;
+  background: linear-gradient(100deg, var(--deepbar), var(--lightbar));
+  border-radius: 0 1px 1px 0;
+  box-shadow: 5px 7px 14px #0064b82b;
+  width: min(47%, 38px);
+}
+.vision .col .val.neg {
+  --deepbar: #6586b8;
+  --lightbar: #c7e5ff;
+}
+.vision .col.active .val {
+  --lightbar: #ffb751;
+  --deepbar: #fb6229;
+}
+.vision .col .val::before,
+.vision .col .val::after {
+  content: "";
+  position: absolute;
+  background: var(--deepbar);
+  inset: 0 -6px 0 auto;
+  width: 6px;
+  transform: skewY(-36deg);
+  transform-origin: left;
+  filter: brightness(0.86);
+}
+.vision .col .val::after {
+  background: var(--lightbar);
+  filter: brightness(1.09);
+  inset: -4px 0 auto;
+  width: 100%;
+  height: 4px;
+  transform: skewX(-54deg);
+  transform-origin: bottom;
+}
+.vision .col.active {
+  background: linear-gradient(transparent, #ffffffed, transparent);
+}
+.vision .col.active .xlabel {
+  color: var(--blue);
+}
+.vision .axis:after {
+  background: repeating-linear-gradient(90deg, #93bed777 0 3px, transparent 3px 7px);
+}
+.vision .axis.mid:after {
+  background: #8aaec6;
+}
+.vision .sharing {
+  gap: clamp(32px, 4.5vw, 74px);
+  align-items: center;
+}
+.vision .bigDisplay {
+  isolation: isolate;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 100% 84%, #20d7d5, transparent 54%),
+    linear-gradient(117deg, #06358b 4%, #0566cf 70%, #04bfe4);
+  box-shadow:
+    0 40px 44px -30px #006cd86b,
+    inset 0 1px 2px #fff7;
+}
+.vision .bigDisplay::before,
+.vision .bigDisplay::after {
+  content: "";
+  position: absolute;
+  inset: auto -29% -63% auto;
+  border: 1px solid #d4fcff94;
+  border-radius: 50%;
+  width: 81%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 7px #b7ffff38,
+    0 0 0 38px #e0ffff0f,
+    0 0 0 39px #9cffff38,
+    0 0 0 110px #afffff12,
+    0 0 0 111px #afffff44;
+  pointer-events: none;
+  z-index: -1;
+}
+.vision .bigDisplay::after {
+  inset: -40% -29% auto auto;
+  background: none;
+  box-shadow:
+    0 0 0 20px #b7ffff07,
+    0 0 0 21px #b7ffff52;
+}
+.vision .audNumber {
+  font-weight: 205;
+}
+.vision .presentSide .private {
+  background: #ffffff70;
+  border-radius: 12px;
+}
+.vision .presentSide .private textarea {
+  border: 0;
+  box-shadow: none;
+}
+.vision .slideNav .step:before {
+  border-radius: 5px;
+}
+.vision .presentSide select {
+  border-radius: 0;
+}
+.vision .audienceOnly {
+  min-height: 100svh;
+}
+.vision #app:has(.audienceOnly) {
+  padding-bottom: 0;
+}
+/* Daylight and simulated time */
+.vision .arrivalScene {
+  grid-template-columns: minmax(0, 1.77fr) minmax(315px, 1fr);
+}
+.vision .cityArt {
+  background: transparent;
+  mask-image: linear-gradient(transparent, #000 13%);
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.vision .cityArt svg {
+  filter: saturate(1.2);
+}
+.vision .tripLine {
+  background: #2c6599;
+  padding-block: 12px 20px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 17px 20px -14px #1266ac47;
+}
+.vision .tripLine .pair strong {
+  font-weight: 345;
+  letter-spacing: -0.03em;
+}
+.vision .fieldSet {
+  padding: 20px 0 4px;
+}
+.vision .consent {
+  border-radius: 11px;
+  background: #ffffff5e;
+}
+.vision .consent[aria-pressed="true"] {
+  background: #fff9;
+  box-shadow: var(--rim), var(--depth);
+}
+.vision .checkBox {
+  border-radius: 50%;
+  overflow: hidden;
+  width: 23px;
+  height: 23px;
+}
+.vision .checkBox:has(svg) {
+  border-color: #008de7;
+  background: #008de7;
+}
+.vision .focusScene {
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+}
+.vision .focusScene .work {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(245px, 1fr);
+  gap: var(--g);
+  align-items: center;
+  padding: 0;
+}
+.vision .platform {
+  padding: 0;
+}
+.vision .destination {
+  text-align: center;
+  margin-top: 14px;
+}
+.vision .destination strong {
+  font-weight: 385;
+  letter-spacing: -0.03em;
+  font-size: 23px;
+}
+.vision .taskList {
+  min-height: 305px;
+}
+.vision .queueItem {
+  gap: 9px;
+  font-weight: 500;
+  border: 0;
+  padding: 16px 10px;
+  border-radius: 0 10px 10px 0;
+}
+.vision .voice {
+  gap: 2px;
+}
+.vision .voice i {
+  background: linear-gradient(#00d6e5, #0c6bf3);
+  box-shadow: 0 0 4px #00a9ff40;
+}
+/* Recipe quantities, projected at the point of use */
+.vision[data-scene="kitchen"] {
+  --sunrise: #ffcb8840;
+  --bloom: #4cdaff30;
+}
+.vision .recipeArt {
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 0;
+}
+.glassIngredient {
+  min-width: 0;
+  width: 24%;
+  color: #047ec4;
+  text-align: center;
+}
+.glassIngredient.insufficient {
+  color: #c45421;
+}
+.glassIngredient svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(1px 8px 8px #07559b2c);
+}
+.glassIngredient figcaption {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--body);
+}
+.glassIngredient b {
+  display: block;
+  font-size: clamp(22px, 2vw, 35px);
+  font-weight: 320;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  margin: 4px auto;
+}
+.glassIngredient.insufficient b {
+  color: #b54716;
+}
+.vision .supply.short {
+  background: linear-gradient(90deg, #fff7, #ffebd5);
+  border-radius: 7px;
+}
+.vision .pantryList {
+  padding-bottom: 0;
+}
+
+/* Compact workstations, portrait tablets and handsets */
+
+.vision .pageView button {
+  scroll-margin-block: 8px;
+}
+.vision [data-act="overview"] {
+  padding-right: 0;
+}
+.vision .visLinks a,
+.vision .visBar button,
+.vision .dock button {
+  touch-action: manipulation;
+}
+.vision .titleRow > *,
+.vision .sharing > div,
+.vision .stageBody > *,
+.vision .reviewGrid > *,
+.vision .authoring > *,
+.vision .analytics > *,
+.vision .scenes > *,
+.vision .messageGrid > * {
+  min-width: 0;
+}
+.vision .stageBody .ic,
+.vision .visBar .ic {
+  flex: none;
+}
+.vision .related .actions {
+  flex-wrap: wrap;
+}
+.vision .scenes .voice i {
+  min-width: 0;
+}
+.vision .scenes .voice {
+  max-width: 100%;
+}
+.vision .scenes .voice i:nth-child(4n) {
+  background: linear-gradient(#1cbbef, #087df0);
+}
+.vision .bigDisplay {
+  overflow: hidden;
+}
+.vision .authoring .asideSources {
+  gap: 12px;
+}
+.vision .asideSources .sourceFig {
+  padding: 0;
+}
+.vision .worldPane {
+  min-height: 350px;
+}
+.vision .geography .worldPane {
+  min-height: 320px;
+}
+.vision .visLinks .expand {
+  display: flex;
+}
+.vision .visLinks .reset + .expand {
+  margin-left: -4px;
+}
+@media (min-width: 1000px) and (max-height: 800px) {
+  .vision {
+    --top: 64px;
+    --foot: 87px;
+  }
+  .vision .dock {
+    padding-bottom: 0;
+  }
+  .vision .titleRow h1 {
+    font-size: clamp(38px, 3.4vw, 55px);
+  }
+  .vision .titleRow {
+    min-height: 0;
+    padding-bottom: 18px;
+  }
+  .vision .titleRow .kicker {
+    margin-bottom: 4px;
+  }
+  .vision .pageView {
+    padding: 7px 0;
+  }
+  .vision .passMain {
+    padding-block: 15px;
+    gap: 11px;
+  }
+  .vision .passTimes {
+    row-gap: 12px;
+  }
+  .vision .boardingInfo {
+    min-height: 68px;
+    padding-block: 12px;
+  }
+  .vision .stageBody .related {
+    padding-block: 6px;
+    gap: 16px;
+  }
+  .vision .scenes .sceneQuote {
+    font-size: 22px;
+  }
+  .vision .stageBody .work {
+    padding-block: 0;
+  }
+  .vision .messageView {
+    gap: 20px;
+  }
+  .vision .mapPane {
+    min-height: 339px;
+  }
+  .vision .mapImage {
+    min-height: 330px;
+  }
+  .vision .diary .appt,
+  .vision .matchline,
+  .vision .sheet .sourceLine {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+  .vision .diary .appt {
+    min-height: 45px;
+  }
+  .vision .matchline.rhead {
+    min-height: 30px;
+  }
+  .vision :is(.inspect, .detailPanel, .presentSide, .asideSources) {
+    padding-block: 0;
+    gap: 13px;
+  }
+  .vision .sheet {
+    padding-block: 18px;
+  }
+  .vision .sheet h3 {
+    margin-top: 15px;
+  }
+  .vision .authoring .doc {
+    min-height: 0;
+    padding-block: 20px;
+  }
+  .vision .authoring .prose p {
+    font-size: 21px;
+  }
+  .vision .deskCanvas {
+    padding: 10px 0 18px;
+  }
+  .vision .paperSheet {
+    gap: 9px;
+    max-width: 530px;
+    padding: 3%;
+  }
+  .vision .pageStrip .sheetPick {
+    padding-block: 7px;
+  }
+  .vision .scenes .bigCount {
+    font-size: 62px;
+  }
+  .vision .bigDisplay {
+    min-height: 315px;
+  }
+  .vision .arrivalScene .cityArt svg {
+    max-height: 265px;
+    object-fit: cover;
+  }
+  .vision .orbActions {
+    gap: 10px;
+  }
+  .vision .orbitView .worldPane {
+    height: calc(var(--surface) - 69px);
+  }
+}
+@media (max-width: 1120px) {
+  .vision {
+    --gut: 3.2vw;
+  }
+  .orbitView {
+    grid-template-columns: 202px minmax(0, 1fr) 215px;
+  }
+  .orbitIntro h1 {
+    font-size: 51px;
+  }
+  .orbitDetail {
+    padding: 0;
+  }
+  .sitePick select {
+    font-size: 23px;
+  }
+  .orbitLead,
+  .orbitDetail {
+    gap: 28px;
+  }
+  .teamFilter .teamPeople {
+    gap: 8px;
+  }
+  .vision .orbActions .textbtn {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .vision .focusScene .work {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .vision .platform {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .countDial {
+    width: 205px;
+  }
+  .countDial strong {
+    font-size: 54px;
+  }
+  .vision .destination {
+    margin: 0;
+  }
+  .vision .taskList {
+    padding: 0;
+    min-height: 0;
+  }
+  .vision .taskList .queueItem {
+    padding-block: 11px;
+  }
+  .vision .stageBody,
+  .vision .travel,
+  .vision .sharing {
+    --seam: 26px;
+    gap: var(--seam);
+  }
+  .vision .vizArea .headMetrics {
+    gap: 2.4vw;
+  }
+  .vision .headMetrics .pair strong {
+    font-size: 26px;
+  }
+  .vision .headMetrics .pair:first-child strong {
+    font-size: 32px;
+  }
+  .vision .person {
+    padding-inline: 9px;
+    gap: 10px;
+  }
+  .vision .teamFilter .teamMate {
+    font-size: 12px;
+  }
+}
+@media (max-width: 930px) {
+  .vision {
+    --top: 74px;
+    --foot: 101px;
+  }
+  .vision .dockArea {
+    padding-inline: 0;
+  }
+  .vision .dock {
+    padding-inline: 14px;
+    gap: 5px;
+  }
+  .dock .portal {
+    flex: 1 0 63px;
+  }
+  .vision .orbitView {
+    grid-template-columns: 1fr minmax(0, 1fr);
+    gap: 15px 36px;
+  }
+  .vision .orbitLead {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .orbitIntro h1 {
+    margin: 7px 0;
+    font-size: 45px;
+    max-width: none;
+  }
+  .orbitIntro .kicker {
+    margin: 0;
+  }
+  .legendKeys {
+    display: none;
+  }
+  .vision .orbitView .geography {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+  .vision .orbitView {
+    grid-template-columns: minmax(0, 1.55fr) minmax(224px, 1fr);
+  }
+  .vision .orbitView .worldPane {
+    height: min(57vw, 520px);
+  }
+  .orbitView .spinTools {
+    top: auto;
+    bottom: 6%;
+    transform: none;
+  }
+  .orbitDetail {
+    gap: 25px;
+  }
+  .orbitView .viewSet .switch button {
+    padding-inline: 17px;
+  }
+  .vision .titleRow h1 {
+    font-size: 39px;
+  }
+  .vision .messageGrid {
+    grid-template-columns: 225px minmax(0, 1fr);
+  }
+  .vision .messageView .req {
+    grid-template-columns: 1fr;
+  }
+  .vision .messageView .reqL,
+  .vision .messageView .reqR {
+    padding: 14px;
+    gap: 10px;
+  }
+  .vision .reviewGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 1fr);
+  }
+  .vision .reviewGrid .sheet {
+    padding: 20px 14px;
+  }
+  .vision .reviewGrid .inspect .matchline {
+    font-size: 14px;
+  }
+  .vision .analytics {
+    grid-template-columns: minmax(0, 1fr) minmax(228px, 32%);
+  }
+  .vision .headMetrics .pair strong,
+  .vision .headMetrics .pair:first-child strong {
+    font-size: 23px;
+  }
+  .vision .plotOuter .col .val {
+    width: 38%;
+  }
+  .vision .vizArea .headMetrics {
+    gap: 19px;
+  }
+  .vision .headMetrics .meta {
+    font-size: 10px;
+  }
+  .vision .scenes .sceneQuote,
+  .vision .doc .prose p {
+    font-size: 20px;
+  }
+  .vision .scenes .work {
+    padding-left: 0;
+  }
+  .vision .stageBody,
+  .vision .sharing,
+  .vision .travel {
+    --seam: 22px;
+  }
+  .vision .scenes .related,
+  .vision .detailPanel,
+  .vision .presentSide,
+  .vision .asideSources,
+  .vision .inspect {
+    padding-left: 18px;
+  }
+  .vision .scenes .bottom .actions {
+    gap: 7px;
+  }
+  .vision .kitchenScene .recipeArt {
+    gap: 5px;
+  }
+  .glassIngredient figcaption {
+    font-size: 12px;
+  }
+  .vision .countDial {
+    width: 178px;
+  }
+  .countDial strong {
+    font-size: 41px;
+  }
+  .countDial > div {
+    font-size: 14px;
+  }
+  .countDial .meta {
+    font-size: 10px;
+  }
+  .vision .arrivalScene .cityArt {
+    flex: 0 0 auto;
+  }
+  .vision .arrivalScene .cityArt svg {
+    height: auto;
+    width: 100%;
+  }
+  .vision .arrivalScene .work {
+    justify-content: center;
+  }
+  .vision .tripLine {
+    padding-inline: 13px;
+  }
+  .vision .presentSide .primary {
+    font-size: 15px;
+  }
+}
+@media (max-width: 740px) {
+  .vision {
+    --gut: clamp(16px, 4.8vw, 24px);
+    --top: 64px;
+    --foot: calc(85px + env(safe-area-inset-bottom));
+  }
+  .vision .visBar {
+    gap: 13px;
+    height: var(--top);
+  }
+  .visMark {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .visMark svg {
+    height: 26px;
+    width: 26px;
+  }
+  .visBar .overviewButton {
+    padding-left: 15px;
+  }
+  .visLinks {
+    gap: 6px;
+  }
+  .visLinks a {
+    justify-content: center;
+  }
+  .visLinks a span,
+  .vision .visLinks .expand {
+    display: none;
+  }
+  .visLinks .filmCue {
+    margin: 0 5px 0 0;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .visLinks .reset {
+    width: 32px;
+  }
+  .vision .dockArea {
+    padding-bottom: max(1px, env(safe-area-inset-bottom));
+    background: linear-gradient(#f6fcffed, #e8f5ff);
+    border-top: 1px solid white;
+    box-shadow: 0 -5px 21px -11px #1469ad3a;
+  }
+  .vision .dock {
+    padding-block: 10px 8px;
+    gap: 2px;
+  }
+  .vision .dock .portal {
+    font-size: 12px;
+    flex-basis: 63px;
+  }
+  .vision .portal .lens {
+    width: 39px;
+    height: 39px;
+  }
+  .vision .lens .ic {
+    width: 22px;
+    height: 22px;
+  }
+  .vision main.shell {
+    align-items: start;
+  }
+  .vision .pageView {
+    padding: 12px 0 18px;
+  }
+  .vision .titleRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 20px;
+  }
+  .vision .titleRow h1 {
+    font-size: clamp(32px, 8.5vw, 43px);
+    font-weight: 275;
+  }
+  .vision .titleRow .kicker,
+  .orbitIntro .kicker {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    margin-bottom: 6px;
+    gap: 9px;
+  }
+  .vision .titleRow .kicker::before,
+  .orbitIntro .kicker::before {
+    width: 18px;
+  }
+  .vision .titleRow .hintcap,
+  .vision .titleRow .infoBadge {
+    font-size: 13px;
+  }
+  .vision .stageBody,
+  .vision .travel,
+  .vision .sharing {
+    --seam: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--seam);
+    margin: 0;
+    min-height: 0;
+  }
+  .vision .stageBody .related,
+  .vision .detailPanel,
+  .vision .presentSide,
+  .vision .asideSources,
+  .vision .inspect {
+    padding: 20px 0 6px;
+    gap: 16px;
+  }
+  .vision :is(.scenes .related, .detailPanel, .asideSources, .inspect, .presentSide)::before {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, #82bddb77, transparent);
+  }
+  .vision :is(.scenes .related, .detailPanel, .asideSources, .inspect, .presentSide)::after {
+    height: 2px;
+    width: 44px;
+    top: 0;
+  }
+  .vision .scenes .work,
+  .vision .messageView,
+  .vision .evidenceDoc,
+  .vision .pageStack,
+  .vision .docWrap {
+    padding: 0;
+    gap: 18px;
+    margin: 0;
+  }
+  .vision .scenes .related h2 {
+    font-size: 27px;
+  }
+  .vision .scenes .bottom {
+    margin: 0;
+  }
+  .vision .actions {
+    gap: 8px;
+  }
+  .vision .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 14px;
+    gap: 6px;
+  }
+  .vision .galleryGrid .sceneTile {
+    display: grid;
+    padding: 10px;
+    gap: 8px;
+    align-content: start;
+    align-items: center;
+    min-height: 99px;
+  }
+  .vision .sceneTile .lens {
+    width: 29px;
+    height: 29px;
+  }
+  .vision .sceneTile .lens .ic {
+    width: 19px;
+    height: 19px;
+  }
+  .vision .orbitView {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding-top: 10px;
+    justify-items: stretch;
+  }
+  .vision .orbitView :is(.orbitLead, .geography, .orbitDetail) {
+    grid-column: 1;
+    grid-row: auto;
+    min-width: 0;
+  }
+  .vision .orbitView .orbitLead {
+    display: contents;
+  }
+  .orbitView .orbitIntro {
+    order: 1;
+  }
+  .orbitIntro h1 {
+    font-size: clamp(34px, 8.6vw, 52px);
+    margin: 4px 0;
+    letter-spacing: -0.055em;
+  }
+  .orbitIntro .siteCount {
+    font-size: 13px;
+  }
+  .orbitView .teamFilter {
+    order: 4;
+    flex-direction: row;
+    margin-bottom: 20px;
+    align-items: center;
+    gap: 18px;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #aecee1;
+  }
+  .teamFilter .teamPeople {
+    padding: 0;
+    gap: 13px;
+  }
+  .teamFilter .teamMate:first-child {
+    min-width: 40px;
+  }
+  .orbitView .geography {
+    order: 2;
+  }
+  .vision .orbitView .worldPane {
+    width: 100%;
+    height: min(87vw, 410px, 47svh);
+    min-height: 246px;
+  }
+  .vision .orbitView .projection1 {
+    height: min(50vw, 310px);
+    min-height: 192px;
+  }
+  .vision .orbitView .projection2 {
+    height: auto;
+    min-height: 0;
+  }
+  .orbitView .spinTools {
+    bottom: 3%;
+    inset-inline: 1px;
+  }
+  .orbitView .viewSet {
+    margin: 2px 0 5px;
+  }
+  .orbitView .viewSet .switch button {
+    padding-inline: 18px;
+    min-height: 36px;
+  }
+  .orbitView .orbitDetail {
+    order: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 9px 18px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .orbitDetail .sitePick select {
+    font-size: clamp(18px, 5.25vw, 26px);
+    min-height: 42px;
+    padding-right: 24px !important;
+    width: 100%;
+    background-position: right 2px center !important;
+  }
+  .sitePick .geoCoords {
+    font-size: 11px;
+  }
+  .orbitDetail .waterMetric {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .waterMetric .bigCount {
+    font-size: clamp(42px, 12vw, 67px);
+  }
+  .waterMetric .unitName {
+    font-size: 12px;
+    margin: 2px 0 10px;
+  }
+  .waterMetric .volumeStrip {
+    height: 13px;
+  }
+  .waterMetric .split {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  .statusSite {
+    display: none;
+  }
+  .orbActions {
+    align-self: start;
+    margin: -2px 0 0 -4px;
+    gap: 5px;
+  }
+  .vision .orbActions .textbtn {
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  .vision .orbActions .ic {
+    width: 16px;
+    height: 16px;
+  }
+  .vision .pass,
+  .vision .transit {
+    width: 100%;
+    border-radius: 14px;
+    min-height: 0;
+  }
+  .vision .passMain {
+    gap: 10px;
+    padding: 15px 14px 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .vision .pass .gate {
+    font-size: 48px;
+  }
+  .vision .gatepair {
+    gap: 6px;
+  }
+  .vision .pass .passTimes strong {
+    font-size: 15px;
+  }
+  .vision .pass .passTimes .meta {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .vision .pass .boardingInfo {
+    padding: 12px 14px;
+    min-height: 0;
+  }
+  .vision .mapPane,
+  .vision .mapImage {
+    min-height: 0;
+  }
+  .vision .mapImage {
+    padding: 48px 0 12px;
+    margin: 0;
+    width: 100%;
+  }
+  .vision .mapImage > svg {
+    width: 100%;
+    max-height: none;
+  }
+  .vision .transitFoot {
+    padding: 0;
+    background: none;
+  }
+  .vision .walkTime {
+    font-size: 30px;
+  }
+  .vision .clockDigit {
+    font-size: 26px;
+  }
+  .vision .travel .mapHead {
+    gap: 7px;
+  }
+  .vision .mapTitle {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .vision .mapHead .switch button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .vision .people {
+    width: 100%;
+    gap: 4px;
+  }
+  .vision .person {
+    padding: 11px 5px;
+    gap: 8px;
+    border-radius: 9px;
+  }
+  .vision .person.active {
+    box-shadow: inset 0 -2px var(--sky);
+    background: #fff9;
+  }
+  .vision .person .who {
+    font-size: 12px;
+  }
+  .vision .person .who .tiny {
+    display: none;
+  }
+  .vision .messageView .msg,
+  .vision .doc .prose p,
+  .vision .scenes .sceneQuote,
+  .vision .linkedText {
+    font-size: 20px;
+  }
+  .vision .taskList .queueItem {
+    padding-inline: 10px;
+  }
+  .vision .focusScene .work {
+    gap: 17px;
+  }
+  .vision .platform {
+    justify-content: space-around;
+  }
+  .vision .countDial {
+    width: 48%;
+    max-width: 192px;
+  }
+  .vision .countDial strong {
+    font-size: 40px;
+  }
+  .vision .destination strong {
+    font-size: 19px;
+  }
+  .vision .countDial .meta {
+    font-size: 10px;
+  }
+  .vision .sheet {
+    transform: none;
+    padding: 17px;
+  }
+  .vision .reviewGrid .matchline {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .vision .doc {
+    padding: 18px;
+    min-height: 0;
+  }
+  .vision .docHead .meta {
+    font-size: 11px;
+  }
+  .vision .docWrap .doc .pull {
+    padding: 14px 12px;
+  }
+  .vision .sourceFig {
+    padding: 0;
+  }
+  .vision .deskCanvas {
+    padding: 8px 0 0;
+  }
+  .vision .deskCanvas .paperSheet {
+    width: 86%;
+    padding: 16px;
+    gap: 9px;
+  }
+  .vision .smallDesk .deskCanvas .paperSheet {
+    width: min(205px, 70%);
+    min-height: 297px;
+  }
+  .vision .edgePage {
+    padding: 5px;
+    font-size: 0;
+    max-width: 36%;
+    height: 60%;
+  }
+  .vision .edgePage.leftPage {
+    left: -3%;
+  }
+  .vision .edgePage.rightPage {
+    right: -3%;
+  }
+  .vision .sheetPick {
+    padding: 6px 7px;
+  }
+  .vision .pageStrip {
+    gap: 2px;
+  }
+  .vision .vizArea {
+    gap: 21px;
+  }
+  .vision .headMetrics {
+    display: flex;
+    justify-content: space-between;
+  }
+  .vision .vizArea .headMetrics {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .vision .headMetrics .pair strong,
+  .vision .headMetrics .pair:first-child strong {
+    font-size: clamp(17px, 5.4vw, 27px);
+  }
+  .vision .col .val:before {
+    width: 3px;
+    right: -3px;
+  }
+  .vision .col .val:after {
+    top: -2px;
+    height: 2px;
+  }
+  .vision .chart .col .val {
+    width: min(48%, 31px);
+  }
+  .vision .detailPanel h2 {
+    font-size: 33px;
+  }
+  .vision .presentSide .private {
+    padding: 16px;
+  }
+  .vision .displayOnly .bigDisplay,
+  .vision .bigDisplay {
+    min-height: 245px;
+  }
+  .vision .audienceOnly {
+    padding-top: 24px;
+  }
+  .vision .arrivalScene .work {
+    gap: 0;
+  }
+  .vision .tripLine .pair strong {
+    font-size: 14px;
+  }
+  .vision .tripLine .meta {
+    font-size: 10px;
+  }
+  .vision .fieldSet {
+    padding-top: 16px;
+  }
+  .vision .fieldRow .consent {
+    padding-inline: 8px;
+  }
+  .vision .recipeArt {
+    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 0;
+    align-items: start;
+  }
+  .vision .glassIngredient {
+    width: 100%;
+  }
+  .vision .glassIngredient figcaption {
+    font-size: 12px;
+  }
+  .vision .glassIngredient b {
+    font-size: 19px;
+  }
+}
+@media (max-width: 470px) {
+  .visBar .overviewButton span {
+    display: none;
+  }
+  .vision .visBar {
+    gap: 8px;
+  }
+  .vision .visLinks {
+    gap: 2px;
+  }
+  .visLinks .filmCue {
+    margin-right: 2px;
+  }
+  .visBar .overviewButton {
+    padding-left: 11px;
+  }
+  .teamFilter .meta {
+    font-size: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .visMark span {
+    display: none;
+  }
+  .visLinks .filmCue {
+    font-size: 12px;
+  }
+  .orbitView .teamFilter {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+  .vision .orbActions .textbtn .ic {
+    display: none;
+  }
+  .vision .pass .gate {
+    font-size: 39px;
+  }
+  .vision .mapHead .switch button {
+    padding-inline: 6px;
+  }
+  .vision .dock .portal {
+    flex-basis: 59px;
+  }
+  .vision .orbActions .textbtn {
+    font-size: 12px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .vision {
+    --foot: 66px;
+    --top: 58px;
+  }
+  .dockArea {
+    padding-bottom: 0;
+  }
+  .vision .dock {
+    padding: 5px 7px;
+  }
+  .vision .dock .portal {
+    min-height: 47px;
+    gap: 0;
+  }
+  .vision .dock .lens {
+    width: 30px;
+    height: 30px;
+  }
+  .vision .dock .lens .ic {
+    width: 18px;
+    height: 18px;
+  }
+  .vision .dock .portal span:not(.lens) {
+    font-size: 11px;
+  }
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Relay · Future Vision UX</title>
+    <title>Relay · Future</title>
     <meta
       name="description"
       content="Thirteen interactive UX examples inspired by Productivity Future Vision, from a five-minute inbox to a recipe that checks the pantry."
@@ -12,10 +12,11 @@
     <link rel="stylesheet" href="./ui-kit/relay.css" />
     <link rel="stylesheet" href="./layout.css" />
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./ui-kit/globe.css?v=5" />
-    <link rel="stylesheet" href="./scenes.css?v=5" />
+    <link rel="stylesheet" href="./ui-kit/globe.css?v=future" />
+    <link rel="stylesheet" href="./scenes.css?v=future" />
+    <link rel="stylesheet" href="./vision.css" />
   </head>
-  <body class="relay">
+  <body class="relay vision">
     <noscript
       >These examples need JavaScript. <a href="./docs/">Read the UX guide</a> or
       <a href="./ui-kit/">open the UI kit</a>.</noscript
@@ -30,11 +31,14 @@
         ><button class="primary" data-act="confirmReset">Reset all</button>
       </div>
     </dialog>
-    <script src="./ui-kit/time-budget.js?v=5"></script>
-    <script src="./ui-kit/world.js?v=5"></script>
-    <script src="./ui-kit/globe.js?v=5"></script>
-    <script src="./atlas.js?v=5"></script>
-    <script src="./scenes.js?v=5"></script>
-    <script src="./main.js?v=5"></script>
+    <script src="./ui-kit/dial.js"></script>
+    <script src="./ui-kit/time-budget.js?v=future"></script>
+    <script src="./ui-kit/world.js?v=future"></script>
+    <script src="./ui-kit/globe.js?v=future"></script>
+    <script src="./atlas.js?v=future"></script>
+    <script src="./scenes.js?v=future"></script>
+    <dialog id="gallery" aria-labelledby="galleryTitle"></dialog>
+    <script src="./vision.js"></script>
+    <script src="./main.js?v=future"></script>
   </body>
 </html>

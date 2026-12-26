@@ -153,13 +153,15 @@ const Scenes = (() => {
       ]
         .map((p) => building(...p, "#1f647d", "#11556f", "#49869c"))
         .join("")}
-      <path d="M0 215q101-28 201-1t207-1 195-6 157-7V296H0Z" fill="#174f64"/>
-      ${repeat(24, (i) => `<circle cx="${i * 33}" cy="${222 + Math.sin(i * 0.91) * 9}" r="${9 + (i % 4) * 4}" fill="#174f64"/>`)}
+      <path d="M0 215q101-28 201-1t207-1 195-6 157-7V296H0Z" fill="#2c6599"/>
+      ${repeat(24, (i) => `<circle cx="${i * 33}" cy="${222 + Math.sin(i * 0.91) * 9}" r="${9 + (i % 4) * 4}" fill="#2c6599"/>`)}
       <path fill="none" stroke-width="3" stroke="#8cb7bf" d="M0 270H285Q333 270 370 250T460 228H760"/>
-      <path fill="none" stroke-width="5" stroke="#64e0ed" d="M68 270H285Q333 270 370 250T460 228H657"/>
+      <path fill="none" stroke-width="5" stroke="#63eeff" d="M68 270H285Q333 270 370 250T460 228H657"/>
       <g fill="#fff" stroke="#00a5c7" stroke-width="4"><circle cx="68" cy="270" r="7"/><circle cx="657" cy="228" r="8"/></g>
       <circle cx="370" cy="250" r="17" fill="#007da2" stroke="#fff" stroke-width="3"/>
       <path fill="white" d="m377 243-6 15-2-6-7-1Z"/>
+      <g fill="none" stroke="#fff" stroke-width="1.5"><circle cx="657" cy="177" r="32" stroke-dasharray="28 5"/><path d="M657 145V96L623 62h-87"/><path d="M518 43h-8v22h8"/></g>
+      <text x="519" y="57" fill="#154991" font-weight="600" font-size="16">Park Hotel</text>
       <path d="M657 215c-4-6-20-24-20-37a20 20 0 1 1 40 0c0 13-16 31-20 37" fill="#fff"/><circle cx="657" cy="178" r="9" fill="#007899"/>
       `,
     );
@@ -262,10 +264,7 @@ const Scenes = (() => {
       <p class="sm" aria-live="polite">${caption}</p>
       <div class="bottom">${
         saved
-          ? flow(
-              button("view:10", "Open at desk" + ic("next")),
-              button("undoPlan", ic("undo") + "Undo", "textbtn"),
-            )
+          ? flow(button("view:10", "Open at desk"), button("undoPlan", ic("undo") + "Undo", "textbtn"))
           : flow(
               button(
                 "book",
@@ -299,31 +298,13 @@ const Scenes = (() => {
   }
 
   // Focus. The line is a countdown driven by completed tasks, never by a real clock.
-  function track(remaining, total) {
-    const x = 61 + 493 * (1 - remaining / total);
-    return svg(
-      636,
-      104,
-      `<path stroke="#a8ceda" stroke-width="5" d="M0 78H636"/>
-      <path stroke="#009cc1" stroke-width="5" d="M0 78H${x}"/>
-      ${repeat(6, (i) => `<circle cx="${61 + i * 98.6}" cy="78" r="${i === 5 ? 10 : 6}" fill="white" stroke="${i === 5 ? "#7aa527" : "#1886a3"}" stroke-width="4"/>`)}
-      <g transform="translate(${x},10)" fill="#086181">
-        <path d="M-50 9Q-50 0-40 0h55q12 0 20 11l14 18q8 12-8 12h-91Z"/>
-        <path fill="#c2f3fc" d="M-43 7h17v16h-17zM-20 7h17v16h-17zM3 7h12q8 0 13 7l7 9H3Z"/>
-        <path stroke="#a8da50" stroke-width="4" d="M-50 31h99"/>
-        <circle cx="-29" cy="43" r="7"/><circle cx="28" cy="43" r="7"/>
-      </g>`,
-    );
-  }
   function focus() {
     const s = model(),
       b = s.budget;
     const selected = b.available.find((t) => t.id === s.task) || b.available[0];
     const last = s.replies.at(-1);
-    const line = `<div class="platform"><div class="split"><div>
-        <div class="meta">Next train</div><div class="bigCount">${b.remaining} <span>min</span></div></div>
-        <div class="destination"><strong>Park Station</strong><p class="sm">Platform 2</p></div></div>
-        <div class="track">${track(b.remaining, b.minutes)}</div></div>`;
+    const line = `<div class="platform">${RelayDial(b.remaining, b.minutes, "Next train")}
+    <div class="destination"><strong>Park Station</strong><p class="sm">Platform 2</p></div></div>`;
     const queue = `<div class="taskList">${split(label("Fits your wait"), `<span class="sm">${b.done.length} of ${tasks.length} done</span>`)}
       ${
         b.available
@@ -414,37 +395,48 @@ const Scenes = (() => {
     },
   ];
   function garden() {
-    // A section through the courtyard, with each pair of trees drawn individually.
+    // Axonometric section. Keep every element in the same projected coordinate system.
+    const pt = (x, y, z = 0) => [300 + x * 1.22 - y * 1.08, 20 + x * 0.49 + y * 0.52 - z];
+    const rect = (x, y, w, h, z) =>
+      [pt(x, y, z), pt(x + w, y, z), pt(x + w, y + h, z), pt(x, y + h, z)].join(" ");
+    function slab(x, y, w, d, h, top, front = "#86b3d2", side = "#528baa") {
+      return `<polygon points="${[pt(x + w, y), pt(x + w, y + d), pt(x + w, y + d, h), pt(x + w, y, h)].join(" ")}" fill="${side}"/>
+        <polygon points="${[pt(x, y + d), pt(x + w, y + d), pt(x + w, y + d, h), pt(x, y + d, h)].join(" ")}" fill="${front}"/>
+        <polygon points="${rect(x, y, w, d, h)}" fill="${top}"/>`;
+    }
+    function tree(x, y, n) {
+      const [a, b] = pt(x, y, 12),
+        scale = 0.91 + (n % 3) * 0.11;
+      return `<g transform="translate(${a} ${b}) scale(${scale})">
+        <ellipse cx="10" cy="2" rx="18" ry="5" fill="#256c8b" opacity=".22"/>
+        <path stroke="#195a6e" stroke-width="2" d="M0 0v-39"/>
+        <path fill="${n % 2 ? "#54c2a9" : "#91d891"}" d="M-15-31 -9-44 3-49 13-39 16-23 10-15 -6-14 -13-21Z"/>
+        <path fill="#027c80" d="M3-49 13-39 16-23 10-15 -6-14 1-24Z" opacity=".57"/>
+        <path fill="#d4ffdc" d="M-15-31 -9-44 3-49 -3-35Z" opacity=".8"/>
+        <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8" d="M-13-21-3-35 13-39 1-24-13-21M3-49-3-35 1-24 10-15M-6-14 1-24 16-23"/>
+      </g>`;
+    }
     return svg(
       630,
       290,
-      `<rect width="630" height="290" fill="#e4f4f7"/>
-      <circle cx="489" cy="64" r="36" fill="#ffd784"/>
-      <path d="M0 90h82V65h45v94h107V94h51v38h83V79h69v65h111V46h82v180H0Z" fill="#c8e3e9"/>
-      <path d="M0 127l207-46v136H0ZM630 85l-184 48v87h184Z" fill="#a7d1de"/>
-      <path d="M17 119V55h203l41 19v121H17Z" fill="#fff"/>
-      <path d="M220 55l41 19v121h-41Z" fill="#8fbccc"/>
-      <path d="M17 74h203v111H17Z" fill="#5f9db4"/>
-      <path d="M17 80h203v31H17ZM17 138h203v33H17Z" fill="#83bfd0"/>
-      <path d="M17 121H220M17 176h203" stroke="#edf9fa" stroke-width="8"/>
-      ${repeat(8, (i) => `<path d="M${23 + i * 27} 73v110" stroke="#e3f4f9" stroke-width="3"/>`)}
-      <path d="M0 184H630V290H0Z" fill="#b8db80"/>
-      <path d="M401 174h25L118 290H0V269Z" fill="#fffdfa"/>
-      <path d="M428 174l202 71v45h-65Z" fill="#d4e990"/>
-      ${repeat(12, (i) => {
-        const j = Math.floor(i / 2),
-          x = i % 2 ? 449 + 31 * j : 390 - 67 * j,
-          y = 177 + 11 * j;
-        return `<g transform="translate(${x} ${y}) scale(${0.47 + j * 0.155})">
-          <ellipse cx="14" cy="2" rx="39" ry="5" fill="#91bf63"/>
-          <ellipse cy="-89" rx="31" ry="55" fill="${["#5da854", "#179589", "#8aba3c"][i % 3]}"/>
-          <path d="M0-144a31 55 0 0 0 0 110Z" fill="#126980" opacity=".25"/>
-          <path d="M0 0v-111m0 64 16-22M0-68l-14-19" fill="none" stroke="#1a5961" stroke-width="3"/>
-        </g>`;
-      })}
-      <path d="M325 219h86v11h-86Z" fill="#c4833d"/><path d="M334 230v12m68-12v12" stroke="#365765" stroke-width="6"/>
-      <path d="M0 281q13-28 44-4 23-59 67-12 41-33 63 25H0Zm465 9q20-35 45-19 8-40 58-22 47-54 62-7v48Z" fill="#248a78"/>`,
-      "Courtyard plan with two rows of six trees and a path to the building.",
+      `<path fill="#eaf7ff" d="M0 0h630v290H0Z"/>
+      <g stroke="#8ec2e4" stroke-width=".55" fill="none" opacity=".55">${repeat(
+        30,
+        (i) =>
+          `<polyline points="${pt(-300, i * 20 - 140)} ${pt(500, i * 20 - 140)}"/><polyline points="${pt(i * 20 - 140, -250)} ${pt(i * 20 - 140, 600)}"/>`,
+      )}</g>
+      ${slab(18, 10, 211, 249, 9, "#fff")}
+      ${slab(30, 22, 72, 222, 11, "#bee9ce", "#9ec8bd", "#82bcbe")}
+      ${slab(145, 22, 72, 222, 11, "#b4e5bd", "#9ec8bd", "#82bcbe")}
+      ${repeat(20, (i) => slab(104, 15 + 12 * i, 39, 11, 10, "#e5f0f9", "#c9e3f0", "#bdd8e9"))}
+      ${[60, 186].map((x) => `<polyline points="${pt(x, 24, 12)} ${pt(x, 240, 12)}" fill="none" stroke="#0097fa" stroke-dasharray="3 3" stroke-width="2"/>`).join("")}
+      ${repeat(6, (j) => tree(60, 44 + 35 * j, j))}
+      ${repeat(6, (j) => tree(186, 44 + 35 * j, j + 1))}
+      <path d="M46 73h103l73 20m195 126 46 22h116" stroke="#3385b5" stroke-width="1.4" fill="none"/>
+      <g font-size="14" font-weight="500" fill="#2a587b"><text x="46" y="64">West row</text><text x="467" y="231">East row</text></g>
+      <path d="M534 77h58m-58-4v8m58-8v8" stroke="#3579a8" stroke-width="2"/>
+      <text x="534" y="66" fill="#366a88" font-size="14">Site plan</text>`,
+      "Two rows of six trees on either side of the main path.",
     );
   }
   function drawing(i) {
@@ -504,7 +496,7 @@ const Scenes = (() => {
         "Courtyard proposal",
         group("device", ["Phone", "Desk"], s.device, "Reading surface"),
       ),
-      `<div class="deskCanvas"><div class="paperSheet">
+      `<div class="deskCanvas">${s.device ? sheets.map((sheet, j) => (i === j ? "" : button("sheet:" + j, drawing(j) + sheet.name, "edgePage " + (j === (i + 1) % 3 ? "rightPage" : "leftPage")))).join("") : ""}<div class="paperSheet">
          ${split(label("Page 0" + (i + 1)), label("Courtyard"))}<h2>${item.name}</h2>
          ${drawing(i)}<div class="split wrap"><p>${item.detail}</p>${s.links[i] ? tag(ic("check") + "Source attached", "ok") : ""}</div>
        </div></div>${pageList()}`,
@@ -515,9 +507,9 @@ const Scenes = (() => {
         <p class="sm">Your page and notes follow you between phone and desk.</p></div>
         <div class="bottom">${flow(
           button("device:" + (1 - s.device), s.device ? "Move to phone" : "Open on desk"),
-          button("view:11", (s.links[i] ? "View source" : "Check source") + ic("next"), "textbtn"),
+          button("view:11", s.links[i] ? "View source" : "Check source", "textbtn"),
         )}
-        ${button("view:8", ic("prev") + (s.booked !== null ? "Review appointment" : "See Qin’s message"), "deskMail")}</div>`,
+        ${button("view:8", s.booked !== null ? "Review appointment" : "See Qin’s message", "deskMail")}</div>`,
       "deskScene " + (s.device ? "largeDesk" : "smallDesk"),
     );
   }
@@ -561,7 +553,7 @@ const Scenes = (() => {
          s.links[i]
            ? button("cite", ic("undo") + "Remove citation", "secondary")
            : button("cite", ic("plus") + "Cite source"),
-         button("view:10", "See page " + (i + 1) + ic("next"), "textbtn"),
+         button("view:10", "See page " + (i + 1), "textbtn"),
        )}</div>`,
       "proofScene",
     );
@@ -574,41 +566,27 @@ const Scenes = (() => {
     { name: "Eggs", units: "", amount: 1, stock: 1 },
     { name: "Blueberries", units: "g", amount: 60, stock: 150 },
   ];
-  function pancakes() {
-    return svg(
-      490,
-      254,
-      `<ellipse cx="250" cy="203" rx="211" ry="41" fill="#cbdfe4"/>
-      <ellipse cx="242" cy="189" rx="215" ry="49" fill="#fff"/>
-      <ellipse cx="242" cy="186" rx="183" ry="37" fill="#e4f1f4"/>
-      ${repeat(
-        5,
-        (i) => `<g transform="translate(${236 + Math.cos(i * 3) * 5} ${167 - i * 19})">
-        <path d="M-132-4q0-32 132-32T132-4V7Q132 40 0 40T-132 7Z" fill="#d3934d"/>
-        <path d="M-132-4Q-130 26 0 26T132-4v8Q132 36 0 36T-132 5Z" fill="#ffdc8c"/>
-        <ellipse rx="132" ry="34" cy="-4" fill="#ffca6e"/><ellipse rx="121" ry="29" cy="-6" fill="#eea449"/>
-      </g>`,
+  function ingredientGlass(item, index) {
+    const shapes = [
+      '<path d="M27 31h75L95 102H32Zm8 13h59m-48-13V14h38v17M55 55h20v24H55zM85 32v68M40 32v68"/>',
+      '<path d="M50 12h30v12H50zm3 12v9q0 5-10 16-5 4-5 12v40h54V61q0-9-6-14-9-10-9-14v-9M39 59h52M46 64v28m26-27h11m-6 8h6m-11 8h11m-6 8h6"/>',
+      '<path d="M46 102C5 102 26 38 46 38s41 64 0 64Zm25-2c38 15 43-45 23-59-7-6-18 2-24 11M34 79q0-14 8-23M86 55q5 1 5 11"/>',
+      '<path d="M19 72h92q-4 22-26 30H45Q23 94 19 72ZM26 70a13 13 0 1 1 23 0M53 70a13 13 0 1 1 23 0M80 70a13 13 0 1 1 23 0M39 49a13 13 0 1 1 23 0M67 49a13 13 0 1 1 23 0M54 29a13 13 0 1 1 22 0M25 81h77"/>',
+    ];
+    const need = index === 2 ? model().batch + 1 : Number(item.need.split(" ")[0]);
+    const stock = Number(item.stock.split(" ")[0]);
+    return `<figure class="glassIngredient ${item.missing ? "insufficient" : ""}">
+      ${svg(
+        130,
+        146,
+        `<ellipse cx="65" cy="108" rx="57" ry="9" fill="#ffffff66" stroke="currentColor" stroke-opacity=".45"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.95" stroke-linejoin="round" stroke-linecap="round">${shapes[index]}</g>
+        <path d="M11 134H119" stroke="#a3c9d9" stroke-width="3"/>
+        <path d="M11 134H${11 + 108 * Math.min(1, stock / need)}" stroke="currentColor" stroke-width="3"/>
+        <path stroke="#fff" stroke-width="5" stroke-dasharray="1.5 4.5" d="M11 134H119"/>`,
       )}
-      <path d="M139 86q20-19 87-18t98 17q-2 8-34 13-17 3-14 40t-17 11l-3-32q0-12-29-10t-22 34q-1 14-12 4l-4-23q1-16-19-20Z" fill="#c16a27"/>
-      <path d="M196 67l42-16 48 12-39 19Z" fill="#fff8c0"/><path d="M196 67v13l51 14V82Z" fill="#ffdf72"/><path d="M247 82v12l39-19V63Z" fill="#ffcd50"/>
-      ${[
-        [154, 71],
-        [179, 68],
-        [171, 48],
-        [308, 70],
-        [341, 193],
-        [363, 205],
-        [385, 187],
-        [105, 186],
-        [80, 195],
-      ]
-        .map(
-          ([x, y], i) =>
-            `<g transform="translate(${x} ${y}) rotate(${30 * i})"><circle r="13" fill="#365582"/><circle cx="2" cy="-2" r="10" fill="#4973a3"/><path d="M0-8l3 4 4-1-2 4 1 4-5-2-4 2 1-4-3-4 5 1Z" fill="#253f64"/></g>`,
-        )
-        .join("")}
-      <path d="M326 191q-52 7-58-23 36-7 58 23" fill="#80b855"/><path d="M326 190q-17-25 14-44 14 29-14 44" fill="#44987a"/>`,
-    );
+      <figcaption><b>${item.need}</b>${item.name}</figcaption>
+    </figure>`;
   }
   function ingredients() {
     const s = model();
@@ -645,7 +623,7 @@ const Scenes = (() => {
       ],
       ["Breakfast is ready", `Stack the ${count} pancakes and top with the reserved berries.`],
     ];
-    const recipe = `<div class="recipeArt">${pancakes()}</div>
+    const recipe = `<div class="recipeArt">${items.map(ingredientGlass).join("")}</div>
       <div class="pantryList"><div class="supply meta"><span>Ingredient</span><span>Need</span><span>On hand</span></div>
         ${items
           .map(
@@ -682,7 +660,7 @@ const Scenes = (() => {
         <p>You have enough of all four ingredients for ${count} pancakes.</p>
         ${hint("time", "3 steps · About " + (10 + 5 * (s.batch + 1)) + " min")}
         <div class="bottom">${flow(
-          button("cook:0", "Start cooking" + ic("next")),
+          button("cook:0", "Start cooking"),
           s.restocked ? button("restock", "Undo pickup", "textbtn") : "",
         )}</div>`;
     }

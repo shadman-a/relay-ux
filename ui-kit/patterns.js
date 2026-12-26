@@ -39,6 +39,7 @@
   const list = document.querySelector("#fits");
   const undo = document.querySelector("#reverseTask");
   function showRemaining() {
+    document.getElementById("dialKit").innerHTML = RelayDial(minutes.remaining, minutes.minutes);
     list.replaceChildren();
     document.querySelector("#left").textContent = minutes.remaining + " min left";
     for (const item of minutes.available) {

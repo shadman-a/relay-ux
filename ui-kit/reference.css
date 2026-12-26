@@ -655,3 +655,139 @@ pre {
     scroll-behavior: auto;
   }
 }
+
+/* Reference surfaces share Relay’s horizon, dial, and light edge. */
+body.relay:has(.refShell) {
+  background:
+    radial-gradient(64% 65% at 92% 9%, #c7e8ff99, transparent),
+    radial-gradient(66% 48% at 16% 99%, #a3e6ff38, transparent),
+    linear-gradient(145deg, #ecf7ff, #fff 47%, #edf7ff);
+  background-attachment: fixed;
+}
+.refHeader {
+  background: none;
+  box-shadow: none;
+  border-bottom-color: #bcd9ec55;
+}
+.refLogo {
+  font-weight: 445;
+  font-size: 24px;
+}
+.refBar a:not(.refLogo),
+.fileLink {
+  font-weight: 485;
+}
+.refShell .intro {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(52px, 7vw, 118px);
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 48%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  opacity: 0.6;
+  background: repeating-radial-gradient(
+    closest-side,
+    transparent 0 48%,
+    #4dbeec52 48.3% 48.55%,
+    #ffffffbf 49% 49.9%,
+    transparent 50% 58%
+  );
+  transform: rotate(-16deg);
+  mask-image: linear-gradient(110deg, transparent 20%, #000 55%, transparent 88%);
+}
+.intro h1 {
+  font-size: clamp(40px, 5.7vw, 87px);
+  font-weight: 215;
+  letter-spacing: -0.066em;
+}
+.refShell .indexRow {
+  background: #ffffff93;
+  border: 1px solid white;
+  box-shadow: var(--depth);
+  border-radius: 14px;
+  padding-inline: 22px;
+  column-gap: clamp(14px, 2.6vw, 42px);
+}
+.indexRow a {
+  font-weight: 500;
+}
+.reference {
+  border-color: #b6d5eb8a;
+  padding-block: clamp(46px, 6vw, 92px);
+}
+.reference > .side .kicker {
+  color: #0167bd;
+  margin-bottom: 10px;
+}
+.reference > .side h2 {
+  font-size: clamp(33px, 3.1vw, 48px);
+  font-weight: 270;
+}
+.viewGuide {
+  border-color: #bddaea77;
+}
+.viewGuide a,
+.viewGuide strong,
+.noteList strong {
+  font-weight: 535;
+}
+.codeSample {
+  border-radius: 12px;
+  box-shadow: var(--depth);
+  background: linear-gradient(120deg, #133860, #0a2746);
+}
+.iconGrid a,
+.swatch {
+  border-radius: 9px;
+  background: #ffffff9c;
+}
+.typeSample .heroText {
+  font-weight: 245;
+  letter-spacing: -0.065em;
+  color: #066bcc;
+}
+.recap,
+.finding {
+  border-radius: 14px;
+}
+#mapDemo {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 52%, #d4f2ff, transparent 75%);
+}
+#mapDemo svg {
+  overflow: hidden;
+}
+#dialKit {
+  margin-inline: auto;
+  width: min(274px, 100%);
+}
+#dialKit .countDial strong {
+  font-size: 64px;
+}
+@media (max-width: 740px) {
+  .refShell .intro {
+    padding-block: 36px;
+  }
+  .intro::before {
+    display: none;
+  }
+  .refShell .indexRow {
+    padding-inline: 15px;
+    gap: 0 16px;
+  }
+  .refShell .refLogo {
+    font-size: 21px;
+  }
+  .refShell .refLogo img {
+    width: 25px;
+  }
+  .reference {
+    padding-block: 36px;
+  }
+}

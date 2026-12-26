@@ -74,7 +74,7 @@ const defaultNote =
 function initial() {
   return {
     scenes: Scenes.initial(),
-    lastPage: [0, 6],
+
     route: 0,
     steps: false,
     thread: 0,
@@ -104,7 +104,10 @@ function initial() {
 }
 // The URL identifies a screen. Drafts and choices stay in this tab.
 const routes = views.map((name) => name.toLowerCase());
-const pageFromURL = () => Math.max(0, routes.indexOf(location.hash.slice(1).toLowerCase()));
+const pageFromURL = () => {
+  const found = routes.indexOf(location.hash.slice(1).toLowerCase());
+  return found === -1 ? 6 : found;
+};
 function setRoute(n) {
   if (location.hash !== "#" + routes[n]) history.pushState(null, "", "#" + routes[n]);
 }
@@ -113,23 +116,8 @@ let st = initial(),
 window.addEventListener("hashchange", () => moveTo(pageFromURL(), "", false));
 
 function screen(n = page) {
-  const [min, sec] = film[n].split(":").map(Number);
   if (n === 5 && st.meetingView) return '<main class="shell audienceOnly">' + present() + "</main>";
-  const second = n >= 6;
-  const offset = second ? 6 : 0;
-  const changeSet = button(
-    "otherSet",
-    second ? ic("prev") + "Back" : "More<span> examples</span>" + ic("next"),
-    "otherSet",
-    'aria-label="' + (second ? "Back to original examples" : "More examples") + '"',
-  );
-  const switcher = views
-    .slice(offset, second ? views.length : 6)
-    .map((x, i) => button("view:" + (offset + i), x, "", n === offset + i ? 'aria-current="page"' : ""))
-    .join("");
-  return `<header class="top"><div class="shell bar"><div class="brand">${symbol}Relay</div><nav class="tabset ${second ? "moreTabs" : ""}" aria-label="UI examples">${switcher}</nav><div class="barTools">${changeSet}<a href="./docs/" target="_blank" rel="noopener">Docs</a><a href="./ui-kit/" target="_blank" rel="noopener">UI kit</a>${button("reset", ic("reset") + "<span>Reset demo</span>", "reset", 'aria-label="Reset demo"')}</div></div></header>
- <main class="shell"><div class="pageView">${[journey, messages, review, sales, brief, present, ...Scenes.views][n]()}</div>
- <footer class="appFoot"><div class="hintcap"><span class="dot">●</span><span>Local demo &nbsp; / &nbsp; Sample data</span></div><nav class="appLinks" aria-label="Resources"><a href="./docs/Relay-UX.pdf" target="_blank" rel="noopener">UX guide (PDF)</a><a href="https://github.com/shadman-a/relay-ux" target="_blank" rel="noopener">GitHub</a></nav><a href="${anchor}&amp;t=${min * 60 + sec}s" target="_blank" rel="noopener" title="Microsoft Productivity Future Vision (2011) · ${originals[n]}">${originals[n]} &nbsp; · &nbsp; ${film[n]} ${ic("external")}</a></footer></main>`;
+  return Vision.layout(n, [journey, messages, review, sales, brief, present, ...Scenes.views][n]());
 }
 function mapSvg() {
   const project = (x, y) => [60 + x + 0.77 * y, 333 - 0.31 * x + 0.59 * y];
@@ -211,12 +199,13 @@ function mapSvg() {
  ${models}${seats}${way}
  <g transform="matrix(1 -.31 .77 .59 60 333) translate(4 -6)">
  <path class="mappath" d="${path}" stroke="white" stroke-width="14"/>
- <path class="mappath routeTrace" d="${path}" pathLength="1" stroke="#009dc9" stroke-width="7"/>
+ <path class="mappath routeTrace" d="${path}" pathLength="1" stroke="#007ffc" stroke-width="7"/>
+ <path class="mappath walkingFlow" d="${path}" pathLength="100" stroke="white" stroke-opacity=".86" stroke-dasharray="3 97" stroke-width="4"/>
  </g>
  <g transform="translate(123 352)"><circle r="25" fill="#09a7d1" opacity=".16"/><circle r="11" fill="#0077a5" stroke="#fff" stroke-width="4"/>
  <rect x="20" y="-13" width="78" height="29" fill="#fff"/><text x="59" y="7" fill="#075b79" font-size="15" font-weight="600" text-anchor="middle">You</text></g>
  <g transform="translate(581 114)"><circle r="14" fill="#007fa6" stroke="#fff" stroke-width="4"/><path d="M0 -6v-27" stroke="#0d5368" stroke-width="2"/>
- <path d="M-47 -67H47V-20H6L0 -13 -6 -20H-47Z" fill="#0b465a"/><text fill="white" font-weight="600" text-anchor="middle" y="-34" font-size="26">B16</text></g>
+ <path d="M-47 -67H47V-20H6L0 -13 -6 -20H-47Z" fill="#065dce"/><text fill="white" font-weight="600" text-anchor="middle" y="-34" font-size="26">B16</text></g>
  <g transform="translate(473 265)"><circle r="9" fill="#fff" stroke="${st.route ? "#007ca2" : "#78a79f"}" stroke-width="4"/>
  <rect x="-5" y="14" width="112" height="34" fill="${cafe[0]}" rx="1"/>
  <g transform="translate(6 18)" fill="none" stroke="${cafe[1]}" stroke-width="1.65"><path d="M1 7h15v7q0 6-7 6t-8-6zM16 9q9 0 0 7M6 1v3m4-3v3"/></g>
@@ -327,7 +316,7 @@ function messages() {
     ? `<div class="resolved"><div><div class="stamp">${ic("check")}${decision.status} &nbsp; · &nbsp; You</div><p>${esc(decision.text)}</p></div>${button("undoReply", ic("undo") + "Undo", "textbtn")}</div>`
     : st.revision
       ? `<div class="revise"><label for="reason">Reply to ${name}</label><textarea id="reason" rows="2" maxlength="360">${esc(st.reason)}</textarea><div class="actions">${button("customReply", "Reply in thread", "primary", st.reason.trim() ? "" : "disabled")}${button("cancelReply", "Cancel", "textbtn")}</div></div>`
-      : `<div class="actions">${button("approve", ic("check") + cta)}${button("askReply", i === 0 ? "Request changes" : "Suggest another option", "secondary")}${i === 0 ? button("view:2", (st.applied ? "48 seats verified" : "CRM shows 46 · Review") + " " + ic("next"), "textbtn seatCheck") : ""}</div>`;
+      : `<div class="actions">${button("approve", ic("check") + cta)}${button("askReply", i === 0 ? "Request changes" : "Suggest another option", "secondary")}${i === 0 ? button("view:2", st.applied ? "48 seats verified" : "CRM shows 46 · Review", "textbtn seatCheck") : ""}</div>`;
   return (
     header(
       "Inbox &nbsp; / &nbsp; Monday, July 12",
@@ -377,11 +366,10 @@ function review() {
         : "The purchase request and the CRM both show " + source + ". No update needed.";
   const label = j === 0 && !st.applied ? "46 to 48 seats" : name + " verified";
   let cta = st.applied
-    ? button("view:1", "Return to messages " + ic("next")) +
-      button("undoSeats", ic("undo") + "Undo update", "textbtn")
+    ? button("view:1", "Return to messages") + button("undoSeats", ic("undo") + "Undo update", "textbtn")
     : j === 0
       ? button("seats", "Update CRM to 48") + button("keep", "Keep 46 for now", "textbtn")
-      : button("field:0", "Review seat count " + ic("next"));
+      : button("field:0", "Review seat count");
   if (!st.applied && j === 0 && st.defer)
     cta = button("seats", "Update CRM to 48") + button("returnSeats", "Back to Ana", "secondary");
   return (
@@ -473,7 +461,7 @@ function plot() {
      );
    })
    .join("")}
- </div><div class="chartLegend"><span><i class="legend" style="background:#0caac3"></i>Above plan</span><span><i class="legend" style="background:#90b3c0"></i>Below plan</span><span><i class="legend" style="background:#eca62d"></i>Selected</span></div></div>`;
+ </div><div class="chartLegend"><span><i class="legend" style="background:#008df3"></i>Above plan</span><span><i class="legend" style="background:#758fbc"></i>Below plan</span><span><i class="legend" style="background:#ff7d37"></i>Selected</span></div></div>`;
 }
 const amountRow = (label, v) => split(label, "<b>" + v + "</b>", "metricRow");
 function sales() {
@@ -486,7 +474,7 @@ function sales() {
  ${plot()}</div><aside class="detailPanel">
  <div><div class="kicker">Selected ${st.period ? "period" : "week"}</div><h2>${d.label}</h2></div>
  <div>${amountRow("Booked", quantity(d.actual)) + amountRow("Plan", quantity(d.target))}<div style="margin-top:11px" class="${d.dv > 0 ? "gto" : "ato"}">${change(d.dv)}</div></div>
- <p>${d.desc}</p><div class="actions">${button("toBrief", ic("note") + "Draft from selection")}${st.period ? button("drill", "See weeks " + ic("next"), "textbtn") : ""}</div>
+ <p>${d.desc}</p><div class="actions">${button("toBrief", ic("note") + "Draft from selection")}${st.period ? button("drill", "See weeks", "textbtn") : ""}</div>
  </aside></div>`
   );
 }
@@ -617,30 +605,21 @@ function present() {
  <p class="sm">${slides().length} slides from the quarterly brief. ${active ? "This is a local simulation." : "Only the slides will appear in the audience view."}</p>
  ${act}
  <div class="private"><label for="private" class="meta">${ic("lock")}Private notes</label><textarea id="private" rows="5" spellcheck="false" maxlength="640">${esc(st.privateNote)}</textarea></div>
- ${!active ? button("view:4", ic("prev") + "Edit the brief", "textbtn") : ""}
+ ${!active ? button("view:4", "Edit the brief", "textbtn") : ""}
  </aside></div>`
   );
 }
 function render(focus = "", msg = "") {
+  document.body.dataset.scene = routes[page];
   app.innerHTML = screen();
   if (page === 6) Atlas.mount();
-  const tab = app.querySelector("[aria-current=page]");
   document.title = "Relay · " + views[page];
-  if (tab) {
-    const bar = tab.closest("nav");
-    if (tab.offsetLeft + tab.offsetWidth > bar.clientWidth - 22 && bar.scrollWidth > bar.clientWidth)
-      bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
-  }
+  Vision.position(page);
   if (focus) {
-    const el = app.querySelector(focus[0] === "#" ? focus : '[data-act="' + focus + '"]');
-    if (el && !el.disabled) {
-      el.focus({ preventScroll: true });
-      if (el.closest(".tabset"))
-        el.closest(".tabset").scrollLeft =
-          el.offsetLeft -
-          el.closest(".tabset").offsetLeft -
-          (el.closest(".tabset").clientWidth - el.offsetWidth) / 2;
-    }
+    const el =
+      (focus.startsWith("view:") ? app.querySelector('.dock [data-act="' + focus + '"]') : null) ||
+      app.querySelector(focus[0] === "#" ? focus : '[data-act="' + focus + '"]');
+    if (el && !el.disabled) el.focus({ preventScroll: true });
   }
   if (msg) live.textContent = msg;
 }
@@ -651,7 +630,7 @@ function moveTo(n, f = "", push = true) {
     st.meetingView = false;
   }
   if (push) setRoute(n);
-  st.lastPage[Number(page >= 6)] = page;
+
   page = n;
   render(f || "view:" + n, views[n]);
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -664,8 +643,18 @@ function onAction(k) {
     target = "";
   const t = st.thread;
   switch (a) {
-    case "otherSet":
-      moveTo(st.lastPage[Number(page < 6)]);
+    case "overview":
+      Vision.showAll();
+      return;
+    case "expand":
+      Vision.expand();
+      return;
+    case "closeGallery":
+      document.getElementById("gallery").close();
+      return;
+    case "pickScene":
+      document.getElementById("gallery").close();
+      moveTo(i);
       return;
     case "view":
       if (page === 2 && i === 1) {
@@ -683,9 +672,7 @@ function onAction(k) {
     case "confirmReset":
       dialog.close();
       st = initial();
-      page = 0;
-      setRoute(0);
-      render("view:0", "Reset complete");
+      render("reset", "Reset complete");
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     case "route":
@@ -922,7 +909,7 @@ document.addEventListener("input", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if (dialog.open || e.target.closest("input,textarea,select")) return;
+  if (document.querySelector("dialog[open]") || e.target.closest("input,textarea,select")) return;
   if (page === 5) {
     if (e.key === "ArrowRight") onAction("slideNext");
     if (e.key === "ArrowLeft") onAction("slidePrev");

@@ -1,23 +1,23 @@
 :root {
   /* color */
-  --ink: #143a49;
-  --body: #365765;
-  --dim: #526f7a;
-  --muted: #637e88;
-  --blue: #006c91;
-  --ocean: #076688;
-  --sky: #00a6ce;
-  --sea: #068d99;
-  --paper: #fff;
-  --line: #d5e4e9;
-  --fog: #edf5f8;
-  --hint: #f4f9fb;
-  --ice: #d5f2f6;
-  --sun: #e6a02c;
-  --green: #4d730a;
-  --pale: #e8f4c9;
-  --dark: #083745;
-  --rust: #ae431c;
+  --ink: #102c4c;
+  --body: #284969;
+  --dim: #486781;
+  --muted: #537b98;
+  --blue: #0063b1;
+  --ocean: #006cd4;
+  --sky: #00a7ef;
+  --sea: #00888c;
+  --paper: #ffffff;
+  --line: #bcd8e6;
+  --fog: #e3f2fb;
+  --hint: #eff8fd;
+  --ice: #ccedff;
+  --sun: #fc993e;
+  --green: #007966;
+  --pale: #d4f7ee;
+  --dark: #092b58;
+  --rust: #aa4320;
 
   /* space */
   --space-4: 4px;
@@ -36,8 +36,8 @@
   --h: 70px;
 
   /* type */
-  --ui-font: Relay, "Segoe UI", sans-serif;
-  --light: 300;
+  --ui-font: InterVision, Relay, "Segoe UI", sans-serif;
+  --light: 245;
   --regular: 400;
   --semibold: 600;
 
